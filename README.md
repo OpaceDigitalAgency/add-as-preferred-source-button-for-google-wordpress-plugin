@@ -1,30 +1,75 @@
 # Add as Preferred Source Button, Popup & Analytics for Google (SEO & AI Overviews)
 
-WordPress plugin that lets readers add your site as a preferred source on Google in one click, using Google's official Preferred Sources popup button — with automatic deeplink fallback, smart placement, CRO triggers and honest click analytics.
+Add a Google Preferred Sources button to WordPress with controlled placements, a direct-link fallback and aggregate click analytics.
 
-When a reader prefers your site, Google shows them more of your pages in **Top Stories, Discover, AI Overviews and AI Mode answers**. This plugin makes opting in effortless and measurable.
-
-**Status:** v1.1.0, awaiting WordPress.org plugin review. Passes the official Plugin Check with zero errors.
+**Status:** v1.1.0 is submission-ready and has **not** been submitted to WordPress.org. It is not yet available through the WordPress.org plugin search.
 
 ## Features
 
-- Google's official one-click popup button (August 2026 SDK), with a deeplink fallback whenever the script is blocked or fails
-- Every placement: Gutenberg block, shortcodes (`[preferred_source_popup]`, `[preferred_source_button]`, `[psp_button]`), widget, floating banner, auto-placement after your first H2, at the end of content, or in the footer
-- **Smart placement**: rotates five content-aware positions and learns the best-converting spot from your own aggregate click stats
-- CRO triggers: scroll depth, time delay, exit intent, returning-visitor targeting, post-click suppression
-- Honest analytics: impressions, clicks and CTR (never "conversions" — Google's SDK has no completion callback), optional GA4 event
-- Eligibility checker with the subdirectory warning (Preferred Sources works for domains and subdomains only)
-- GDPR two-click consent mode, multisite network defaults, white-label filter for agencies
+Google's documented Preferred Sources flow lets readers choose sources they want to see more often in relevant Google surfaces. This plugin places Google's hosted popup button on a WordPress site. Custom button presets can use Google's direct preferences link when the script cannot load; the native style includes a no-JavaScript fallback.
 
-## Links
+| Feature | Verified behaviour |
+| --- | --- |
+| Button and fallback | Uses Google's hosted `publisher.js` popup flow. Custom presets use a direct preferences-link fallback; the native style includes a no-JavaScript fallback. |
+| Placement | Gutenberg block, three shortcodes, classic widget, floating banner, footer, after the first H2 and end-of-content placement. |
+| Smart placement | Rotates five supported positions while learning, then favours the highest measured click-through rate with continued exploration. It measures clicks, not completed additions. |
+| Analytics | Anonymous aggregate impressions, clicks and click-through rate over 30 or 90 days; optional GA4/dataLayer click event. |
+| Consent and eligibility | Optional two-click consent before the Google script loads, plus domain, subdomain and local-address guidance. |
+| Agency controls | Multisite defaults, optional settings locking and documented white-label filters. |
 
-- Plugin home and documentation: https://opace.agency/add-as-preferred-source-button-for-google/
-- Free eligibility checker: https://opace.agency/add-as-preferred-source-button-for-google/button-checker/
-- Button and code generator (seven platforms): https://opace.agency/add-as-preferred-source-button-for-google/button-generator/
-- Framework packages (web component, React, Vue, Svelte, Astro): https://github.com/OpaceDigitalAgency/add-as-preferred-source-button-for-google
+## Installation
 
-## Requirements
+### Quick start
 
-WordPress 6.2+, PHP 7.4+. GPLv2 or later.
+1. Until the WordPress.org listing is published, obtain the v1.1.0 ZIP from the project owner and upload it at **Plugins → Add New → Upload Plugin**.
+2. Activate the plugin and complete the setup wizard.
+3. Choose a placement under **Preferred Source → Settings**, or insert the **Preferred Source Button** block.
+4. Review impressions, clicks and click-through rate under **Preferred Source → Analytics**.
 
-Built and maintained by [Opace](https://opace.agency/), a UK digital agency in Birmingham. Independently developed; not affiliated with, endorsed by or sponsored by Google.
+The setup wizard can analyse the format of the current site address, but it cannot verify that Google recognises the site. Google supports domains and subdomains, not subdirectories.
+
+## Usage and developer hooks
+
+The canonical shortcode is `[preferred_source_popup]`. `[preferred_source_button]` and `[psp_button]` are supported aliases. All accept `style`, `label`, `theme`, `lang` and `align`; empty values inherit saved settings.
+
+Documented filters include:
+
+- `add_as_preferred_source_render_button_html`
+- `add_as_preferred_source_render_banner_html`
+- `add_as_preferred_source_white_label`
+- `add_as_preferred_source_deeplink_url`
+- `add_as_preferred_source_settings`
+- `add_as_preferred_source_sdk_src`
+- `add_as_preferred_source_event_placements`
+
+Use **Preferred Source → Help & shortcodes** in WordPress for examples, page-builder guidance and each filter's parameters.
+
+## Privacy, external service and measurement limits
+
+On a page that renders a button or banner, the plugin can load Google's `publisher.js` from `news.google.com` so Google's popup can open. The plugin does not send personal data to Google itself, but a browser request to Google may involve IP address and browser data under [Google's Terms](https://policies.google.com/terms) and [Privacy Policy](https://policies.google.com/privacy). The two-click mode defers that request until the reader agrees.
+
+Analytics are stored as anonymous aggregates in the WordPress database. Optional GA4/dataLayer events send the placement, style and popup-or-deeplink mode to an existing GA4 setup; the plugin does not load GA4. The plugin also uses browser local storage for consent, banner suppression and returning-visitor behaviour, plus a short-lived transient based on an anonymised IP hash for public event rate limiting. Google's SDK has no completion callback, promise or event. Metrics therefore record button clicks and impressions, never confirmed Preferred Source additions, rankings or visibility outcomes.
+
+## Compatibility and troubleshooting
+
+Requires WordPress 6.2 or later and PHP 7.4 or later. The plugin is tested up to WordPress 7.1.
+
+Local, staging and subdirectory installations cannot be confirmed as eligible by Google's source-preferences tool. On a blocked Google script, custom presets use their direct preferences link; the native style relies on Google's rendered button when JavaScript is available. If a banner has been dismissed, clear the `psp_clicked` or `psp_dismissed` local-storage value, or use a private browser window, before retesting.
+
+## Related Preferred Sources tools
+
+- [Preferred Sources suite hub](https://opace.agency/add-as-preferred-source-button-for-google/)
+- [Eligibility checker](https://opace.agency/add-as-preferred-source-button-for-google/button-checker/)
+- [Button and code generator](https://opace.agency/add-as-preferred-source-button-for-google/button-generator/)
+- [Preferred Sources framework packages](https://github.com/OpaceDigitalAgency/add-as-preferred-source-button-for-google)
+- [Preferred Source Checker Chrome extension](https://github.com/OpaceDigitalAgency/preferred-source-checker-for-google-chrome-extension)
+- [Opace SEO services](https://opace.agency/services/seo/)
+- [Opace Digital Agency on GitHub](https://github.com/OpaceDigitalAgency)
+
+## Support and security
+
+Use the [GitHub issue tracker](https://github.com/OpaceDigitalAgency/add-as-preferred-source-button-for-google-wordpress-plugin/issues) for reproducible product issues. Report suspected security issues privately through [Opace](https://opace.agency/) rather than publishing them in an issue.
+
+## Licence
+
+Released under [GPL-2.0-or-later](LICENSE). Independently developed by Opace Digital Agency; not affiliated with, endorsed by or sponsored by Google.

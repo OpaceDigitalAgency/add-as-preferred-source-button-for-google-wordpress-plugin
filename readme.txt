@@ -1,6 +1,6 @@
 === Add as Preferred Source Button, Popup & Analytics for Google (SEO & AI Overviews) ===
 Contributors: opace
-Tags: seo, preferred-sources, ai-search, top-stories, button
+Tags: preferred-sources, google-search, seo, top-stories, news
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
@@ -8,134 +8,112 @@ Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Let readers add you as a preferred source on Google in one click. SEO button and popup for AI Overviews, Discover and Top Stories visibility.
+Let readers open Google's Preferred Sources popup from WordPress, with placement controls and honest click analytics.
 
 == Description ==
 
-When a reader chooses to add your site as a preferred source on Google, Google shows them more of your journalism and pages in Top Stories, Google Discover, AI Overviews and AI Mode answers — an SEO signal your audience controls, and one of the few direct ways to influence how often you appear in Google's AI results. Google reports that readers who prefer a source click through roughly twice as often. In August 2026 Google released an official one-click popup button so readers can opt in without leaving your page — this Google Preferred Sources WordPress plugin puts that button everywhere it needs to be, and helps you convert.
+Add Google's hosted Preferred Sources popup button to a WordPress site. Readers can choose a source in Google's own flow without leaving the page. Custom button presets use Google's direct preferences link if the script cannot load; the native style includes a no-JavaScript fallback.
 
-= The official preferred source button, as a one-click popup =
+A reader's choice is a personalisation signal, not a site-wide ranking change. It may affect what Google shows that reader in relevant Top Stories, Discover, AI Overviews and AI Mode results. The button does not guarantee inclusion, traffic or visibility, and your content must remain relevant.
 
-* **Official popup, not a redirect.** Uses Google's official JavaScript button so readers add you as a preferred source in seconds, on-page. If the script is blocked or fails, every button automatically falls back to Google's direct preferences link — no dead clicks.
-* **Every placement.** Gutenberg block, shortcode, classic widget, floating banner (top or bottom), and automatic placement after your first H2, at the end of content, or in the footer.
-* **Smart placement (auto-optimise).** Let the plugin choose one spot per pageview — after the first H2, mid-content, after your longest early paragraph, at the end of content, or the floating banner — then learn from your own aggregated click stats and serve the best-performing spot most of the time. No visitor tracking, no external service.
-* **Conversion triggers.** Show the banner immediately, at a scroll depth, after a time delay, or on exit intent. Target returning visitors only. The banner stays hidden for a configurable period after a click or dismissal.
+= Button, placement and controls =
 
-= SEO visibility in AI Overviews, Discover and Top Stories =
+* Place the button with a Gutenberg block, shortcode, classic widget, floating banner, footer, after the first H2 or at the end of content.
+* Use Smart placement to rotate five supported positions while learning, then favour the highest measured click-through rate with continued exploration. It uses aggregate click data and does not measure completed additions.
+* Show a banner immediately, after scroll depth or delay, or on desktop exit intent. Returning-visitor and post-click or dismissal suppression controls are included.
+* Choose Google's native button or custom Google-colours and neutral presets, with light, dark and language settings.
 
-Preferred Sources is a per-reader personalisation signal: readers who add you see more of your content across Google Search surfaces, including Top Stories, Google Discover and — since mid-2026 — AI Overviews and AI Mode answers. The button itself does not boost your rankings; it invites your loyal readers to opt in, and Google does the rest for that reader. You must still publish fresh, relevant content.
+= Analytics, eligibility and consent =
 
-= Honest analytics, eligibility checking and GDPR mode =
+* Record anonymous aggregate impressions, clicks and click-through rate for 30 or 90 days, with a per-placement table. Optional GA4/dataLayer events record clicks only.
+* Check whether the WordPress address is a domain or subdomain. Google does not offer an eligibility API, so the plugin links to Google's preferences tool for an owner to check the site manually. Subdirectories are not eligible.
+* Enable GDPR two-click mode to defer the Google script until a reader agrees. Declining uses the direct preferences link.
+* Use multisite defaults, optional settings locking and a documented white-label filter for agency installations.
 
-* **Honest analytics.** Impressions, clicks and CTR over 30 or 90 days, plus a per-placement performance table, stored anonymously and aggregated in your own database — no per-visitor tracking. Optional GA4 dataLayer/gtag event on every click. Google's SDK does not confirm completed additions, so we label everything as clicks — no inflated "conversion" claims.
-* **Eligibility checker.** Preferred Sources only works for domains and subdomains — not subdirectories. The plugin checks your address on activation, warns you before you waste time, and links you straight to Google's tool to confirm your site is recognised.
-* **GDPR two-click mode.** Optionally ask readers before any Google script loads. Nothing is requested from Google until they agree; decliners get the direct link instead.
-* **Built for agencies.** Multisite network defaults with optional locking, and a white-label filter to rebrand the admin.
-* Theme (light/dark/auto) and language options mapping to Google's own button settings.
+= External services and privacy =
 
-= How it works =
+The plugin loads Google's `publisher.js` from `news.google.com` only on pages where a button or banner renders, so Google's popup can open. The plugin itself sends no personal data to Google. A browser request to Google may involve IP address and browser data under [Google's Terms of Service](https://policies.google.com/terms) and [Privacy Policy](https://policies.google.com/privacy).
 
-When a button or banner is shown, the plugin loads Google's official script (news.google.com) on that page only. Clicking opens Google's own popup. The plugin adds no other third-party requests and loads no analytics scripts.
+The fallback link and eligibility panel point to `google.com/preferences/source` but make no automatic request. The two-click mode prevents a Google request until the reader agrees. Plugin analytics are anonymous aggregate counts in the WordPress database. Optional GA4/dataLayer events send placement, style and popup-or-deeplink mode to an existing setup; the plugin does not load GA4. Browser local storage supports consent, banner suppression and returning-visitor behaviour. A short-lived transient based on an anonymised IP hash rate-limits public analytics events.
 
-= External services =
+= Measurement limit =
 
-This plugin loads Google's official Preferred Sources script, publisher.js, from news.google.com on pages where a button or banner renders, so that Google's popup can open on-page. The plugin itself sends no personal data to Google; when a reader's browser requests that script, Google may process their IP address and browser data under [Google's Terms of Service](https://policies.google.com/terms) and [Privacy Policy](https://policies.google.com/privacy). The deeplink fallback and eligibility checker link to google.com/preferences/source but make no automatic requests. Enable the GDPR two-click mode to require reader consent before any request to Google.
+Google's SDK has no completion callback, promise or event. Analytics record impressions and clicks on the trigger, never confirmed Preferred Source additions, conversions, rankings or visibility results.
 
-**A note on rankings:** adding a preferred source is a per-reader personalisation. The button itself does not boost your rankings — it invites your loyal readers to opt in.
+= Related Preferred Sources tools =
 
-= More free Preferred Sources tools by Opace =
+* [Preferred Sources suite hub](https://opace.agency/add-as-preferred-source-button-for-google/)
+* [Eligibility checker](https://opace.agency/add-as-preferred-source-button-for-google/button-checker/)
+* [Button and code generator](https://opace.agency/add-as-preferred-source-button-for-google/button-generator/)
 
-* [Google Preferred Source eligibility checker](https://opace.agency/add-as-preferred-source-button-for-google/button-checker/) — test any domain before you install anything.
-* [Preferred Source button & code generator](https://opace.agency/add-as-preferred-source-button-for-google/button-generator/) — copy-paste snippets for other platforms and page builders.
-* [Plugin home and documentation](https://opace.agency/add-as-preferred-source-button-for-google/)
-
-Built and maintained by [Opace](https://opace.agency/), a UK digital agency in Birmingham. We use this plugin on our own site and on client sites, and we answer support threads. This plugin is independently developed by Opace Digital Agency and is not affiliated with, endorsed by or sponsored by Google.
+Independently developed by Opace Digital Agency and not affiliated with, endorsed by or sponsored by Google.
 
 == Installation ==
 
-1. In your WordPress admin, go to Plugins → Add New, search for "add as preferred source", then install and activate the plugin (or upload the ZIP via Plugins → Add New → Upload Plugin).
-2. Follow the 2-minute setup wizard: it checks your eligibility (domains and subdomains only), lets you pick a button style, and turns on your first placements.
-3. Fine-tune under Preferred Source → Settings: placement (or Smart auto-optimise), design, banner triggers, analytics and GDPR consent mode.
-4. Watch impressions, clicks and click-through rate under Preferred Source → Analytics, and use the Help & shortcodes screen for the block, shortcode and page-builder reference.
+The v1.1.0 plugin is submission-ready but has not been submitted to WordPress.org, so it is not yet searchable in the WordPress plugin directory.
+
+1. Obtain the v1.1.0 ZIP from the project owner, then go to Plugins → Add New → Upload Plugin in WordPress.
+2. Upload, install and activate the ZIP.
+3. Complete the setup wizard to review address guidance, choose a button style and enable a placement.
+4. Open Preferred Source → Settings to refine placement, triggers, analytics and consent mode.
 
 == Frequently Asked Questions ==
 
-= How do I add my site as a preferred source on Google? =
-Your readers do it, not you: each reader chooses to add your site as a preferred source in their own Google settings. This plugin gives them a one-click popup button on your pages — Google's official button — so they can opt in without leaving your site. You place the button with the Gutenberg block, shortcode, widget, floating banner or auto-placement.
+= Can the plugin confirm that my site is eligible? =
 
-= Is my site eligible for Google Preferred Sources? =
-Google supports domain-level (example.com) and subdomain-level (news.example.com) sites only. Subdirectory sites (example.com/blog) are not eligible. Your site must also already appear in Google's source preferences tool — the plugin links you there to check, because Google offers no automated way to verify it.
+No. It checks whether the current address is a supported domain or subdomain format and links to Google's source preferences tool. Google provides no automated eligibility API. Subdirectories such as `example.com/blog` are not eligible.
 
-= Does Preferred Sources affect AI Overviews? =
-Yes. Since mid-2026, a reader's preferred sources also influence AI Overviews and AI Mode answers, alongside Top Stories and Google Discover — for that reader. It is one of the few direct ways your audience can tell Google's AI surfaces to show more of your site.
+= Are the analytics confirmed additions or conversions? =
 
-= Does clicking the button improve my rankings? =
-Not directly. Preferred Sources is a per-user personalisation: readers who add you see more of your content in Top Stories, Discover and AI Overviews. You must still publish fresh, relevant content.
+No. Google's SDK does not report whether a reader completed the popup. The plugin records impressions and clicks, and Smart placement uses click-through rate only.
 
-= Which placements convert best? =
-Ask right after you have delivered value. In practice that means: after your strongest early section (the "after first H2" and "after longest early paragraph" placements), at the end of the article when a reader has just finished something useful, and the footer for loyal readers who scroll everywhere. The floating banner with a scroll-depth trigger catches engaged readers without interrupting cold ones. If you would rather not guess, enable Smart placement (auto-optimise) and let your own click-through data decide.
+= Does the button improve rankings or guarantee AI Overview visibility? =
 
-= How does Smart placement choose where the button goes? =
-It rotates five candidates — after the first H2, mid-content (the paragraph closest to the halfway point by word count, skipping quotes, tables, code and images), after the longest paragraph in the first 60% of the article, end of content, and the floating banner. Rotation is even until each candidate has around 200 impressions, then the best click-through rate wins 9 pageviews in 10, with 1 in 10 kept for exploration. Everything is computed from the plugin's own anonymous aggregate stats; clicks are counted on the trigger, never confirmed additions. Posts with fewer than six paragraphs fall back to end of content. With full-page caching, one variant is pinned per cached page until the cache expires — acceptable sampling, since rotation is seeded per post and per week.
+No. Preferred Sources is a reader-level personalisation feature. The button is an invitation for readers to use Google's flow; it does not change general rankings or guarantee inclusion in any Google surface.
 
-= What is the shortcode? =
-`[preferred_source_popup]` is the canonical shortcode; `[preferred_source_button]` and `[psp_button]` are aliases. All three accept the same attributes: `style` (google-native, google-colours, neutral), `label` (up to 40 characters), `theme` (light, dark, auto), `lang` (ISO code) and `align` (none, left, center, right) — empty attributes inherit your saved settings. The full reference with examples, including page-builder modules for Divi, Elementor and Beaver Builder, is on the plugin's Help & shortcodes screen.
+= What happens if Google's script is blocked? =
 
-= Does this plugin load anything from Google? =
-Yes — that is its job. On pages where a button or banner appears, it loads Google's official script from news.google.com so the popup works. Enable the GDPR two-click mode if you need reader consent first; in that mode nothing is requested from Google until the reader agrees.
+Custom button presets open Google's direct source-preferences link. With JavaScript disabled, every style renders a plain link. The native style relies on Google's rendered button when JavaScript is available.
 
-= Are the analytics real conversions? =
-No, and no plugin can offer that: Google's SDK provides no signal that a reader completed the popup. We count impressions and clicks on the trigger, clearly labelled as such.
+= Does the plugin load data from Google? =
 
-= What happens if a reader blocks Google's script? =
-The button automatically falls back to Google's direct preferences link (google.com/preferences/source), which opens in a new tab. With JavaScript disabled, a plain link is shown.
+It loads Google's hosted `publisher.js` on pages where a button or banner renders. Enable two-click mode to wait for reader agreement. The script tag also includes `data-psp-sdk="1"` for consent-management tools that target scripts by attribute.
 
-= Can I use my own button design? =
-Choose the Neutral preset and restyle `.psp-btn` in CSS, or filter the whole markup with `add_as_preferred_source_render_button_html`. Developers also get `add_as_preferred_source_render_banner_html` (banner markup), `add_as_preferred_source_settings` (runtime settings), `add_as_preferred_source_deeplink_url` (fallback link), `add_as_preferred_source_sdk_src` (script URL) and `add_as_preferred_source_event_placements` (analytics placements) — each documented with examples on the Help & shortcodes screen.
+= What are the shortcodes? =
 
-= How do I white-label the admin for clients? =
-Use the `add_as_preferred_source_white_label` filter:
-`add_filter( 'add_as_preferred_source_white_label', function( $b ) { $b['menu_label'] = 'Reader Loyalty'; $b['hide_credits'] = true; return $b; } );`
+Use `[preferred_source_popup]`, `[preferred_source_button]` or `[psp_button]`. All accept `style`, `label`, `theme`, `lang` and `align`. Use Preferred Source → Help & shortcodes for examples and developer-filter guidance.
 
-= Does it work with caching plugins? =
-Yes. Buttons render server-side into the cached page; triggers, suppression and analytics run client-side, and the analytics endpoint recovers automatically from stale security tokens on cached pages.
+= Can I change the button or white-label the admin? =
 
-= Why does the plugin load Google's script instead of bundling it? =
-Google requires the Preferred Sources button to run from their hosted publisher.js — the popup is served and updated by Google and cannot be bundled or self-hosted. The plugin loads it only on pages where a button or banner renders, sends no data of its own, and always offers the no-script deeplink fallback.
-
-= Can my consent plugin block the Google script instead? =
-Yes. The script tag always carries a `data-psp-sdk="1"` attribute so consent management plugins can target and block it until consent is given, as an alternative to the built-in two-click mode.
+Yes. The plugin documents filters including `add_as_preferred_source_render_button_html`, `add_as_preferred_source_render_banner_html` and `add_as_preferred_source_white_label` on its Help & shortcodes screen.
 
 = Is this plugin affiliated with Google? =
-No. It integrates Google's publicly documented Preferred Sources button. It is independently developed by Opace Digital Agency and is not affiliated with, endorsed by or sponsored by Google. Google is a trademark of Google LLC.
+
+No. It integrates Google's publicly documented Preferred Sources button. Google is a trademark of Google LLC.
 
 == Screenshots ==
 
-1. Settings — Placement tab: Smart placement (auto-optimise), automatic placement, floating banner and targeting cards.
-2. Settings — Design tab: the three button styles with live preview and banner copy.
-3. The Gutenberg block in the editor with style, label and theme controls.
-4. The floating banner with the Google-colours button on a live article.
-5. Google's official popup open on-page after a reader clicks the button.
-6. Analytics dashboard: impressions, button clicks and click-through rate over 30/90 days, honestly labelled.
-7. Smart placement report: per-placement performance table with the current winner highlighted.
-8. The eligibility checker and the Help & shortcodes screen with the full reference.
+1. Settings placement tab with Smart placement, automatic placement, banner and targeting controls.
+2. Settings design tab with button styles, live preview and banner copy controls.
+3. Preferred Source Button block in the editor with style, label and theme controls.
+4. Floating banner with the Google-colours button on an article.
+5. Google's hosted Preferred Sources popup opened from the button.
+6. Analytics dashboard with impressions, button clicks and click-through rate.
+7. Smart placement report with per-placement click-through rate and current winner.
+8. Help & shortcodes reference screen.
 
 == Changelog ==
 
 = 1.1.0 =
-* New: Smart placement (auto-optimise) — rotates five placement candidates per pageview, then serves the best click-through rate from your own aggregate stats (epsilon-greedy, no visitor tracking).
-* New: content-aware mid-content and "after the longest early paragraph" insertion points.
-* New: per-placement performance table and current-winner line on the Analytics screen.
-* New: Help & shortcodes admin page — full shortcode/block/widget reference, page-builder guide, developer filter reference and troubleshooting.
-* Improved: redesigned settings screens — section cards, toggle switches, pill choices and refreshed tabs.
+* Added Smart placement with five supported candidates and aggregate click-through-rate selection.
+* Added content-aware mid-content and longest-early-paragraph insertion points.
+* Added per-placement analytics and the Help & shortcodes screen.
+* Refreshed the settings interface.
 
 = 1.0.0 =
-* Initial release: official SDK popup with deeplink fallback, block, shortcode, widget, floating banner, auto-placement, CRO triggers, click analytics with GA4 event, eligibility checker, GDPR two-click mode, multisite and white-label support.
+* Added the Google popup flow and direct-link fallback, block, shortcodes, widget, banner, placement controls, click analytics, eligibility guidance, consent mode, multisite settings and white-label filter.
 
 == Upgrade Notice ==
 
 = 1.1.0 =
-Adds Smart placement (auto-optimise), a per-placement analytics table, a Help & shortcodes page and a redesigned settings interface.
-
-= 1.0.0 =
-First release.
+Adds Smart placement, per-placement click analytics and the Help & shortcodes screen.
