@@ -45,6 +45,10 @@ Google's SDK has no completion callback, promise or event. Analytics record impr
 * [Preferred Sources suite hub](https://opace.agency/add-as-preferred-source-button-for-google/)
 * [Eligibility checker](https://opace.agency/add-as-preferred-source-button-for-google/button-checker/)
 * [Button and code generator](https://opace.agency/add-as-preferred-source-button-for-google/button-generator/)
+* [Preferred Sources framework packages for React, Vue, Svelte and Astro](https://github.com/OpaceDigitalAgency/add-as-preferred-source-button-for-google)
+* [Preferred Source Checker Chrome extension](https://github.com/OpaceDigitalAgency/preferred-source-checker-for-google-chrome-extension)
+* [Opace SEO services](https://opace.agency/services/seo/)
+* [Opace Digital Agency on GitHub](https://github.com/OpaceDigitalAgency)
 
 Independently developed by Opace Digital Agency and not affiliated with, endorsed by or sponsored by Google.
 
