@@ -1,0 +1,48 @@
+/* Editor-only approximation of the front-end presets. */
+
+.psp-editor-preview {
+	display: flex;
+	padding: 4px 0;
+}
+
+.psp-editor-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5em;
+	font-weight: 600;
+	font-size: 16px;
+	line-height: 1.2;
+	padding: 12px 22px;
+	border-radius: 24px;
+	cursor: default;
+	user-select: none;
+}
+
+.psp-editor-btn--google-colours {
+	background: #3367d6;
+	color: #fff;
+}
+
+.psp-editor-btn--neutral {
+	background: #1d2327;
+	color: #fff;
+	border-radius: 6px;
+}
+
+.psp-editor-btn__icon {
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	background: conic-gradient(#ea4335 0 25%, #4285f4 0 50%, #34a853 0 75%, #fbbc05 0 100%);
+	border: 3px solid #fff;
+	box-sizing: border-box;
+}
+
+.psp-editor-preview--native .psp-editor-native-placeholder {
+	display: inline-block;
+	padding: 12px 22px;
+	border: 1px dashed #a7aaad;
+	border-radius: 8px;
+	color: #50575e;
+	font-size: 13px;
+}

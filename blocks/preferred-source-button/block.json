@@ -1,0 +1,35 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "psp/preferred-source-button",
+	"title": "Preferred Source Button",
+	"category": "widgets",
+	"icon": "star-filled",
+	"description": "Invite readers to add your site as a preferred source on Google.",
+	"keywords": [ "google", "preferred source", "follow", "popup" ],
+	"textdomain": "add-as-preferred-source-button-for-google",
+	"attributes": {
+		"style": {
+			"type": "string",
+			"default": ""
+		},
+		"label": {
+			"type": "string",
+			"default": ""
+		},
+		"theme": {
+			"type": "string",
+			"default": ""
+		},
+		"align": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"align": [ "left", "center", "right", "wide" ],
+		"html": false
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./editor.css"
+}

@@ -1,0 +1,23 @@
+{
+	"name": "opace/add-as-preferred-source-button-for-google",
+	"description": "Add as Preferred Source Button, Popup & Analytics for Google (SEO & AI Overviews) — WordPress plugin. Dev tooling only; nothing here ships at runtime.",
+	"type": "wordpress-plugin",
+	"license": "GPL-2.0-or-later",
+	"homepage": "https://opace.agency/add-as-preferred-source-button-for-google/",
+	"authors": [
+		{
+			"name": "Opace Digital Agency",
+			"homepage": "https://opace.agency/"
+		}
+	],
+	"require": {
+		"php": ">=7.4"
+	},
+	"require-dev": {
+		"wp-coding-standards/wpcs": "^3.1",
+		"dealerdirect/phpcodesniffer-composer-installer": "^1.0"
+	},
+	"scripts": {
+		"lint": "phpcs --standard=WordPress-Extra --extensions=php ."
+	}
+}

@@ -1,0 +1,30 @@
+# Copyright (C) 2026 Opace Digital Agency
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Add as Preferred Source Button, Popup & Analytics for Google (SEO & AI Overviews) 1.1.0\n"
+"Report-Msgid-Bugs-To: https://opace.agency/tools/wordpress/add-as-preferred-source-button-for-google/\n"
+"POT-Creation-Date: 2026-08-26T00:00:00+00:00\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"X-Generator: WP-CLI 2.11.0\n"
+"X-Domain: add-as-preferred-source-button-for-google\n"
+
+#. Plugin Name of the plugin
+msgid "Add as Preferred Source Button, Popup & Analytics for Google (SEO & AI Overviews)"
+msgstr ""
+
+#. Description of the plugin
+msgid "Add Google's official Preferred Sources popup button anywhere — block, shortcode, widget, floating banner or auto-placement — with CRO triggers, click analytics, GA4 events, an eligibility checker and GDPR consent mode."
+msgstr ""
+
+#. Author of the plugin
+msgid "Opace Digital Agency"
+msgstr ""
+
+#. Note: regenerate this file with `wp i18n make-pot . languages/add-as-preferred-source-button-for-google.pot`
+#. before release so every translatable string is extracted.
