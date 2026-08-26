@@ -2,7 +2,11 @@
 
 Add a Google Preferred Sources button to WordPress with controlled placements, a direct-link fallback and aggregate click analytics.
 
-**Status:** v1.1.0 is submission-ready and has **not** been submitted to WordPress.org. It is not yet available through the WordPress.org plugin search.
+![Add as Preferred Source Button, Popup & Analytics for Google (SEO & AI Overviews) banner](.wordpress-org/banner-1544x500.png)
+
+*Add as Preferred Source Button, Popup & Analytics for Google (SEO & AI Overviews): a named WordPress tool for SEO and AI Overviews.*
+
+**Status:** v1.1.1 is submission-ready and has **not** been submitted to WordPress.org. It is not yet available through the WordPress.org plugin search.
 
 ## Features
 
@@ -21,7 +25,7 @@ Google's documented Preferred Sources flow lets readers choose sources they want
 
 ### Quick start
 
-1. Until the WordPress.org listing is published, obtain the v1.1.0 ZIP from the project owner and upload it at **Plugins → Add New → Upload Plugin**.
+1. Until the WordPress.org listing is published, obtain the v1.1.1 ZIP from the project owner and upload it at **Plugins → Add New → Upload Plugin**.
 2. Activate the plugin and complete the setup wizard.
 3. Choose a placement under **Preferred Source → Settings**, or insert the **Preferred Source Button** block.
 4. Review impressions, clicks and click-through rate under **Preferred Source → Analytics**.
@@ -43,6 +47,40 @@ Documented filters include:
 - `add_as_preferred_source_event_placements`
 
 Use **Preferred Source → Help & shortcodes** in WordPress for examples, page-builder guidance and each filter's parameters.
+
+## Screenshots
+
+![WordPress Preferred Source settings placement tab with Smart placement and automatic placement controls](assets/screenshots/preferred-source-settings-placement.png)
+
+*Placement settings with Smart placement, automatic placement and supported insertion positions.*
+
+![WordPress Preferred Source design tab with Google-colours button preview and label controls](assets/screenshots/preferred-source-settings-design.png)
+
+*Design settings with button style, live preview, label and theme controls.*
+
+![WordPress Preferred Source triggers tab with banner timing and audience controls](assets/screenshots/preferred-source-settings-triggers.png)
+
+*Banner trigger settings for immediate, scroll-depth and delayed display, plus audience frequency controls.*
+
+![WordPress Preferred Source advanced tab with consent and language settings](assets/screenshots/preferred-source-settings-advanced-eligibility.png)
+
+*Advanced settings with normal or GDPR two-click consent and Google button language options.*
+
+![WordPress Preferred Source analytics dashboard with impressions, button clicks and click-through rate](assets/screenshots/preferred-source-analytics-dashboard.png)
+
+*Analytics dashboard showing aggregate impressions, button clicks and click-through rate; these are trigger metrics, never confirmed additions.*
+
+![WordPress Gutenberg editor with the Preferred Source Button block selected](assets/screenshots/preferred-source-block-editor.png)
+
+*Gutenberg editor with the Preferred Source Button block selected and its block settings visible.*
+
+![WordPress article page with the Preferred Source floating banner and Google-colours button](assets/screenshots/preferred-source-floating-banner.png)
+
+*Front-end floating banner with the Google-colours button and direct-link fallback.*
+
+![WordPress Preferred Source Help and shortcodes reference screen](assets/screenshots/preferred-source-help-shortcodes.png)
+
+*Help & shortcodes reference with setup guidance, shortcode attributes and measurement limits.*
 
 ## Privacy, external service and measurement limits
 

@@ -19,6 +19,28 @@
 	var flushTimer = null;
 	var nonceRetried = false;
 
+	/**
+	 * Build a REST endpoint when WordPress is using pretty or index permalinks.
+	 *
+	 * @param {string} path Endpoint path, including the leading slash.
+	 * @return {string} Endpoint URL.
+	 */
+	function apiUrl( path ) {
+		var base = settings.restUrl || '';
+		var routeMarker = 'rest_route=';
+		var routeIndex = base.indexOf( routeMarker );
+
+		if ( -1 !== routeIndex ) {
+			var routeEnd = base.indexOf( '&', routeIndex );
+			if ( -1 === routeEnd ) {
+				routeEnd = base.length;
+			}
+			return base.slice( 0, routeEnd ) + path + base.slice( routeEnd );
+		}
+
+		return base.replace( /\/?$/, '' ) + path;
+	}
+
 	/* ------------------------------------------------------------------ *
 	 * Safe localStorage helpers (private-mode safety: never crash).
 	 * ------------------------------------------------------------------ */
@@ -123,7 +145,7 @@
 	}
 
 	function sendBatch( batch ) {
-		window.fetch( settings.restUrl + '/event', {
+		window.fetch( apiUrl( '/event' ), {
 			method: 'POST',
 			headers: {
 				'Content-Type': 'application/json',
@@ -133,7 +155,7 @@
 		} ).then( function ( response ) {
 			if ( 403 === response.status && ! nonceRetried ) {
 				nonceRetried = true;
-				window.fetch( settings.restUrl + '/nonce' ).then( function ( r ) {
+				window.fetch( apiUrl( '/nonce' ) ).then( function ( r ) {
 					return r.json();
 				} ).then( function ( data ) {
 					if ( data && data.nonce ) {

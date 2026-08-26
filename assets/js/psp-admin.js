@@ -10,6 +10,30 @@
 	'use strict';
 
 	var admin = window.pspAdmin || {};
+
+	/**
+	 * Build a REST endpoint when WordPress is using pretty or index permalinks.
+	 *
+	 * @param {string} path  Endpoint path, including the leading slash.
+	 * @param {string} query Optional query string without the leading question mark.
+	 * @return {string} Endpoint URL.
+	 */
+	function apiUrl( path, query ) {
+		var base = admin.restUrl || '';
+		var routeMarker = 'rest_route=';
+		var routeIndex = base.indexOf( routeMarker );
+
+		if ( -1 !== routeIndex ) {
+			var routeEnd = base.indexOf( '&', routeIndex );
+			if ( -1 === routeEnd ) {
+				routeEnd = base.length;
+			}
+			base = base.slice( 0, routeEnd ) + path + base.slice( routeEnd );
+			return query ? base + ( -1 === base.indexOf( '?' ) ? '?' : '&' ) + query : base;
+		}
+
+		return base.replace( /\/?$/, '' ) + path + ( query ? '?' + query : '' );
+	}
 	var SVG_NS = 'http://www.w3.org/2000/svg';
 
 	/* ------------------------------------------------------------------ *
@@ -20,7 +44,7 @@
 		if ( ! window.fetch || ! admin.restUrl ) {
 			return;
 		}
-		window.fetch( admin.restUrl + '/dismiss-notice', {
+		window.fetch( apiUrl( '/dismiss-notice' ), {
 			method: 'POST',
 			headers: {
 				'Content-Type': 'application/json',
@@ -258,7 +282,7 @@
 			return;
 		}
 
-		window.fetch( admin.restUrl + '/stats?days=' + days, {
+		window.fetch( apiUrl( '/stats', 'days=' + days ), {
 			headers: { 'X-WP-Nonce': admin.nonce }
 		} ).then( function ( response ) {
 			return response.json();

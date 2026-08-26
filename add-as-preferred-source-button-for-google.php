@@ -3,7 +3,7 @@
  * Plugin Name:       Add as Preferred Source Button, Popup & Analytics for Google (SEO & AI Overviews)
  * Plugin URI:        https://opace.agency/add-as-preferred-source-button-for-google/
  * Description:       Add Google's official Preferred Sources popup button anywhere — block, shortcode, widget, floating banner or auto-placement — with CRO triggers, click analytics, GA4 events, an eligibility checker and GDPR consent mode.
- * Version:           1.1.0
+ * Version:           1.1.1
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Opace Digital Agency
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'PSP_VERSION', '1.1.0' );
+define( 'PSP_VERSION', '1.1.1' );
 define( 'PSP_PLUGIN_FILE', __FILE__ );
 define( 'PSP_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PSP_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

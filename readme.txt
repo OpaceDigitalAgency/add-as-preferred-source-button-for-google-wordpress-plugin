@@ -4,7 +4,7 @@ Tags: preferred-sources, google-search, seo, top-stories, news
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,9 +50,9 @@ Independently developed by Opace Digital Agency and not affiliated with, endorse
 
 == Installation ==
 
-The v1.1.0 plugin is submission-ready but has not been submitted to WordPress.org, so it is not yet searchable in the WordPress plugin directory.
+The v1.1.1 plugin is submission-ready but has not been submitted to WordPress.org, so it is not yet searchable in the WordPress plugin directory.
 
-1. Obtain the v1.1.0 ZIP from the project owner, then go to Plugins → Add New → Upload Plugin in WordPress.
+1. Obtain the v1.1.1 ZIP from the project owner, then go to Plugins → Add New → Upload Plugin in WordPress.
 2. Upload, install and activate the ZIP.
 3. Complete the setup wizard to review address guidance, choose a button style and enable a placement.
 4. Open Preferred Source → Settings to refine placement, triggers, analytics and consent mode.
@@ -93,14 +93,14 @@ No. It integrates Google's publicly documented Preferred Sources button. Google 
 
 == Screenshots ==
 
-1. Settings placement tab with Smart placement, automatic placement, banner and targeting controls.
-2. Settings design tab with button styles, live preview and banner copy controls.
-3. Preferred Source Button block in the editor with style, label and theme controls.
-4. Floating banner with the Google-colours button on an article.
-5. Google's hosted Preferred Sources popup opened from the button.
-6. Analytics dashboard with impressions, button clicks and click-through rate.
-7. Smart placement report with per-placement click-through rate and current winner.
-8. Help & shortcodes reference screen.
+1. Settings placement tab with Smart placement, automatic placement and supported insertion positions.
+2. Settings design tab with button styles, live preview, label and theme controls.
+3. Banner trigger settings for immediate, scroll-depth and delayed display, plus audience frequency controls.
+4. Advanced consent and Google button language settings.
+5. Analytics dashboard with aggregate impressions, button clicks and click-through rate. These are trigger metrics, never confirmed additions.
+6. Gutenberg editor with the Preferred Source Button block selected and its block settings visible.
+7. Front-end floating banner with the Google-colours button and direct-link fallback.
+8. Help & shortcodes reference with setup guidance and measurement limits.
 
 == Changelog ==
 
@@ -110,6 +110,10 @@ No. It integrates Google's publicly documented Preferred Sources button. Google 
 * Added per-placement analytics and the Help & shortcodes screen.
 * Refreshed the settings interface.
 
+= 1.1.1 =
+* Fixed REST endpoint URLs when WordPress uses index permalinks.
+* Added the block editor asset manifest so the Preferred Source Button block loads with its dependencies.
+
 = 1.0.0 =
 * Added the Google popup flow and direct-link fallback, block, shortcodes, widget, banner, placement controls, click analytics, eligibility guidance, consent mode, multisite settings and white-label filter.
 
@@ -117,3 +121,6 @@ No. It integrates Google's publicly documented Preferred Sources button. Google 
 
 = 1.1.0 =
 Adds Smart placement, per-placement click analytics and the Help & shortcodes screen.
+
+= 1.1.1 =
+Fixes analytics requests on index-permalink sites and block editor loading.
