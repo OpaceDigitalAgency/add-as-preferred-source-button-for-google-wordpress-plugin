@@ -4,7 +4,7 @@ Tags: preferred-sources, google-search, seo, top-stories, news
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,11 +14,11 @@ Let readers open Google's Preferred Sources popup from WordPress, with placement
 
 Add Google's hosted Preferred Sources popup button to a WordPress site. Readers can choose a source in Google's own flow without leaving the page. Custom button presets use Google's direct preferences link if the script cannot load; the native style includes a no-JavaScript fallback.
 
-A reader's choice is a personalisation signal, not a site-wide ranking change. It may affect what Google shows that reader in relevant Top Stories, Discover, AI Overviews and AI Mode results. The button does not guarantee inclusion, traffic or visibility, and your content must remain relevant.
+A reader's choice is a personalisation signal, not a site-wide ranking change. Google says fresh and relevant content from a selected source is more likely to appear in that reader's Top Stories and may receive a preferred badge in AI Overviews and AI Mode. Google also reports roughly twice the click-through after a user selects a source. The button does not guarantee inclusion, traffic, AI citations or visibility, and your content must remain relevant. See [Google's publisher guidance](https://developers.google.com/search/docs/appearance/preferred-sources) and [click-through finding](https://blog.google/products-and-platforms/products/search/preferred-sources-language-expansion/).
 
 = Button, placement and controls =
 
-* Place the button with a Gutenberg block, shortcode, classic widget, floating banner, footer, after the first H2 or at the end of content.
+* Place the button with the Gutenberg block, `[preferred_source_popup]`, `[preferred_source_button]` or `[psp_button]` shortcode, classic widget, floating banner, footer, after the first H2 or at the end of content.
 * Use Smart placement to rotate five supported positions while learning, then favour the highest measured click-through rate with continued exploration. It uses aggregate click data and does not measure completed additions.
 * Show a banner immediately, after scroll depth or delay, or on desktop exit intent. Returning-visitor and post-click or dismissal suppression controls are included.
 * Choose Google's native button or custom Google-colours and neutral presets, with light, dark and language settings.
@@ -28,7 +28,9 @@ A reader's choice is a personalisation signal, not a site-wide ranking change. I
 * Record anonymous aggregate impressions, clicks and click-through rate for 30 or 90 days, with a per-placement table. Optional GA4/dataLayer events record clicks only.
 * Check whether the WordPress address is a domain or subdomain. Google does not offer an eligibility API, so the plugin links to Google's preferences tool for an owner to check the site manually. Subdirectories are not eligible.
 * Enable GDPR two-click mode to defer the Google script until a reader agrees. Declining uses the direct preferences link.
-* Use multisite defaults, optional settings locking and a documented white-label filter for agency installations.
+* Use network activation-safe defaults, per-site settings, optional network settings locking and a documented white-label filter for agency installations.
+
+For agency and multisite deployments, network administrators can set shared defaults from **Preferred Source: Network defaults**. Each site keeps its own settings unless the network administrator enables locking; the white-label filter can remove Opace branding from the admin footer.
 
 = External services and privacy =
 
@@ -54,9 +56,9 @@ Independently developed by Opace Digital Agency and not affiliated with, endorse
 
 == Installation ==
 
-The v1.1.1 plugin is submission-ready but has not been submitted to WordPress.org, so it is not yet searchable in the WordPress plugin directory.
+The v1.1.2 plugin is submission-ready but has not been submitted to WordPress.org, so it is not yet searchable in the WordPress plugin directory.
 
-1. Obtain the v1.1.1 ZIP from the project owner, then go to Plugins → Add New → Upload Plugin in WordPress.
+1. Obtain the v1.1.2 ZIP from the project owner, then go to Plugins → Add New → Upload Plugin in WordPress.
 2. Upload, install and activate the ZIP.
 3. Complete the setup wizard to review address guidance, choose a button style and enable a placement.
 4. Open Preferred Source → Settings to refine placement, triggers, analytics and consent mode.
@@ -108,6 +110,9 @@ No. It integrates Google's publicly documented Preferred Sources button. Google 
 
 == Changelog ==
 
+= 1.1.2 =
+* Refreshed the directory documentation with the complete shortcode list and clearer multisite and agency deployment guidance; no runtime behaviour changed.
+
 = 1.1.0 =
 * Added Smart placement with five supported candidates and aggregate click-through-rate selection.
 * Added content-aware mid-content and longest-early-paragraph insertion points.
@@ -122,6 +127,9 @@ No. It integrates Google's publicly documented Preferred Sources button. Google 
 * Added the Google popup flow and direct-link fallback, block, shortcodes, widget, banner, placement controls, click analytics, eligibility guidance, consent mode, multisite settings and white-label filter.
 
 == Upgrade Notice ==
+
+= 1.1.2 =
+Documentation-only refresh with the complete shortcode list and clearer multisite and agency deployment guidance.
 
 = 1.1.0 =
 Adds Smart placement, per-placement click analytics and the Help & shortcodes screen.

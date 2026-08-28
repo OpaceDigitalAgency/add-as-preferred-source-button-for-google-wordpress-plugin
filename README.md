@@ -1,31 +1,59 @@
-# Add as Preferred Source Button, Popup & Analytics for Google (SEO & AI Overviews)
+# Add as Preferred Source Button, Popup & Analytics for Google (SEO & AI Overviews) — WordPress Plugin
 
 Add a Google Preferred Sources button to WordPress with controlled placements, a direct-link fallback and aggregate click analytics.
 
 ![Add as Preferred Source Button, Popup & Analytics for Google (SEO & AI Overviews) banner](.wordpress-org/banner-1544x500.png)
 
-*Add as Preferred Source Button, Popup & Analytics for Google (SEO & AI Overviews): a named WordPress tool for SEO and AI Overviews.*
+_Add as Preferred Source Button, Popup & Analytics for Google (SEO & AI Overviews): a named WordPress tool for SEO and AI Overviews._
 
-**Status:** v1.1.1 is submission-ready and has **not** been submitted to WordPress.org. It is not yet available through the WordPress.org plugin search.
+**Status:** v1.1.2 is submission-ready and has **not** been submitted to WordPress.org. It is not yet available through the WordPress.org plugin search.
+
+## What the Preferred Sources button changes in Google
+
+The button gives a reader a direct route to choose your domain as a Preferred Source in Google. For that reader, Google says fresh and relevant content from selected sources is more likely to appear in **Top Stories** and may receive a Preferred Sources badge in **AI Mode** and **AI Overviews**. Google also reports that people who select a source are about twice as likely to click through to it.
+
+This is a reader-level preference, not a site-wide ranking factor or a promise of rankings, traffic, inclusion or AI citations. The SEO value is a clearer opt-in journey back to your publication: you make Google's preference control visible at the moment a reader already values your content, while Google still applies freshness, relevance, prominence and authoritativeness signals.
+
+[Read Google's publisher guidance](https://developers.google.com/search/docs/appearance/preferred-sources) · [See Google's click-through finding](https://blog.google/products-and-platforms/products/search/preferred-sources-language-expansion/) · [Open Google's source preferences tool](https://www.google.com/preferences/source)
+
+![WordPress Gutenberg editor showing a Preferred Source Button in the article canvas and its block settings](assets/screenshots/preferred-source-block-editor.png)
+
+_A real Gutenberg block with the Google-colours button visible in context, rather than an empty editor canvas._
 
 ## Features
 
 Google's documented Preferred Sources flow lets readers choose sources they want to see more often in relevant Google surfaces. This plugin places Google's hosted popup button on a WordPress site. Custom button presets can use Google's direct preferences link when the script cannot load; the native style includes a no-JavaScript fallback.
 
-| Feature | Verified behaviour |
-| --- | --- |
-| Button and fallback | Uses Google's hosted `publisher.js` popup flow. Custom presets use a direct preferences-link fallback; the native style includes a no-JavaScript fallback. |
-| Placement | Gutenberg block, three shortcodes, classic widget, floating banner, footer, after the first H2 and end-of-content placement. |
-| Smart placement | Rotates five supported positions while learning, then favours the highest measured click-through rate with continued exploration. It measures clicks, not completed additions. |
-| Analytics | Anonymous aggregate impressions, clicks and click-through rate over 30 or 90 days; optional GA4/dataLayer click event. |
-| Consent and eligibility | Optional two-click consent before the Google script loads, plus domain, subdomain and local-address guidance. |
-| Agency controls | Multisite defaults, optional settings locking and documented white-label filters. |
+| Feature                 | Verified behaviour                                                                                                                                                                                |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Button and fallback     | Uses Google's hosted `publisher.js` popup flow. Custom presets use a direct preferences-link fallback; the native style includes a no-JavaScript fallback.                                        |
+| Placement               | Gutenberg block, `[preferred_source_popup]`, `[preferred_source_button]` and `[psp_button]` shortcodes, classic widget, floating banner, footer, after the first H2 and end-of-content placement. |
+| Smart placement         | Rotates five supported positions while learning, then favours the highest measured click-through rate with continued exploration. It measures clicks, not completed additions.                    |
+| Analytics               | Anonymous aggregate impressions, clicks and click-through rate over 30 or 90 days; optional GA4/dataLayer click event.                                                                            |
+| Consent and eligibility | Optional two-click consent before the Google script loads, plus domain, subdomain and local-address guidance.                                                                                     |
+| Agency controls         | Network activation-safe defaults, per-site settings, optional network settings locking and documented white-label filters.                                                                        |
+
+## Why this WordPress plugin is different
+
+This is a complete publishing and conversion toolkit, not just a deeplink. Current WordPress.org listings reviewed on 28 August 2026 provide parts of the journey; none documents this complete combination:
+
+- **Official popup with automatic fallback:** Google's hosted SDK where it can render, backed by a direct preferences link when it cannot.
+- **Five-position Smart placement:** rotates supported content-aware positions, learns from measured click-through rate, then favours the strongest placement while continuing limited exploration.
+- **Conversion triggers:** immediate, scroll-depth, time-on-page, exit-intent and returning-visitor targeting, with post-click and post-dismiss suppression.
+- **Honest analytics:** anonymous impressions, clicks and click-through rate for 30 or 90 days, plus optional GA4/dataLayer click events. These are labelled as clicks, never confirmed Google additions.
+- **Eligibility guidance:** warns about localhost, staging, IP addresses and the subdirectory trap before a publisher mistakes a technical preview for Google eligibility.
+- **Agency and multisite controls:** network defaults, optional locking, per-site overrides and a documented white-label filter.
+- **Consent choice:** optional GDPR two-click mode defers Google's script until the reader agrees.
+- **Full placement toolkit:** Gutenberg block, three shortcode names, classic widget, automatic article positions and floating banner.
+- **Release discipline:** a clean official Plugin Check result, setup wizard, in-product help and agency-backed support.
+
+Individual features may exist elsewhere. The distinction is the verified combination and the explicit measurement limits, not a claim that every alternative lacks every feature.
 
 ## Installation
 
 ### Quick start
 
-1. Until the WordPress.org listing is published, obtain the v1.1.1 ZIP from the project owner and upload it at **Plugins → Add New → Upload Plugin**.
+1. Until the WordPress.org listing is published, obtain the v1.1.2 ZIP from the project owner and upload it at **Plugins → Add New → Upload Plugin**.
 2. Activate the plugin and complete the setup wizard.
 3. Choose a placement under **Preferred Source → Settings**, or insert the **Preferred Source Button** block.
 4. Review impressions, clicks and click-through rate under **Preferred Source → Analytics**.
@@ -48,39 +76,37 @@ Documented filters include:
 
 Use **Preferred Source → Help & shortcodes** in WordPress for examples, page-builder guidance and each filter's parameters.
 
+For agency and multisite deployments, network administrators can set shared defaults from **Preferred Source: Network defaults**. Each site keeps its own settings unless the network administrator enables locking; network activation remains safe and the white-label filter can remove Opace branding from the admin footer.
+
 ## Screenshots
 
 ![WordPress Preferred Source settings placement tab with Smart placement and automatic placement controls](assets/screenshots/preferred-source-settings-placement.png)
 
-*Placement settings with Smart placement, automatic placement and supported insertion positions.*
+_Placement settings with Smart placement, automatic placement and supported insertion positions._
 
 ![WordPress Preferred Source design tab with Google-colours button preview and label controls](assets/screenshots/preferred-source-settings-design.png)
 
-*Design settings with button style, live preview, label and theme controls.*
+_Design settings with button style, live preview, label and theme controls._
 
 ![WordPress Preferred Source triggers tab with banner timing and audience controls](assets/screenshots/preferred-source-settings-triggers.png)
 
-*Banner trigger settings for immediate, scroll-depth and delayed display, plus audience frequency controls.*
+_Banner trigger settings for immediate, scroll-depth and delayed display, plus audience frequency controls._
 
 ![WordPress Preferred Source advanced tab with consent and language settings](assets/screenshots/preferred-source-settings-advanced-eligibility.png)
 
-*Advanced settings with normal or GDPR two-click consent and Google button language options.*
+_Advanced settings with normal or GDPR two-click consent and Google button language options._
 
 ![WordPress Preferred Source analytics dashboard with impressions, button clicks and click-through rate](assets/screenshots/preferred-source-analytics-dashboard.png)
 
-*Analytics dashboard showing aggregate impressions, button clicks and click-through rate; these are trigger metrics, never confirmed additions.*
-
-![WordPress Gutenberg editor with the Preferred Source Button block selected](assets/screenshots/preferred-source-block-editor.png)
-
-*Gutenberg editor with the Preferred Source Button block selected and its block settings visible.*
+_Analytics dashboard showing aggregate impressions, button clicks and click-through rate; these are trigger metrics, never confirmed additions._
 
 ![WordPress article page with the Preferred Source floating banner and Google-colours button](assets/screenshots/preferred-source-floating-banner.png)
 
-*Front-end floating banner with the Google-colours button and direct-link fallback.*
+_Front-end floating banner with the Google-colours button and direct-link fallback._
 
 ![WordPress Preferred Source Help and shortcodes reference screen](assets/screenshots/preferred-source-help-shortcodes.png)
 
-*Help & shortcodes reference with setup guidance, shortcode attributes and measurement limits.*
+_Help & shortcodes reference with setup guidance, shortcode attributes and measurement limits._
 
 ## Privacy, external service and measurement limits
 
