@@ -1,6 +1,6 @@
 === Add as Preferred Source Button, Popup & Analytics for Google (SEO & AI Overviews) ===
 Contributors: opace
-Tags: preferred-sources, google-search, seo, top-stories, news
+Tags: preferred-sources, google-search, seo, gutenberg, analytics
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
@@ -9,6 +9,8 @@ License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Let readers open Google's Preferred Sources popup from WordPress, with placement controls and honest click analytics.
+
+Need to audit a live implementation first? [Install the free Preferred Source Checker for Chrome](https://chromewebstore.google.com/detail/add-as-preferred-source-b/dnifhlampnjpfigeniaoihblbdegijgp) to check eligibility, the publisher SDK, button rendering and the fallback link.
 
 == Description ==
 

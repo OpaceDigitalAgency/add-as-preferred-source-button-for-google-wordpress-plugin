@@ -8,6 +8,8 @@ _Add as Preferred Source Button, Popup & Analytics for Google (SEO & AI Overview
 
 **Status:** v1.1.2 was submitted to WordPress.org on 28 August 2026 and is awaiting review. It is not yet available through the WordPress.org plugin search.
 
+**Check a live implementation:** [Install the free Preferred Source Checker for Chrome](https://chromewebstore.google.com/detail/add-as-preferred-source-b/dnifhlampnjpfigeniaoihblbdegijgp) to audit eligibility, the publisher SDK, button rendering and the fallback link on the page you are viewing.
+
 ## What the Preferred Sources button changes in Google
 
 The button gives a reader a direct route to choose your domain as a Preferred Source in Google. For that reader, Google says fresh and relevant content from selected sources is more likely to appear in **Top Stories** and may receive a Preferred Sources badge in **AI Mode** and **AI Overviews**. Google also reports that people who select a source are about twice as likely to click through to it.
