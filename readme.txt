@@ -44,11 +44,11 @@ Google's SDK has no completion callback, promise or event. Analytics record impr
 
 = Related Preferred Sources tools =
 
-* [Preferred Sources suite hub](https://opace.agency/add-as-preferred-source-button-for-google/)
-* [Eligibility checker](https://opace.agency/add-as-preferred-source-button-for-google/button-checker/)
-* [Button and code generator](https://opace.agency/add-as-preferred-source-button-for-google/button-generator/)
+* [Preferred Sources suite hub](https://opace.agency/tools/suite/add-as-preferred-source-button-for-google/)
+* [Eligibility checker](https://opace.agency/tools/suite/add-as-preferred-source-button-for-google/button-checker/)
+* [Button and code generator](https://opace.agency/tools/suite/add-as-preferred-source-button-for-google/button-generator/)
 * [Preferred Sources framework packages for React, Vue, Svelte and Astro](https://github.com/OpaceDigitalAgency/add-as-preferred-source-button-for-google)
-* [Preferred Source Checker Chrome extension](https://github.com/OpaceDigitalAgency/preferred-source-checker-for-google-chrome-extension)
+* [Install the Preferred Source Checker Chrome extension](https://chromewebstore.google.com/detail/add-as-preferred-source-b/dnifhlampnjpfigeniaoihblbdegijgp) or [inspect its source](https://github.com/OpaceDigitalAgency/preferred-source-checker-for-google-chrome-extension)
 * [Opace SEO services](https://opace.agency/services/seo/)
 * [Opace Digital Agency on GitHub](https://github.com/OpaceDigitalAgency)
 
@@ -56,7 +56,7 @@ Independently developed by Opace Digital Agency and not affiliated with, endorse
 
 == Installation ==
 
-The v1.1.2 plugin is submission-ready but has not been submitted to WordPress.org, so it is not yet searchable in the WordPress plugin directory.
+The v1.1.2 plugin was submitted to WordPress.org on 28 August 2026 and is awaiting review, so it is not yet searchable in the WordPress plugin directory.
 
 1. Obtain the v1.1.2 ZIP from the project owner, then go to Plugins → Add New → Upload Plugin in WordPress.
 2. Upload, install and activate the ZIP.
