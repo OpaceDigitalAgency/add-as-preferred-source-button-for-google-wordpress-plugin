@@ -28,7 +28,7 @@ final class Schema {
 	 */
 	public static function table_name() {
 		global $wpdb;
-		return $wpdb->prefix . 'psp_stats';
+		return $wpdb->prefix . 'opsrc_stats';
 	}
 
 	/**
@@ -41,7 +41,7 @@ final class Schema {
 	public static function install() {
 		global $wpdb;
 
-		$installed = (int) get_option( 'psp_db_version', 0 );
+		$installed = (int) get_option( 'opsrc_db_version', 0 );
 		if ( self::DB_VERSION === $installed && self::table_exists() ) {
 			return;
 		}
@@ -64,7 +64,7 @@ final class Schema {
 
 		dbDelta( $sql );
 
-		update_option( 'psp_db_version', self::DB_VERSION );
+		update_option( 'opsrc_db_version', self::DB_VERSION );
 	}
 
 	/**

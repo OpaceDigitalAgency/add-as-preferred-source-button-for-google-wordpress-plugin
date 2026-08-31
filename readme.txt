@@ -1,18 +1,18 @@
-=== Add as Preferred Source Button, Popup & Analytics for Google (SEO & AI Overviews) ===
-Contributors: opace
+=== Opace Preferred Source Button & Analytics for Google ===
+Contributors: opacewebdesign
 Tags: preferred-sources, google-search, seo, gutenberg, analytics
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Let readers open Google's Preferred Sources popup from WordPress, with placement controls and honest click analytics.
 
-Need to audit a live implementation first? [Install the free Preferred Source Checker for Chrome](https://chromewebstore.google.com/detail/add-as-preferred-source-b/dnifhlampnjpfigeniaoihblbdegijgp) to check eligibility, the publisher SDK, button rendering and the fallback link.
-
 == Description ==
+
+Need to audit a live implementation first? [Install the free Preferred Source Checker for Chrome](https://chromewebstore.google.com/detail/add-as-preferred-source-b/dnifhlampnjpfigeniaoihblbdegijgp) to check eligibility, the publisher SDK, button rendering and the fallback link.
 
 Add Google's hosted Preferred Sources popup button to a WordPress site. Readers can choose a source in Google's own flow without leaving the page. Custom button presets use Google's direct preferences link if the script cannot load; the native style includes a no-JavaScript fallback.
 
@@ -20,7 +20,7 @@ A reader's choice is a personalisation signal, not a site-wide ranking change. G
 
 = Button, placement and controls =
 
-* Place the button with the Gutenberg block, `[preferred_source_popup]`, `[preferred_source_button]` or `[psp_button]` shortcode, classic widget, floating banner, footer, after the first H2 or at the end of content.
+* Place the button with the Gutenberg block, `[opace_preferred_source]`, `[opace_preferred_source_button]` or `[opsrc_button]` shortcode, classic widget, floating banner, footer, after the first H2 or at the end of content.
 * Use Smart placement to rotate five supported positions while learning, then favour the highest measured click-through rate with continued exploration. It uses aggregate click data and does not measure completed additions.
 * Show a banner immediately, after scroll depth or delay, or on desktop exit intent. Returning-visitor and post-click or dismissal suppression controls are included.
 * Choose Google's native button or custom Google-colours and neutral presets, with light, dark and language settings.
@@ -58,10 +58,8 @@ Independently developed by Opace Digital Agency and not affiliated with, endorse
 
 == Installation ==
 
-The v1.1.2 plugin was submitted to WordPress.org on 28 August 2026 and is awaiting review, so it is not yet searchable in the WordPress plugin directory.
-
-1. Obtain the v1.1.2 ZIP from the project owner, then go to Plugins → Add New → Upload Plugin in WordPress.
-2. Upload, install and activate the ZIP.
+1. In your WordPress admin, go to Plugins → Add New and search for "Opace Preferred Source", or upload the plugin ZIP via Plugins → Add New → Upload Plugin.
+2. Install and activate the plugin.
 3. Complete the setup wizard to review address guidance, choose a button style and enable a placement.
 4. Open Preferred Source → Settings to refine placement, triggers, analytics and consent mode.
 
@@ -85,11 +83,11 @@ Custom button presets open Google's direct source-preferences link. With JavaScr
 
 = Does the plugin load data from Google? =
 
-It loads Google's hosted `publisher.js` on pages where a button or banner renders. Enable two-click mode to wait for reader agreement. The script tag also includes `data-psp-sdk="1"` for consent-management tools that target scripts by attribute.
+It loads Google's hosted `publisher.js` on pages where a button or banner renders. Enable two-click mode to wait for reader agreement. The script tag also includes `data-opsrc-sdk="1"` for consent-management tools that target scripts by attribute.
 
 = What are the shortcodes? =
 
-Use `[preferred_source_popup]`, `[preferred_source_button]` or `[psp_button]`. All accept `style`, `label`, `theme`, `lang` and `align`. Use Preferred Source → Help & shortcodes for examples and developer-filter guidance.
+Use `[opace_preferred_source]`, `[opace_preferred_source_button]` or `[opsrc_button]`. All accept `style`, `label`, `theme`, `lang` and `align`. Use Preferred Source → Help & shortcodes for examples and developer-filter guidance.
 
 = Can I change the button or white-label the admin? =
 
@@ -112,6 +110,11 @@ No. It integrates Google's publicly documented Preferred Sources button. Google 
 
 == Changelog ==
 
+= 1.1.3 =
+* Renamed the plugin to Opace Preferred Source Button & Analytics for Google.
+* Renamed all stored options, transients, script handles, the REST namespace, the analytics table, the cron hook and the shortcodes to the unique `opsrc`/`opace` prefixes. The shortcodes are now `[opace_preferred_source]`, `[opace_preferred_source_button]` and `[opsrc_button]`.
+* Rewrote the installation instructions for the plugin directory.
+
 = 1.1.2 =
 * Refreshed the directory documentation with the complete shortcode list and clearer multisite and agency deployment guidance; no runtime behaviour changed.
 
@@ -129,6 +132,9 @@ No. It integrates Google's publicly documented Preferred Sources button. Google 
 * Added the Google popup flow and direct-link fallback, block, shortcodes, widget, banner, placement controls, click analytics, eligibility guidance, consent mode, multisite settings and white-label filter.
 
 == Upgrade Notice ==
+
+= 1.1.3 =
+Renames the plugin and its internal prefixes for WordPress.org directory compliance; shortcode names have changed.
 
 = 1.1.2 =
 Documentation-only refresh with the complete shortcode list and clearer multisite and agency deployment guidance.

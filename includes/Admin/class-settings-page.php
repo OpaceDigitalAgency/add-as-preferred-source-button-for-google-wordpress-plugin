@@ -41,7 +41,7 @@ final class Settings_Page {
 	 */
 	public function register_settings() {
 		register_setting(
-			'psp_settings_group',
+			'opsrc_settings_group',
 			Settings::OPTION,
 			array(
 				'type'              => 'array',
@@ -86,8 +86,8 @@ final class Settings_Page {
 			$active = 'placement';
 		}
 		?>
-		<div class="wrap psp-wrap">
-			<div class="psp-header">
+		<div class="wrap opsrc-wrap">
+			<div class="opsrc-header">
 				<h1><?php echo esc_html( $branding['page_title'] ); ?></h1>
 			</div>
 
@@ -95,18 +95,18 @@ final class Settings_Page {
 				<div class="notice notice-info"><p><?php esc_html_e( 'These settings are managed by your network administrator.', 'add-as-preferred-source-button-for-google' ); ?></p></div>
 			<?php endif; ?>
 
-			<nav class="psp-tabs" aria-label="<?php esc_attr_e( 'Settings sections', 'add-as-preferred-source-button-for-google' ); ?>">
+			<nav class="opsrc-tabs" aria-label="<?php esc_attr_e( 'Settings sections', 'add-as-preferred-source-button-for-google' ); ?>">
 				<?php foreach ( $tabs as $slug => $label ) : ?>
-					<a class="psp-tab <?php echo $slug === $active ? 'psp-tab--active' : ''; ?>"
+					<a class="opsrc-tab <?php echo $slug === $active ? 'opsrc-tab--active' : ''; ?>"
 						<?php echo $slug === $active ? 'aria-current="page"' : ''; ?>
-						href="<?php echo esc_url( admin_url( 'admin.php?page=psp-settings&tab=' . $slug ) ); ?>"><?php echo esc_html( $label ); ?></a>
+						href="<?php echo esc_url( admin_url( 'admin.php?page=opsrc-settings&tab=' . $slug ) ); ?>"><?php echo esc_html( $label ); ?></a>
 				<?php endforeach; ?>
 			</nav>
 
-			<form method="post" action="<?php echo esc_url( admin_url( 'options.php' ) ); ?>" class="psp-form">
-				<?php settings_fields( 'psp_settings_group' ); ?>
+			<form method="post" action="<?php echo esc_url( admin_url( 'options.php' ) ); ?>" class="opsrc-form">
+				<?php settings_fields( 'opsrc_settings_group' ); ?>
 				<input type="hidden" name="<?php echo esc_attr( Settings::OPTION ); ?>[_tab]" value="<?php echo esc_attr( $active ); ?>">
-				<fieldset <?php disabled( $locked ); ?> class="psp-fieldset">
+				<fieldset <?php disabled( $locked ); ?> class="opsrc-fieldset">
 					<?php
 					switch ( $active ) {
 						case 'design':
@@ -128,7 +128,7 @@ final class Settings_Page {
 				</fieldset>
 				<?php
 				if ( ! $locked ) {
-					submit_button( __( 'Save changes', 'add-as-preferred-source-button-for-google' ), 'primary psp-save' );
+					submit_button( __( 'Save changes', 'add-as-preferred-source-button-for-google' ), 'primary opsrc-save' );
 				}
 				?>
 			</form>
@@ -163,12 +163,12 @@ final class Settings_Page {
 	 */
 	private static function section_open( $title, $desc = '' ) {
 		?>
-		<section class="psp-section psp-card psp-card--gradient-top">
-			<h2 class="psp-section__title"><?php echo esc_html( $title ); ?></h2>
+		<section class="opsrc-section opsrc-card opsrc-card--gradient-top">
+			<h2 class="opsrc-section__title"><?php echo esc_html( $title ); ?></h2>
 			<?php if ( '' !== $desc ) : ?>
-				<p class="psp-section__desc"><?php echo esc_html( $desc ); ?></p>
+				<p class="opsrc-section__desc"><?php echo esc_html( $desc ); ?></p>
 			<?php endif; ?>
-			<div class="psp-section__body">
+			<div class="opsrc-section__body">
 		<?php
 	}
 
@@ -197,14 +197,14 @@ final class Settings_Page {
 	 */
 	private static function toggle( $key, $label, $checked, $desc = '', $extra = '' ) {
 		?>
-		<div class="psp-field psp-field--toggle">
-			<label class="psp-toggle">
-				<input type="checkbox" class="psp-toggle__input <?php echo esc_attr( $extra ); ?>" name="<?php echo esc_attr( self::name( $key ) ); ?>" value="1" <?php checked( $checked ); ?>>
-				<span class="psp-toggle__track" aria-hidden="true"></span>
-				<span class="psp-toggle__label"><?php echo esc_html( $label ); ?></span>
+		<div class="opsrc-field opsrc-field--toggle">
+			<label class="opsrc-toggle">
+				<input type="checkbox" class="opsrc-toggle__input <?php echo esc_attr( $extra ); ?>" name="<?php echo esc_attr( self::name( $key ) ); ?>" value="1" <?php checked( $checked ); ?>>
+				<span class="opsrc-toggle__track" aria-hidden="true"></span>
+				<span class="opsrc-toggle__label"><?php echo esc_html( $label ); ?></span>
 			</label>
 			<?php if ( '' !== $desc ) : ?>
-				<p class="psp-field__desc"><?php echo esc_html( $desc ); ?></p>
+				<p class="opsrc-field__desc"><?php echo esc_html( $desc ); ?></p>
 			<?php endif; ?>
 		</div>
 		<?php
@@ -222,11 +222,11 @@ final class Settings_Page {
 	 */
 	private static function pills( $key, array $options, $current, $legend, $extra = '' ) {
 		?>
-		<div class="psp-pills" role="radiogroup" aria-label="<?php echo esc_attr( $legend ); ?>">
+		<div class="opsrc-pills" role="radiogroup" aria-label="<?php echo esc_attr( $legend ); ?>">
 			<?php foreach ( $options as $value => $label ) : ?>
-				<label class="psp-pill">
-					<input type="radio" class="psp-pill__input <?php echo esc_attr( $extra ); ?>" name="<?php echo esc_attr( self::name( $key ) ); ?>" value="<?php echo esc_attr( $value ); ?>" <?php checked( $current, $value ); ?>>
-					<span class="psp-pill__face"><?php echo esc_html( $label ); ?></span>
+				<label class="opsrc-pill">
+					<input type="radio" class="opsrc-pill__input <?php echo esc_attr( $extra ); ?>" name="<?php echo esc_attr( self::name( $key ) ); ?>" value="<?php echo esc_attr( $value ); ?>" <?php checked( $current, $value ); ?>>
+					<span class="opsrc-pill__face"><?php echo esc_html( $label ); ?></span>
 				</label>
 			<?php endforeach; ?>
 		</div>
@@ -254,7 +254,7 @@ final class Settings_Page {
 			__( 'Shows one placement per pageview, learns from your own click stats, then favours the winner. Manual placement options below are ignored while this is on.', 'add-as-preferred-source-button-for-google' )
 		);
 		?>
-		<details class="psp-details">
+		<details class="opsrc-details">
 			<summary><?php esc_html_e( 'How smart placement works', 'add-as-preferred-source-button-for-google' ); ?></summary>
 			<p><?php esc_html_e( 'Five candidates are rotated: after the first H2, mid-content (the paragraph closest to the halfway point by word count, skipping quotes, tables, code and images), after your longest early paragraph, at the end of content, and the floating banner. Rotation is even until each candidate has around 200 impressions, then the best click-through rate is served on 9 in 10 pageviews, with 1 in 10 kept for exploration. Performance is measured as clicks per impression from your own aggregated stats; no visitor is tracked. Posts with fewer than six paragraphs fall back to end of content.', 'add-as-preferred-source-button-for-google' ); ?></p>
 		</details>
@@ -293,8 +293,8 @@ final class Settings_Page {
 			! empty( $v['banner_enabled'] )
 		);
 		?>
-		<div class="psp-field">
-			<span class="psp-field__label"><?php esc_html_e( 'Position', 'add-as-preferred-source-button-for-google' ); ?></span>
+		<div class="opsrc-field">
+			<span class="opsrc-field__label"><?php esc_html_e( 'Position', 'add-as-preferred-source-button-for-google' ); ?></span>
 			<?php
 			self::pills(
 				'banner_position',
@@ -315,11 +315,11 @@ final class Settings_Page {
 			__( 'Where auto-placement and the banner are allowed to appear.', 'add-as-preferred-source-button-for-google' )
 		);
 		?>
-		<div class="psp-field">
-			<span class="psp-field__label"><?php esc_html_e( 'Post types', 'add-as-preferred-source-button-for-google' ); ?></span>
-			<div class="psp-checks">
+		<div class="opsrc-field">
+			<span class="opsrc-field__label"><?php esc_html_e( 'Post types', 'add-as-preferred-source-button-for-google' ); ?></span>
+			<div class="opsrc-checks">
 				<?php foreach ( $post_types as $slug => $object ) : ?>
-					<label class="psp-check"><input type="checkbox" name="<?php echo esc_attr( self::name( 'post_types' ) ); ?>[]" value="<?php echo esc_attr( $slug ); ?>" <?php checked( in_array( $slug, (array) $v['post_types'], true ) ); ?>> <?php echo esc_html( $object->labels->name ); ?></label>
+					<label class="opsrc-check"><input type="checkbox" name="<?php echo esc_attr( self::name( 'post_types' ) ); ?>[]" value="<?php echo esc_attr( $slug ); ?>" <?php checked( in_array( $slug, (array) $v['post_types'], true ) ); ?>> <?php echo esc_html( $object->labels->name ); ?></label>
 				<?php endforeach; ?>
 			</div>
 		</div>
@@ -330,16 +330,16 @@ final class Settings_Page {
 			! empty( $v['show_front_page'] )
 		);
 		?>
-		<div class="psp-field">
-			<label class="psp-field__label" for="psp-excluded-ids"><?php esc_html_e( 'Excluded post/page IDs (comma-separated)', 'add-as-preferred-source-button-for-google' ); ?></label>
-			<input type="text" id="psp-excluded-ids" class="psp-input regular-text" name="<?php echo esc_attr( self::name( 'excluded_ids' ) ); ?>" value="<?php echo esc_attr( implode( ',', (array) $v['excluded_ids'] ) ); ?>">
+		<div class="opsrc-field">
+			<label class="opsrc-field__label" for="opsrc-excluded-ids"><?php esc_html_e( 'Excluded post/page IDs (comma-separated)', 'add-as-preferred-source-button-for-google' ); ?></label>
+			<input type="text" id="opsrc-excluded-ids" class="opsrc-input regular-text" name="<?php echo esc_attr( self::name( 'excluded_ids' ) ); ?>" value="<?php echo esc_attr( implode( ',', (array) $v['excluded_ids'] ) ); ?>">
 		</div>
-		<p class="psp-field__desc">
+		<p class="opsrc-field__desc">
 			<?php
 			printf(
 				/* translators: %s: link to the Help & shortcodes page */
 				esc_html__( 'Prefer manual control? See %s for the shortcode and block reference.', 'add-as-preferred-source-button-for-google' ),
-				'<a href="' . esc_url( admin_url( 'admin.php?page=psp-help' ) ) . '">' . esc_html__( 'Help & shortcodes', 'add-as-preferred-source-button-for-google' ) . '</a>'
+				'<a href="' . esc_url( admin_url( 'admin.php?page=opsrc-help' ) ) . '">' . esc_html__( 'Help & shortcodes', 'add-as-preferred-source-button-for-google' ) . '</a>'
 			);
 			?>
 		</p>
@@ -359,29 +359,29 @@ final class Settings_Page {
 			__( 'Choose how the Add as Preferred Source button looks.', 'add-as-preferred-source-button-for-google' )
 		);
 		?>
-		<div class="psp-design-grid">
-			<div class="psp-design-fields">
-				<div class="psp-field">
-					<span class="psp-field__label"><?php esc_html_e( 'Button style', 'add-as-preferred-source-button-for-google' ); ?></span>
-					<div class="psp-radio-stack">
-						<label class="psp-check"><input type="radio" name="<?php echo esc_attr( self::name( 'style' ) ); ?>" value="google-native" <?php checked( $v['style'], 'google-native' ); ?> class="psp-style-radio"> <?php esc_html_e( "Google's own button (rendered by Google)", 'add-as-preferred-source-button-for-google' ); ?></label>
-						<label class="psp-check"><input type="radio" name="<?php echo esc_attr( self::name( 'style' ) ); ?>" value="google-colours" <?php checked( $v['style'], 'google-colours' ); ?> class="psp-style-radio"> <?php esc_html_e( 'Google colours preset (recommended)', 'add-as-preferred-source-button-for-google' ); ?></label>
-						<label class="psp-check"><input type="radio" name="<?php echo esc_attr( self::name( 'style' ) ); ?>" value="neutral" <?php checked( $v['style'], 'neutral' ); ?> class="psp-style-radio"> <?php esc_html_e( 'Neutral preset', 'add-as-preferred-source-button-for-google' ); ?></label>
+		<div class="opsrc-design-grid">
+			<div class="opsrc-design-fields">
+				<div class="opsrc-field">
+					<span class="opsrc-field__label"><?php esc_html_e( 'Button style', 'add-as-preferred-source-button-for-google' ); ?></span>
+					<div class="opsrc-radio-stack">
+						<label class="opsrc-check"><input type="radio" name="<?php echo esc_attr( self::name( 'style' ) ); ?>" value="google-native" <?php checked( $v['style'], 'google-native' ); ?> class="opsrc-style-radio"> <?php esc_html_e( "Google's own button (rendered by Google)", 'add-as-preferred-source-button-for-google' ); ?></label>
+						<label class="opsrc-check"><input type="radio" name="<?php echo esc_attr( self::name( 'style' ) ); ?>" value="google-colours" <?php checked( $v['style'], 'google-colours' ); ?> class="opsrc-style-radio"> <?php esc_html_e( 'Google colours preset (recommended)', 'add-as-preferred-source-button-for-google' ); ?></label>
+						<label class="opsrc-check"><input type="radio" name="<?php echo esc_attr( self::name( 'style' ) ); ?>" value="neutral" <?php checked( $v['style'], 'neutral' ); ?> class="opsrc-style-radio"> <?php esc_html_e( 'Neutral preset', 'add-as-preferred-source-button-for-google' ); ?></label>
 					</div>
 				</div>
-				<div class="psp-field">
-					<label class="psp-field__label" for="psp-button-label"><?php esc_html_e( 'Button label', 'add-as-preferred-source-button-for-google' ); ?></label>
-					<input type="text" id="psp-button-label" class="psp-input regular-text psp-preview-input" name="<?php echo esc_attr( self::name( 'button_label' ) ); ?>" value="<?php echo esc_attr( $v['button_label'] ); ?>" maxlength="40">
-					<p class="psp-field__desc"><?php esc_html_e( 'Custom presets only. Maximum 40 characters.', 'add-as-preferred-source-button-for-google' ); ?></p>
+				<div class="opsrc-field">
+					<label class="opsrc-field__label" for="opsrc-button-label"><?php esc_html_e( 'Button label', 'add-as-preferred-source-button-for-google' ); ?></label>
+					<input type="text" id="opsrc-button-label" class="opsrc-input regular-text opsrc-preview-input" name="<?php echo esc_attr( self::name( 'button_label' ) ); ?>" value="<?php echo esc_attr( $v['button_label'] ); ?>" maxlength="40">
+					<p class="opsrc-field__desc"><?php esc_html_e( 'Custom presets only. Maximum 40 characters.', 'add-as-preferred-source-button-for-google' ); ?></p>
 				</div>
-				<div class="psp-field">
-					<label class="psp-field__label" for="psp-theme"><?php esc_html_e( 'Theme', 'add-as-preferred-source-button-for-google' ); ?></label>
-					<select id="psp-theme" class="psp-input" name="<?php echo esc_attr( self::name( 'theme' ) ); ?>">
+				<div class="opsrc-field">
+					<label class="opsrc-field__label" for="opsrc-theme"><?php esc_html_e( 'Theme', 'add-as-preferred-source-button-for-google' ); ?></label>
+					<select id="opsrc-theme" class="opsrc-input" name="<?php echo esc_attr( self::name( 'theme' ) ); ?>">
 						<option value="light" <?php selected( $v['theme'], 'light' ); ?>><?php esc_html_e( 'Light', 'add-as-preferred-source-button-for-google' ); ?></option>
 						<option value="dark" <?php selected( $v['theme'], 'dark' ); ?>><?php esc_html_e( 'Dark', 'add-as-preferred-source-button-for-google' ); ?></option>
 						<option value="auto" <?php selected( $v['theme'], 'auto' ); ?>><?php esc_html_e( 'Auto', 'add-as-preferred-source-button-for-google' ); ?></option>
 					</select>
-					<p class="psp-field__desc"><?php esc_html_e( "'Auto' follows the reader's system setting. Google's native button treats Auto as Light.", 'add-as-preferred-source-button-for-google' ); ?></p>
+					<p class="opsrc-field__desc"><?php esc_html_e( "'Auto' follows the reader's system setting. Google's native button treats Auto as Light.", 'add-as-preferred-source-button-for-google' ); ?></p>
 				</div>
 				<?php
 				self::toggle(
@@ -389,15 +389,15 @@ final class Settings_Page {
 					__( 'Animated Google-gradient border', 'add-as-preferred-source-button-for-google' ),
 					! empty( $v['gradient_border'] ),
 					__( 'Google colours preset only.', 'add-as-preferred-source-button-for-google' ),
-					'psp-preview-input'
+					'opsrc-preview-input'
 				);
 				?>
 			</div>
 
-			<div class="psp-preview-panel" aria-live="polite">
+			<div class="opsrc-preview-panel" aria-live="polite">
 				<h3><?php esc_html_e( 'Live preview', 'add-as-preferred-source-button-for-google' ); ?></h3>
-				<div class="psp-preview-stage" id="psp-preview-stage" data-style="<?php echo esc_attr( $v['style'] ); ?>" data-gradient="<?php echo ! empty( $v['gradient_border'] ) ? '1' : ''; ?>" data-label="<?php echo esc_attr( $v['button_label'] ); ?>"></div>
-				<p class="psp-field__desc"><?php esc_html_e( "Google's own button is rendered by Google on your live site; the preview shows a placeholder for it.", 'add-as-preferred-source-button-for-google' ); ?></p>
+				<div class="opsrc-preview-stage" id="opsrc-preview-stage" data-style="<?php echo esc_attr( $v['style'] ); ?>" data-gradient="<?php echo ! empty( $v['gradient_border'] ) ? '1' : ''; ?>" data-label="<?php echo esc_attr( $v['button_label'] ); ?>"></div>
+				<p class="opsrc-field__desc"><?php esc_html_e( "Google's own button is rendered by Google on your live site; the preview shows a placeholder for it.", 'add-as-preferred-source-button-for-google' ); ?></p>
 			</div>
 		</div>
 		<?php
@@ -408,17 +408,17 @@ final class Settings_Page {
 			__( 'The words on the floating banner.', 'add-as-preferred-source-button-for-google' )
 		);
 		?>
-		<div class="psp-field">
-			<label class="psp-field__label" for="psp-banner-heading"><?php esc_html_e( 'Banner heading', 'add-as-preferred-source-button-for-google' ); ?></label>
-			<input type="text" id="psp-banner-heading" class="psp-input regular-text" name="<?php echo esc_attr( self::name( 'banner_heading' ) ); ?>" value="<?php echo esc_attr( $v['banner_heading'] ); ?>">
+		<div class="opsrc-field">
+			<label class="opsrc-field__label" for="opsrc-banner-heading"><?php esc_html_e( 'Banner heading', 'add-as-preferred-source-button-for-google' ); ?></label>
+			<input type="text" id="opsrc-banner-heading" class="opsrc-input regular-text" name="<?php echo esc_attr( self::name( 'banner_heading' ) ); ?>" value="<?php echo esc_attr( $v['banner_heading'] ); ?>">
 		</div>
-		<div class="psp-field">
-			<label class="psp-field__label" for="psp-banner-message"><?php esc_html_e( 'Banner message', 'add-as-preferred-source-button-for-google' ); ?></label>
-			<input type="text" id="psp-banner-message" class="psp-input large-text" name="<?php echo esc_attr( self::name( 'banner_message' ) ); ?>" value="<?php echo esc_attr( $v['banner_message'] ); ?>">
+		<div class="opsrc-field">
+			<label class="opsrc-field__label" for="opsrc-banner-message"><?php esc_html_e( 'Banner message', 'add-as-preferred-source-button-for-google' ); ?></label>
+			<input type="text" id="opsrc-banner-message" class="opsrc-input large-text" name="<?php echo esc_attr( self::name( 'banner_message' ) ); ?>" value="<?php echo esc_attr( $v['banner_message'] ); ?>">
 		</div>
-		<div class="psp-field">
-			<label class="psp-field__label" for="psp-banner-cta"><?php esc_html_e( 'Banner call to action', 'add-as-preferred-source-button-for-google' ); ?></label>
-			<input type="text" id="psp-banner-cta" class="psp-input regular-text" name="<?php echo esc_attr( self::name( 'banner_cta' ) ); ?>" value="<?php echo esc_attr( $v['banner_cta'] ); ?>">
+		<div class="opsrc-field">
+			<label class="opsrc-field__label" for="opsrc-banner-cta"><?php esc_html_e( 'Banner call to action', 'add-as-preferred-source-button-for-google' ); ?></label>
+			<input type="text" id="opsrc-banner-cta" class="opsrc-input regular-text" name="<?php echo esc_attr( self::name( 'banner_cta' ) ); ?>" value="<?php echo esc_attr( $v['banner_cta'] ); ?>">
 		</div>
 		<?php
 		self::section_close();
@@ -436,7 +436,7 @@ final class Settings_Page {
 			__( 'When the floating banner slides in.', 'add-as-preferred-source-button-for-google' )
 		);
 		?>
-		<div class="psp-field">
+		<div class="opsrc-field">
 			<?php
 			self::pills(
 				'banner_trigger',
@@ -447,17 +447,17 @@ final class Settings_Page {
 				),
 				$v['banner_trigger'],
 				__( 'Banner trigger', 'add-as-preferred-source-button-for-google' ),
-				'psp-trigger-radio'
+				'opsrc-trigger-radio'
 			);
 			?>
 		</div>
-		<div class="psp-field psp-row-scroll">
-			<label class="psp-field__label" for="psp-scroll-percent"><?php esc_html_e( 'Scroll depth (%)', 'add-as-preferred-source-button-for-google' ); ?></label>
-			<input type="number" id="psp-scroll-percent" class="psp-input small-text" min="10" max="100" step="5" name="<?php echo esc_attr( self::name( 'banner_scroll_percent' ) ); ?>" value="<?php echo esc_attr( $v['banner_scroll_percent'] ); ?>">
+		<div class="opsrc-field opsrc-row-scroll">
+			<label class="opsrc-field__label" for="opsrc-scroll-percent"><?php esc_html_e( 'Scroll depth (%)', 'add-as-preferred-source-button-for-google' ); ?></label>
+			<input type="number" id="opsrc-scroll-percent" class="opsrc-input small-text" min="10" max="100" step="5" name="<?php echo esc_attr( self::name( 'banner_scroll_percent' ) ); ?>" value="<?php echo esc_attr( $v['banner_scroll_percent'] ); ?>">
 		</div>
-		<div class="psp-field psp-row-time">
-			<label class="psp-field__label" for="psp-delay-seconds"><?php esc_html_e( 'Time delay (seconds)', 'add-as-preferred-source-button-for-google' ); ?></label>
-			<input type="number" id="psp-delay-seconds" class="psp-input small-text" min="1" max="120" name="<?php echo esc_attr( self::name( 'banner_delay_seconds' ) ); ?>" value="<?php echo esc_attr( $v['banner_delay_seconds'] ); ?>">
+		<div class="opsrc-field opsrc-row-time">
+			<label class="opsrc-field__label" for="opsrc-delay-seconds"><?php esc_html_e( 'Time delay (seconds)', 'add-as-preferred-source-button-for-google' ); ?></label>
+			<input type="number" id="opsrc-delay-seconds" class="opsrc-input small-text" min="1" max="120" name="<?php echo esc_attr( self::name( 'banner_delay_seconds' ) ); ?>" value="<?php echo esc_attr( $v['banner_delay_seconds'] ); ?>">
 		</div>
 		<?php
 		self::section_close();
@@ -478,9 +478,9 @@ final class Settings_Page {
 			__( "The banner stays hidden on a visitor's first ever pageview.", 'add-as-preferred-source-button-for-google' )
 		);
 		?>
-		<div class="psp-field">
-			<label class="psp-field__label" for="psp-suppress-days"><?php esc_html_e( 'Hide the banner for this many days after a click or dismissal', 'add-as-preferred-source-button-for-google' ); ?></label>
-			<input type="number" id="psp-suppress-days" class="psp-input small-text" min="1" max="365" name="<?php echo esc_attr( self::name( 'suppress_days' ) ); ?>" value="<?php echo esc_attr( $v['suppress_days'] ); ?>">
+		<div class="opsrc-field">
+			<label class="opsrc-field__label" for="opsrc-suppress-days"><?php esc_html_e( 'Hide the banner for this many days after a click or dismissal', 'add-as-preferred-source-button-for-google' ); ?></label>
+			<input type="number" id="opsrc-suppress-days" class="opsrc-input small-text" min="1" max="365" name="<?php echo esc_attr( self::name( 'suppress_days' ) ); ?>" value="<?php echo esc_attr( $v['suppress_days'] ); ?>">
 		</div>
 		<?php
 		self::toggle(
@@ -514,7 +514,7 @@ final class Settings_Page {
 		);
 		self::toggle(
 			'ga4_events',
-			__( 'Push a psp_preferred_source_click event to dataLayer / gtag', 'add-as-preferred-source-button-for-google' ),
+			__( 'Push a opsrc_preferred_source_click event to dataLayer / gtag', 'add-as-preferred-source-button-for-google' ),
 			! empty( $v['ga4_events'] )
 		);
 		self::section_close();
@@ -534,7 +534,7 @@ final class Settings_Page {
 			__( 'Control when the Google script is allowed to load.', 'add-as-preferred-source-button-for-google' )
 		);
 		?>
-		<div class="psp-field">
+		<div class="opsrc-field">
 			<?php
 			self::pills(
 				'consent_mode',
@@ -555,19 +555,19 @@ final class Settings_Page {
 			__( "The language of Google's own button and popup, not the plugin.", 'add-as-preferred-source-button-for-google' )
 		);
 		?>
-		<div class="psp-field">
-			<label class="psp-field__label" for="psp-lang"><?php esc_html_e( 'Google button language', 'add-as-preferred-source-button-for-google' ); ?></label>
-			<select id="psp-lang" class="psp-input" name="<?php echo esc_attr( self::name( 'lang' ) ); ?>">
+		<div class="opsrc-field">
+			<label class="opsrc-field__label" for="opsrc-lang"><?php esc_html_e( 'Google button language', 'add-as-preferred-source-button-for-google' ); ?></label>
+			<select id="opsrc-lang" class="opsrc-input" name="<?php echo esc_attr( self::name( 'lang' ) ); ?>">
 				<option value="" <?php selected( $v['lang'], '' ); ?>><?php esc_html_e( 'Browser language (default)', 'add-as-preferred-source-button-for-google' ); ?></option>
 				<?php foreach ( $codes as $code ) : ?>
 					<option value="<?php echo esc_attr( $code ); ?>" <?php selected( $v['lang'], $code ); ?>><?php echo esc_html( $code ); ?></option>
 				<?php endforeach; ?>
 			</select>
 		</div>
-		<div class="psp-field">
-			<label class="psp-field__label" for="psp-lang-custom"><?php esc_html_e( 'Custom ISO code', 'add-as-preferred-source-button-for-google' ); ?></label>
-			<input type="text" id="psp-lang-custom" class="psp-input small-text" name="<?php echo esc_attr( self::name( 'lang_custom' ) ); ?>" value="<?php echo esc_attr( $v['lang_custom'] ); ?>">
-			<p class="psp-field__desc">
+		<div class="opsrc-field">
+			<label class="opsrc-field__label" for="opsrc-lang-custom"><?php esc_html_e( 'Custom ISO code', 'add-as-preferred-source-button-for-google' ); ?></label>
+			<input type="text" id="opsrc-lang-custom" class="opsrc-input small-text" name="<?php echo esc_attr( self::name( 'lang_custom' ) ); ?>" value="<?php echo esc_attr( $v['lang_custom'] ); ?>">
+			<p class="opsrc-field__desc">
 				<?php
 				printf(
 					/* translators: %s: linked CSV of supported language codes */
@@ -601,7 +601,7 @@ final class Settings_Page {
 	public static function render_eligibility_panel() {
 		$analysis = Eligibility::analyse( home_url() );
 		?>
-		<div class="psp-eligibility">
+		<div class="opsrc-eligibility">
 			<p>
 				<?php esc_html_e( 'Detected address:', 'add-as-preferred-source-button-for-google' ); ?>
 				<code><?php echo esc_html( home_url() ); ?></code>
@@ -611,7 +611,7 @@ final class Settings_Page {
 			</p>
 
 			<?php if ( 'warn_subdirectory' === $analysis['status'] ) : ?>
-				<p class="psp-eligibility__status psp-eligibility__status--warn">
+				<p class="opsrc-eligibility__status opsrc-eligibility__status--warn">
 					<?php
 					printf(
 						/* translators: %s: site address */
@@ -621,7 +621,7 @@ final class Settings_Page {
 					?>
 				</p>
 			<?php elseif ( 'warn_local' === $analysis['status'] ) : ?>
-				<p class="psp-eligibility__status psp-eligibility__status--warn">
+				<p class="opsrc-eligibility__status opsrc-eligibility__status--warn">
 					<?php
 					printf(
 						/* translators: %s: site address */
@@ -631,7 +631,7 @@ final class Settings_Page {
 					?>
 				</p>
 			<?php else : ?>
-				<p class="psp-eligibility__status psp-eligibility__status--ok">
+				<p class="opsrc-eligibility__status opsrc-eligibility__status--ok">
 					<?php
 					printf(
 						/* translators: %s: extracted domain */

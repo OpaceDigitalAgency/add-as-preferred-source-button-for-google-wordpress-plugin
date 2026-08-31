@@ -77,7 +77,7 @@ final class Plugin {
 	public function register_post_meta() {
 		register_post_meta(
 			'',
-			'_psp_hide',
+			'_opsrc_hide',
 			array(
 				'type'          => 'boolean',
 				'single'        => true,

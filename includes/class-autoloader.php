@@ -45,7 +45,7 @@ final class Autoloader {
 		$parts    = explode( '\\', $relative );
 		$class    = array_pop( $parts );
 		$file     = 'class-' . strtolower( str_replace( '_', '-', $class ) ) . '.php';
-		$dir      = PSP_PLUGIN_DIR . 'includes/';
+		$dir      = OPSRC_PLUGIN_DIR . 'includes/';
 
 		if ( ! empty( $parts ) ) {
 			$dir .= implode( '/', $parts ) . '/';

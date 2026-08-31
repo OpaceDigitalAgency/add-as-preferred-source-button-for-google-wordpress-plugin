@@ -25,12 +25,12 @@ final class Deactivator {
 			$sites = get_sites( array( 'number' => 0 ) );
 			foreach ( $sites as $site ) {
 				switch_to_blog( (int) $site->blog_id );
-				wp_clear_scheduled_hook( 'psp_daily_maintenance' );
+				wp_clear_scheduled_hook( 'opsrc_daily_maintenance' );
 				restore_current_blog();
 			}
 			return;
 		}
 
-		wp_clear_scheduled_hook( 'psp_daily_maintenance' );
+		wp_clear_scheduled_hook( 'opsrc_daily_maintenance' );
 	}
 }

@@ -1,10 +1,10 @@
-# Add as Preferred Source Button, Popup & Analytics for Google (SEO & AI Overviews) — WordPress Plugin
+# Opace Preferred Source Button & Analytics for Google — WordPress Plugin
 
 Add a Google Preferred Sources button to WordPress with controlled placements, a direct-link fallback and aggregate click analytics.
 
-![Add as Preferred Source Button, Popup & Analytics for Google (SEO & AI Overviews) banner](.wordpress-org/banner-1544x500.png)
+![Opace Preferred Source Button & Analytics for Google banner](.wordpress-org/banner-1544x500.png)
 
-_Add as Preferred Source Button, Popup & Analytics for Google (SEO & AI Overviews): a named WordPress tool for SEO and AI Overviews._
+_Opace Preferred Source Button & Analytics for Google: a named WordPress tool for SEO and AI Overviews._
 
 **Status:** v1.1.2 was submitted to WordPress.org on 28 August 2026 and is awaiting review. It is not yet available through the WordPress.org plugin search.
 
@@ -29,7 +29,7 @@ Google's documented Preferred Sources flow lets readers choose sources they want
 | Feature                 | Verified behaviour                                                                                                                                                                                |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Button and fallback     | Uses Google's hosted `publisher.js` popup flow. Custom presets use a direct preferences-link fallback; the native style includes a no-JavaScript fallback.                                        |
-| Placement               | Gutenberg block, `[preferred_source_popup]`, `[preferred_source_button]` and `[psp_button]` shortcodes, classic widget, floating banner, footer, after the first H2 and end-of-content placement. |
+| Placement               | Gutenberg block, `[opace_preferred_source]`, `[opace_preferred_source_button]` and `[opsrc_button]` shortcodes, classic widget, floating banner, footer, after the first H2 and end-of-content placement. |
 | Smart placement         | Rotates five supported positions while learning, then favours the highest measured click-through rate with continued exploration. It measures clicks, not completed additions.                    |
 | Analytics               | Anonymous aggregate impressions, clicks and click-through rate over 30 or 90 days; optional GA4/dataLayer click event.                                                                            |
 | Consent and eligibility | Optional two-click consent before the Google script loads, plus domain, subdomain and local-address guidance.                                                                                     |
@@ -64,7 +64,7 @@ The setup wizard can analyse the format of the current site address, but it cann
 
 ## Usage and developer hooks
 
-The canonical shortcode is `[preferred_source_popup]`. `[preferred_source_button]` and `[psp_button]` are supported aliases. All accept `style`, `label`, `theme`, `lang` and `align`; empty values inherit saved settings.
+The canonical shortcode is `[opace_preferred_source]`. `[opace_preferred_source_button]` and `[opsrc_button]` are supported aliases. All accept `style`, `label`, `theme`, `lang` and `align`; empty values inherit saved settings.
 
 Documented filters include:
 
@@ -120,7 +120,7 @@ Analytics are stored as anonymous aggregates in the WordPress database. Optional
 
 Requires WordPress 6.2 or later and PHP 7.4 or later. The plugin is tested up to WordPress 7.1.
 
-Local, staging and subdirectory installations cannot be confirmed as eligible by Google's source-preferences tool. On a blocked Google script, custom presets use their direct preferences link; the native style relies on Google's rendered button when JavaScript is available. If a banner has been dismissed, clear the `psp_clicked` or `psp_dismissed` local-storage value, or use a private browser window, before retesting.
+Local, staging and subdirectory installations cannot be confirmed as eligible by Google's source-preferences tool. On a blocked Google script, custom presets use their direct preferences link; the native style relies on Google's rendered button when JavaScript is available. If a banner has been dismissed, clear the `opsrc_clicked` or `opsrc_dismissed` local-storage value, or use a private browser window, before retesting.
 
 ## Related Preferred Sources tools
 

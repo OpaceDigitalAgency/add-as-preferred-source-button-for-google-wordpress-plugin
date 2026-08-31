@@ -71,7 +71,7 @@ final class Auto_Placement {
 			return $content;
 		}
 
-		if ( get_post_meta( $post_id, '_psp_hide', true ) ) {
+		if ( get_post_meta( $post_id, '_opsrc_hide', true ) ) {
 			return $content;
 		}
 

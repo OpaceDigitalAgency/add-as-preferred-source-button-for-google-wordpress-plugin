@@ -32,7 +32,7 @@ final class Meta_Box {
 		unset( $post_types['attachment'] );
 
 		add_meta_box(
-			'psp_meta_box',
+			'opsrc_meta_box',
 			__( 'Preferred Source', 'add-as-preferred-source-button-for-google' ),
 			array( $this, 'render' ),
 			array_keys( $post_types ),
@@ -48,11 +48,11 @@ final class Meta_Box {
 	 * @return void
 	 */
 	public function render( $post ) {
-		wp_nonce_field( 'psp_meta', 'psp_meta_nonce' );
-		$hidden = (bool) get_post_meta( $post->ID, '_psp_hide', true );
+		wp_nonce_field( 'opsrc_meta', 'opsrc_meta_nonce' );
+		$hidden = (bool) get_post_meta( $post->ID, '_opsrc_hide', true );
 		?>
 		<label>
-			<input type="checkbox" name="psp_hide" value="1" <?php checked( $hidden ); ?>>
+			<input type="checkbox" name="opsrc_hide" value="1" <?php checked( $hidden ); ?>>
 			<?php esc_html_e( 'Hide the button and banner on this content', 'add-as-preferred-source-button-for-google' ); ?>
 		</label>
 		<?php
@@ -65,11 +65,11 @@ final class Meta_Box {
 	 * @return void
 	 */
 	public function save( $post_id ) {
-		if ( ! isset( $_POST['psp_meta_nonce'] ) ) {
+		if ( ! isset( $_POST['opsrc_meta_nonce'] ) ) {
 			return;
 		}
 
-		if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['psp_meta_nonce'] ) ), 'psp_meta' ) ) {
+		if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['opsrc_meta_nonce'] ) ), 'opsrc_meta' ) ) {
 			return;
 		}
 
@@ -85,10 +85,10 @@ final class Meta_Box {
 			return;
 		}
 
-		if ( ! empty( $_POST['psp_hide'] ) ) {
-			update_post_meta( $post_id, '_psp_hide', 1 );
+		if ( ! empty( $_POST['opsrc_hide'] ) ) {
+			update_post_meta( $post_id, '_opsrc_hide', 1 );
 		} else {
-			delete_post_meta( $post_id, '_psp_hide' );
+			delete_post_meta( $post_id, '_opsrc_hide' );
 		}
 	}
 }

@@ -38,8 +38,8 @@ final class Admin {
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ) );
 		add_action( 'admin_notices', array( $this, 'notices' ) );
 		add_action( 'network_admin_notices', array( $this, 'notices' ) );
-		add_filter( 'plugin_action_links_' . plugin_basename( PSP_PLUGIN_FILE ), array( $this, 'action_links' ) );
-		add_action( 'network_admin_edit_psp_network', array( $this, 'save_network_settings' ) );
+		add_filter( 'plugin_action_links_' . plugin_basename( OPSRC_PLUGIN_FILE ), array( $this, 'action_links' ) );
+		add_action( 'network_admin_edit_opsrc_network', array( $this, 'save_network_settings' ) );
 	}
 
 	/**
@@ -52,7 +52,7 @@ final class Admin {
 			'add_as_preferred_source_white_label',
 			array(
 				'menu_label'   => __( 'Preferred Source', 'add-as-preferred-source-button-for-google' ),
-				'page_title'   => __( 'Add as Preferred Source Button, Popup & Analytics for Google (SEO & AI Overviews)', 'add-as-preferred-source-button-for-google' ),
+				'page_title'   => __( 'Opace Preferred Source Button & Analytics for Google', 'add-as-preferred-source-button-for-google' ),
 				'hide_credits' => false,
 				'support_url'  => 'https://opace.agency/add-as-preferred-source-button-for-google/',
 			)
@@ -81,45 +81,45 @@ final class Admin {
 			$branding['page_title'],
 			$branding['menu_label'],
 			'manage_options',
-			'psp-settings',
+			'opsrc-settings',
 			array( Settings_Page::class, 'render' ),
 			$this->menu_icon(),
 			31
 		);
 
 		add_submenu_page(
-			'psp-settings',
+			'opsrc-settings',
 			__( 'Settings', 'add-as-preferred-source-button-for-google' ),
 			__( 'Settings', 'add-as-preferred-source-button-for-google' ),
 			'manage_options',
-			'psp-settings',
+			'opsrc-settings',
 			array( Settings_Page::class, 'render' )
 		);
 
 		add_submenu_page(
-			'psp-settings',
+			'opsrc-settings',
 			__( 'Analytics', 'add-as-preferred-source-button-for-google' ),
 			__( 'Analytics', 'add-as-preferred-source-button-for-google' ),
 			'manage_options',
-			'psp-analytics',
+			'opsrc-analytics',
 			array( Analytics_Page::class, 'render' )
 		);
 
 		add_submenu_page(
-			'psp-settings',
+			'opsrc-settings',
 			__( 'Help & shortcodes', 'add-as-preferred-source-button-for-google' ),
 			__( 'Help & shortcodes', 'add-as-preferred-source-button-for-google' ),
 			'manage_options',
-			'psp-help',
+			'opsrc-help',
 			array( Help_Page::class, 'render' )
 		);
 
 		add_submenu_page(
-			'psp-settings',
+			'opsrc-settings',
 			__( 'Setup wizard', 'add-as-preferred-source-button-for-google' ),
 			__( 'Setup wizard', 'add-as-preferred-source-button-for-google' ),
 			'manage_options',
-			'psp-wizard',
+			'opsrc-wizard',
 			array( Onboarding::class, 'render_wizard' )
 		);
 	}
@@ -134,7 +134,7 @@ final class Admin {
 			__( 'Preferred Source — Network defaults', 'add-as-preferred-source-button-for-google' ),
 			self::branding()['menu_label'],
 			'manage_network_options',
-			'psp-network',
+			'opsrc-network',
 			array( $this, 'render_network_page' ),
 			$this->menu_icon(),
 			31
@@ -149,31 +149,31 @@ final class Admin {
 	 */
 	public function enqueue_assets( $hook_suffix ) {
 		$own = array(
-			'toplevel_page_psp-settings',
-			'preferred-source_page_psp-analytics',
-			'preferred-source_page_psp-wizard',
-			'toplevel_page_psp-network',
+			'toplevel_page_opsrc-settings',
+			'preferred-source_page_opsrc-analytics',
+			'preferred-source_page_opsrc-wizard',
+			'toplevel_page_opsrc-network',
 		);
 
 		$is_own = in_array( $hook_suffix, $own, true )
-			|| ( false !== strpos( $hook_suffix, 'psp-settings' ) )
-			|| ( false !== strpos( $hook_suffix, 'psp-analytics' ) )
-			|| ( false !== strpos( $hook_suffix, 'psp-wizard' ) )
-			|| ( false !== strpos( $hook_suffix, 'psp-help' ) )
-			|| ( false !== strpos( $hook_suffix, 'psp-network' ) );
+			|| ( false !== strpos( $hook_suffix, 'opsrc-settings' ) )
+			|| ( false !== strpos( $hook_suffix, 'opsrc-analytics' ) )
+			|| ( false !== strpos( $hook_suffix, 'opsrc-wizard' ) )
+			|| ( false !== strpos( $hook_suffix, 'opsrc-help' ) )
+			|| ( false !== strpos( $hook_suffix, 'opsrc-network' ) );
 
 		if ( ! $is_own ) {
 			return;
 		}
 
-		wp_enqueue_style( 'psp-admin', PSP_PLUGIN_URL . 'assets/css/psp-admin.css', array(), PSP_VERSION );
-		wp_enqueue_script( 'psp-admin', PSP_PLUGIN_URL . 'assets/js/psp-admin.js', array(), PSP_VERSION, true );
+		wp_enqueue_style( 'opsrc-admin', OPSRC_PLUGIN_URL . 'assets/css/opsrc-admin.css', array(), OPSRC_VERSION );
+		wp_enqueue_script( 'opsrc-admin', OPSRC_PLUGIN_URL . 'assets/js/opsrc-admin.js', array(), OPSRC_VERSION, true );
 
 		wp_add_inline_script(
-			'psp-admin',
-			'window.pspAdmin = ' . wp_json_encode(
+			'opsrc-admin',
+			'window.opsrcAdmin = ' . wp_json_encode(
 				array(
-					'restUrl' => esc_url_raw( rest_url( 'psp/v1' ) ),
+					'restUrl' => esc_url_raw( rest_url( 'opsrc/v1' ) ),
 					'nonce'   => wp_create_nonce( 'wp_rest' ),
 					'i18n'    => array(
 						'impressions'   => __( 'Impressions', 'add-as-preferred-source-button-for-google' ),
@@ -214,27 +214,27 @@ final class Admin {
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
 		$id     = $screen ? $screen->id : '';
 
-		$on_own_screen  = ( false !== strpos( $id, 'psp-' ) );
+		$on_own_screen  = ( false !== strpos( $id, 'opsrc-' ) );
 		$on_core_screen = in_array( $id, array( 'dashboard', 'plugins', 'plugins-network' ), true );
 
 		// N1 — activation notice until the wizard completes or is skipped. Never on the wizard itself.
-		$on_wizard = ( false !== strpos( $id, 'psp-wizard' ) );
+		$on_wizard = ( false !== strpos( $id, 'opsrc-wizard' ) );
 		if ( ( $on_core_screen || ( $on_own_screen && ! $on_wizard ) )
 			&& ! $this->settings->get( 'wizard_done', false )
-			&& ! get_user_meta( get_current_user_id(), 'psp_notice_dismissed_activation', true ) ) {
-			$wizard_url = admin_url( 'admin.php?page=psp-wizard' );
-			echo '<div class="notice notice-info is-dismissible psp-notice" data-psp-notice="activation"><p>'
+			&& ! get_user_meta( get_current_user_id(), 'opsrc_notice_dismissed_activation', true ) ) {
+			$wizard_url = admin_url( 'admin.php?page=opsrc-wizard' );
+			echo '<div class="notice notice-info is-dismissible opsrc-notice" data-opsrc-notice="activation"><p>'
 				. esc_html__( 'The Add as Preferred Source plugin is active. Run the 2-minute setup wizard to check your eligibility and place your first button.', 'add-as-preferred-source-button-for-google' )
 				. '</p><p><a class="button button-primary" href="' . esc_url( $wizard_url ) . '">' . esc_html__( 'Start setup', 'add-as-preferred-source-button-for-google' ) . '</a> '
-				. '<button type="button" class="button psp-notice-skip" data-psp-dismiss="activation">' . esc_html__( 'Skip for now', 'add-as-preferred-source-button-for-google' ) . '</button></p></div>';
+				. '<button type="button" class="button opsrc-notice-skip" data-opsrc-dismiss="activation">' . esc_html__( 'Skip for now', 'add-as-preferred-source-button-for-google' ) . '</button></p></div>';
 		}
 
 		// N2/N3 — eligibility warnings, on the plugin's own screens only.
-		if ( $on_own_screen && ! get_user_meta( get_current_user_id(), 'psp_notice_dismissed_eligibility', true ) ) {
+		if ( $on_own_screen && ! get_user_meta( get_current_user_id(), 'opsrc_notice_dismissed_eligibility', true ) ) {
 			$analysis = Eligibility::analyse( home_url() );
 
 			if ( 'warn_subdirectory' === $analysis['status'] ) {
-				echo '<div class="notice notice-warning is-dismissible psp-notice" data-psp-notice="eligibility"><p>'
+				echo '<div class="notice notice-warning is-dismissible opsrc-notice" data-opsrc-notice="eligibility"><p>'
 					. sprintf(
 						/* translators: %s: site address */
 						esc_html__( 'Your WordPress address includes a subdirectory (%s). Google\'s Preferred Sources works for domains and subdomains only, so this site cannot be added as a preferred source at this address. Consider a subdomain instead.', 'add-as-preferred-source-button-for-google' ),
@@ -242,7 +242,7 @@ final class Admin {
 					)
 					. '</p></div>';
 			} elseif ( 'warn_local' === $analysis['status'] ) {
-				echo '<div class="notice notice-warning is-dismissible psp-notice" data-psp-notice="eligibility"><p>'
+				echo '<div class="notice notice-warning is-dismissible opsrc-notice" data-opsrc-notice="eligibility"><p>'
 					. sprintf(
 						/* translators: %s: site address */
 						esc_html__( 'This looks like a local or staging environment (%s). Google will not recognise it as a source. The plugin will work, but test eligibility on your live domain.', 'add-as-preferred-source-button-for-google' ),
@@ -261,8 +261,8 @@ final class Admin {
 	 */
 	public function action_links( $links ) {
 		$extra = array(
-			'<a href="' . esc_url( admin_url( 'admin.php?page=psp-settings' ) ) . '">' . esc_html__( 'Settings', 'add-as-preferred-source-button-for-google' ) . '</a>',
-			'<a href="' . esc_url( admin_url( 'admin.php?page=psp-wizard' ) ) . '">' . esc_html__( 'Setup wizard', 'add-as-preferred-source-button-for-google' ) . '</a>',
+			'<a href="' . esc_url( admin_url( 'admin.php?page=opsrc-settings' ) ) . '">' . esc_html__( 'Settings', 'add-as-preferred-source-button-for-google' ) . '</a>',
+			'<a href="' . esc_url( admin_url( 'admin.php?page=opsrc-wizard' ) ) . '">' . esc_html__( 'Setup wizard', 'add-as-preferred-source-button-for-google' ) . '</a>',
 		);
 		return array_merge( $extra, $links );
 	}
@@ -278,8 +278,8 @@ final class Admin {
 			return;
 		}
 		?>
-		<div class="psp-admin-footer psp-card">
-			<p class="psp-admin-footer__credit">
+		<div class="opsrc-admin-footer opsrc-card">
+			<p class="opsrc-admin-footer__credit">
 				<?php
 				printf(
 					/* translators: %s: linked agency name */
@@ -308,24 +308,24 @@ final class Admin {
 			wp_die( esc_html__( 'You do not have permission to access this page.', 'add-as-preferred-source-button-for-google' ) );
 		}
 
-		$network = get_site_option( 'psp_network_defaults', array() );
+		$network = get_site_option( 'opsrc_network_defaults', array() );
 		$network = is_array( $network ) ? $network : array();
 		$values  = wp_parse_args( $network, Settings::defaults() );
 		$updated = isset( $_GET['updated'] ) ? sanitize_key( wp_unslash( $_GET['updated'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only confirmation flag.
 		?>
-		<div class="wrap psp-wrap">
+		<div class="wrap opsrc-wrap">
 			<h1><?php esc_html_e( 'Preferred Source — Network defaults', 'add-as-preferred-source-button-for-google' ); ?></h1>
 			<?php if ( 'true' === $updated ) : ?>
 				<div class="notice notice-success"><p><?php esc_html_e( 'Network defaults saved.', 'add-as-preferred-source-button-for-google' ); ?></p></div>
 			<?php endif; ?>
-			<div class="psp-card">
-				<form method="post" action="<?php echo esc_url( network_admin_url( 'edit.php?action=psp_network' ) ); ?>">
-					<?php wp_nonce_field( 'psp_network' ); ?>
+			<div class="opsrc-card">
+				<form method="post" action="<?php echo esc_url( network_admin_url( 'edit.php?action=opsrc_network' ) ); ?>">
+					<?php wp_nonce_field( 'opsrc_network' ); ?>
 					<table class="form-table" role="presentation">
 						<tr>
 							<th scope="row"><?php esc_html_e( 'Default style', 'add-as-preferred-source-button-for-google' ); ?></th>
 							<td>
-								<select name="psp_network[style]">
+								<select name="opsrc_network[style]">
 									<option value="google-colours" <?php selected( $values['style'], 'google-colours' ); ?>><?php esc_html_e( 'Google colours preset (recommended)', 'add-as-preferred-source-button-for-google' ); ?></option>
 									<option value="neutral" <?php selected( $values['style'], 'neutral' ); ?>><?php esc_html_e( 'Neutral preset', 'add-as-preferred-source-button-for-google' ); ?></option>
 									<option value="google-native" <?php selected( $values['style'], 'google-native' ); ?>><?php esc_html_e( "Google's own button (rendered by Google)", 'add-as-preferred-source-button-for-google' ); ?></option>
@@ -334,12 +334,12 @@ final class Admin {
 						</tr>
 						<tr>
 							<th scope="row"><?php esc_html_e( 'Default button label', 'add-as-preferred-source-button-for-google' ); ?></th>
-							<td><input type="text" class="regular-text" name="psp_network[button_label]" value="<?php echo esc_attr( $values['button_label'] ); ?>" maxlength="40"></td>
+							<td><input type="text" class="regular-text" name="opsrc_network[button_label]" value="<?php echo esc_attr( $values['button_label'] ); ?>" maxlength="40"></td>
 						</tr>
 						<tr>
 							<th scope="row"><?php esc_html_e( 'Default theme', 'add-as-preferred-source-button-for-google' ); ?></th>
 							<td>
-								<select name="psp_network[theme]">
+								<select name="opsrc_network[theme]">
 									<option value="auto" <?php selected( $values['theme'], 'auto' ); ?>><?php esc_html_e( 'Auto', 'add-as-preferred-source-button-for-google' ); ?></option>
 									<option value="light" <?php selected( $values['theme'], 'light' ); ?>><?php esc_html_e( 'Light', 'add-as-preferred-source-button-for-google' ); ?></option>
 									<option value="dark" <?php selected( $values['theme'], 'dark' ); ?>><?php esc_html_e( 'Dark', 'add-as-preferred-source-button-for-google' ); ?></option>
@@ -349,13 +349,13 @@ final class Admin {
 						<tr>
 							<th scope="row"><?php esc_html_e( 'Floating banner', 'add-as-preferred-source-button-for-google' ); ?></th>
 							<td>
-								<label><input type="checkbox" name="psp_network[banner_enabled]" value="1" <?php checked( ! empty( $values['banner_enabled'] ) ); ?>> <?php esc_html_e( 'Enable floating banner by default', 'add-as-preferred-source-button-for-google' ); ?></label>
+								<label><input type="checkbox" name="opsrc_network[banner_enabled]" value="1" <?php checked( ! empty( $values['banner_enabled'] ) ); ?>> <?php esc_html_e( 'Enable floating banner by default', 'add-as-preferred-source-button-for-google' ); ?></label>
 							</td>
 						</tr>
 						<tr>
 							<th scope="row"><?php esc_html_e( 'Banner trigger', 'add-as-preferred-source-button-for-google' ); ?></th>
 							<td>
-								<select name="psp_network[banner_trigger]">
+								<select name="opsrc_network[banner_trigger]">
 									<option value="immediate" <?php selected( $values['banner_trigger'], 'immediate' ); ?>><?php esc_html_e( 'Immediately', 'add-as-preferred-source-button-for-google' ); ?></option>
 									<option value="scroll" <?php selected( $values['banner_trigger'], 'scroll' ); ?>><?php esc_html_e( 'At a scroll depth', 'add-as-preferred-source-button-for-google' ); ?></option>
 									<option value="time" <?php selected( $values['banner_trigger'], 'time' ); ?>><?php esc_html_e( 'After a time delay', 'add-as-preferred-source-button-for-google' ); ?></option>
@@ -365,7 +365,7 @@ final class Admin {
 						<tr>
 							<th scope="row"><?php esc_html_e( 'Lock settings', 'add-as-preferred-source-button-for-google' ); ?></th>
 							<td>
-								<label><input type="checkbox" name="psp_network[lock_settings]" value="1" <?php checked( ! empty( $network['lock_settings'] ) ); ?>> <?php esc_html_e( 'Prevent site administrators changing these settings', 'add-as-preferred-source-button-for-google' ); ?></label>
+								<label><input type="checkbox" name="opsrc_network[lock_settings]" value="1" <?php checked( ! empty( $network['lock_settings'] ) ); ?>> <?php esc_html_e( 'Prevent site administrators changing these settings', 'add-as-preferred-source-button-for-google' ); ?></label>
 							</td>
 						</tr>
 					</table>
@@ -387,9 +387,9 @@ final class Admin {
 			wp_die( esc_html__( 'You do not have permission to do this.', 'add-as-preferred-source-button-for-google' ) );
 		}
 
-		check_admin_referer( 'psp_network' );
+		check_admin_referer( 'opsrc_network' );
 
-		$raw = isset( $_POST['psp_network'] ) ? wp_unslash( (array) $_POST['psp_network'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitised field-by-field below.
+		$raw = isset( $_POST['opsrc_network'] ) ? wp_unslash( (array) $_POST['opsrc_network'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitised field-by-field below.
 
 		$defaults = Settings::defaults();
 		$clean    = array();
@@ -402,9 +402,9 @@ final class Admin {
 		$clean['banner_enabled'] = ! empty( $raw['banner_enabled'] );
 		$clean['lock_settings']  = ! empty( $raw['lock_settings'] );
 
-		update_site_option( 'psp_network_defaults', $clean );
+		update_site_option( 'opsrc_network_defaults', $clean );
 
-		wp_safe_redirect( add_query_arg( array( 'updated' => 'true' ), network_admin_url( 'admin.php?page=psp-network' ) ) );
+		wp_safe_redirect( add_query_arg( array( 'updated' => 'true' ), network_admin_url( 'admin.php?page=opsrc-network' ) ) );
 		exit;
 	}
 }

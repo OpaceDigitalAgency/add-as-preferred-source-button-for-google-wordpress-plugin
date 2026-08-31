@@ -12,8 +12,8 @@ use Opace\PreferredSourcePopup\Settings;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * [preferred_source_popup] (canonical) with aliases [preferred_source_button]
- * and [psp_button].
+ * [opace_preferred_source] (canonical) with aliases
+ * [opace_preferred_source_button] and [opsrc_button].
  */
 final class Shortcode {
 
@@ -50,9 +50,9 @@ final class Shortcode {
 	 * @return void
 	 */
 	public function register() {
-		add_shortcode( 'preferred_source_popup', array( $this, 'render' ) );
-		add_shortcode( 'preferred_source_button', array( $this, 'render' ) );
-		add_shortcode( 'psp_button', array( $this, 'render' ) );
+		add_shortcode( 'opace_preferred_source', array( $this, 'render' ) );
+		add_shortcode( 'opace_preferred_source_button', array( $this, 'render' ) );
+		add_shortcode( 'opsrc_button', array( $this, 'render' ) );
 	}
 
 	/**
@@ -72,7 +72,7 @@ final class Shortcode {
 				'align' => 'none',
 			),
 			$atts,
-			'preferred_source_popup'
+			'opace_preferred_source'
 		);
 
 		$style = in_array( $atts['style'], array( 'google-native', 'google-colours', 'neutral' ), true ) ? $atts['style'] : '';

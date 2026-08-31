@@ -95,15 +95,15 @@ final class Renderer {
 
 		Frontend::mark_needed();
 
-		$slot_classes = 'psp-slot';
+		$slot_classes = 'opsrc-slot';
 		if ( 'google-native' === $style ) {
-			$slot_classes .= ' psp-slot--native';
+			$slot_classes .= ' opsrc-slot--native';
 		}
 		if ( 'none' !== $align ) {
-			$slot_classes .= ' psp-slot--align-' . $align;
+			$slot_classes .= ' opsrc-slot--align-' . $align;
 		}
 
-		$html  = '<div class="' . esc_attr( $slot_classes ) . '" data-psp-placement="' . esc_attr( $placement ) . '" data-psp-theme="' . esc_attr( $theme ) . '">';
+		$html  = '<div class="' . esc_attr( $slot_classes ) . '" data-opsrc-placement="' . esc_attr( $placement ) . '" data-opsrc-theme="' . esc_attr( $theme ) . '">';
 		$html .= ( 'google-native' === $style )
 			? $this->native_markup( $theme, $lang )
 			: $this->custom_markup( $style, $label, $deeplink );
@@ -148,21 +148,21 @@ final class Renderer {
 	 * @return string
 	 */
 	private function custom_markup( $style, $label, $deeplink ) {
-		$btn_class = 'psp-btn psp-btn--' . $style;
+		$btn_class = 'opsrc-btn opsrc-btn--' . $style;
 		$gradient  = ( 'google-colours' === $style && $this->settings->get( 'gradient_border', false ) );
 
-		$button = '<button type="button" class="' . esc_attr( $btn_class ) . '" data-psp-trigger>';
+		$button = '<button type="button" class="' . esc_attr( $btn_class ) . '" data-opsrc-trigger>';
 		if ( 'google-colours' === $style ) {
 			$button .= $this->rosette_svg();
 		}
-		$button .= '<span class="psp-btn__label">' . esc_html( $label ) . '</span>';
+		$button .= '<span class="opsrc-btn__label">' . esc_html( $label ) . '</span>';
 		$button .= '</button>';
 
 		if ( $gradient ) {
-			$button = '<span class="psp-btn-wrap--gradient">' . $button . '</span>';
+			$button = '<span class="opsrc-btn-wrap--gradient">' . $button . '</span>';
 		}
 
-		$fallback = '<a class="psp-fallback" hidden rel="nofollow noopener" target="_blank" href="' . esc_url( $deeplink ) . '">'
+		$fallback = '<a class="opsrc-fallback" hidden rel="nofollow noopener" target="_blank" href="' . esc_url( $deeplink ) . '">'
 			. esc_html__( 'Add us as a preferred source on Google', 'add-as-preferred-source-button-for-google' )
 			. '</a>';
 
@@ -176,7 +176,7 @@ final class Renderer {
 	 * @return string
 	 */
 	private function noscript_markup( $deeplink ) {
-		return '<noscript><a class="psp-btn psp-btn--neutral" rel="nofollow noopener" target="_blank" href="' . esc_url( $deeplink ) . '">'
+		return '<noscript><a class="opsrc-btn opsrc-btn--neutral" rel="nofollow noopener" target="_blank" href="' . esc_url( $deeplink ) . '">'
 			. esc_html__( 'Add us as a preferred source on Google', 'add-as-preferred-source-button-for-google' )
 			. '</a></noscript>';
 	}
@@ -187,7 +187,7 @@ final class Renderer {
 	 * @return string
 	 */
 	private function rosette_svg() {
-		return '<span class="psp-btn__icon" aria-hidden="true">'
+		return '<span class="opsrc-btn__icon" aria-hidden="true">'
 			. '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'
 			. '<circle cx="9" cy="9" r="9" fill="#ffffff"></circle>'
 			. '<path d="M9 2a3.2 3.2 0 0 1 3.2 3.2L9 9 5.8 5.2A3.2 3.2 0 0 1 9 2Z" fill="#EA4335"></path>'
@@ -206,12 +206,12 @@ final class Renderer {
 		$position = $this->settings->get( 'banner_position', 'bottom' );
 		$position = in_array( $position, array( 'top', 'bottom' ), true ) ? $position : 'bottom';
 
-		$classes = 'psp-banner psp-banner--' . $position;
+		$classes = 'opsrc-banner opsrc-banner--' . $position;
 		if ( $this->settings->get( 'banner_mobile', true ) ) {
-			$classes .= ' psp-show-mobile';
+			$classes .= ' opsrc-show-mobile';
 		}
 		if ( $this->settings->get( 'banner_desktop', true ) ) {
-			$classes .= ' psp-show-desktop';
+			$classes .= ' opsrc-show-desktop';
 		}
 
 		$heading = $this->settings->get( 'banner_heading', '' );
@@ -224,24 +224,24 @@ final class Renderer {
 
 		Frontend::mark_needed();
 
-		$html  = '<div class="' . esc_attr( $classes ) . '" role="region" aria-label="' . esc_attr__( 'Preferred source invitation', 'add-as-preferred-source-button-for-google' ) . '" hidden data-psp-placement="banner">';
-		$html .= '<div class="psp-banner__inner">';
-		$html .= '<p class="psp-banner__text"><strong class="psp-banner__heading">' . esc_html( $heading ) . '</strong> ';
-		$html .= '<span class="psp-banner__message">' . wp_kses(
+		$html  = '<div class="' . esc_attr( $classes ) . '" role="region" aria-label="' . esc_attr__( 'Preferred source invitation', 'add-as-preferred-source-button-for-google' ) . '" hidden data-opsrc-placement="banner">';
+		$html .= '<div class="opsrc-banner__inner">';
+		$html .= '<p class="opsrc-banner__text"><strong class="opsrc-banner__heading">' . esc_html( $heading ) . '</strong> ';
+		$html .= '<span class="opsrc-banner__message">' . wp_kses(
 			$message,
 			array(
 				'strong' => array(),
 				'em'     => array(),
 			)
 		) . '</span></p>';
-		$html .= '<div class="psp-banner__actions">';
-		$html .= '<button type="button" class="psp-btn psp-btn--' . esc_attr( $style ) . '" data-psp-trigger>';
+		$html .= '<div class="opsrc-banner__actions">';
+		$html .= '<button type="button" class="opsrc-btn opsrc-btn--' . esc_attr( $style ) . '" data-opsrc-trigger>';
 		if ( 'google-colours' === $style ) {
 			$html .= $this->rosette_svg();
 		}
-		$html .= '<span class="psp-btn__label">' . esc_html( $cta ) . '</span></button>';
-		$html .= '<a class="psp-fallback" hidden rel="nofollow noopener" target="_blank" href="' . esc_url( Eligibility::deeplink() ) . '">' . esc_html__( 'Add us as a preferred source on Google', 'add-as-preferred-source-button-for-google' ) . '</a>';
-		$html .= '<button type="button" class="psp-banner__close" aria-label="' . esc_attr__( 'Dismiss this message', 'add-as-preferred-source-button-for-google' ) . '">&times;</button>';
+		$html .= '<span class="opsrc-btn__label">' . esc_html( $cta ) . '</span></button>';
+		$html .= '<a class="opsrc-fallback" hidden rel="nofollow noopener" target="_blank" href="' . esc_url( Eligibility::deeplink() ) . '">' . esc_html__( 'Add us as a preferred source on Google', 'add-as-preferred-source-button-for-google' ) . '</a>';
+		$html .= '<button type="button" class="opsrc-banner__close" aria-label="' . esc_attr__( 'Dismiss this message', 'add-as-preferred-source-button-for-google' ) . '">&times;</button>';
 		$html .= '</div></div></div>';
 
 		/**

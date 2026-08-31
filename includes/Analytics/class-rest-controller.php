@@ -1,6 +1,6 @@
 <?php
 /**
- * REST endpoints under psp/v1.
+ * REST endpoints under opsrc/v1.
  *
  * @package Opace\PreferredSourcePopup
  */
@@ -21,7 +21,7 @@ final class Rest_Controller {
 	 *
 	 * @var string
 	 */
-	const REST_NAMESPACE = 'psp/v1';
+	const REST_NAMESPACE = 'opsrc/v1';
 
 	/**
 	 * Max events per batch call.
@@ -62,7 +62,7 @@ final class Rest_Controller {
 	}
 
 	/**
-	 * Register the psp/v1 routes.
+	 * Register the opsrc/v1 routes.
 	 *
 	 * @return void
 	 */
@@ -148,7 +148,7 @@ final class Rest_Controller {
 
 		if ( $this->is_rate_limited() ) {
 			return new \WP_Error(
-				'psp_rate_limited',
+				'opsrc_rate_limited',
 				__( 'Too many requests. Try again shortly.', 'add-as-preferred-source-button-for-google' ),
 				array( 'status' => 429 )
 			);
@@ -207,10 +207,10 @@ final class Rest_Controller {
 
 		$allowed = array( 'activation', 'eligibility' );
 		if ( ! in_array( $key, $allowed, true ) ) {
-			return new \WP_Error( 'psp_bad_notice', __( 'Unknown notice.', 'add-as-preferred-source-button-for-google' ), array( 'status' => 400 ) );
+			return new \WP_Error( 'opsrc_bad_notice', __( 'Unknown notice.', 'add-as-preferred-source-button-for-google' ), array( 'status' => 400 ) );
 		}
 
-		update_user_meta( get_current_user_id(), 'psp_notice_dismissed_' . $key, 1 );
+		update_user_meta( get_current_user_id(), 'opsrc_notice_dismissed_' . $key, 1 );
 
 		return rest_ensure_response( array( 'dismissed' => $key ) );
 	}
@@ -229,7 +229,7 @@ final class Rest_Controller {
 		}
 
 		$anonymised = function_exists( 'wp_privacy_anonymize_ip' ) ? wp_privacy_anonymize_ip( $raw_ip ) : $raw_ip;
-		$key        = 'psp_rl_' . md5( $anonymised );
+		$key        = 'opsrc_rl_' . md5( $anonymised );
 
 		$count = (int) get_transient( $key );
 		if ( $count >= self::RATE_LIMIT ) {

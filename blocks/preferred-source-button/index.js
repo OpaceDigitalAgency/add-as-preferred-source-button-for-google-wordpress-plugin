@@ -22,7 +22,7 @@
 	var SelectControl = wp.components.SelectControl;
 	var TextControl = wp.components.TextControl;
 
-	var blockData = window.pspBlockData || {};
+	var blockData = window.opsrcBlockData || {};
 	var globalStyle = blockData.globalStyle || 'google-colours';
 	var defaultLabel = blockData.defaultLabel || __( 'Prefer us on Google', 'add-as-preferred-source-button-for-google' );
 
@@ -57,26 +57,26 @@
 		if ( 'google-native' === style ) {
 			return el(
 				'div',
-				{ className: 'psp-editor-preview psp-editor-preview--native' },
-				el( 'span', { className: 'psp-editor-native-placeholder' }, __( "Google's button renders here on your live site.", 'add-as-preferred-source-button-for-google' ) )
+				{ className: 'opsrc-editor-preview opsrc-editor-preview--native' },
+				el( 'span', { className: 'opsrc-editor-native-placeholder' }, __( "Google's button renders here on your live site.", 'add-as-preferred-source-button-for-google' ) )
 			);
 		}
 
 		return el(
 			'div',
-			{ className: 'psp-editor-preview' },
+			{ className: 'opsrc-editor-preview' },
 			el(
 				'span',
-				{ className: 'psp-editor-btn psp-editor-btn--' + style },
+				{ className: 'opsrc-editor-btn opsrc-editor-btn--' + style },
 				'google-colours' === style
-					? el( 'span', { className: 'psp-editor-btn__icon', 'aria-hidden': 'true' } )
+					? el( 'span', { className: 'opsrc-editor-btn__icon', 'aria-hidden': 'true' } )
 					: null,
-				el( 'span', { className: 'psp-editor-btn__label' }, label )
+				el( 'span', { className: 'opsrc-editor-btn__label' }, label )
 			)
 		);
 	}
 
-	registerBlockType( 'psp/preferred-source-button', {
+	registerBlockType( 'opsrc/preferred-source-button', {
 		edit: function ( props ) {
 			var attributes = props.attributes;
 			var setAttributes = props.setAttributes;

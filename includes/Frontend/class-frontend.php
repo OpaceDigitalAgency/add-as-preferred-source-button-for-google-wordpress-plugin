@@ -31,10 +31,10 @@ final class Frontend {
 	 *
 	 * @var string
 	 */
-	const SDK_HANDLE = 'psp-google-sdk';
+	const SDK_HANDLE = 'opsrc-google-sdk';
 
 	/**
-	 * Whether a PSP element rendered on this request.
+	 * Whether a plugin element rendered on this request.
 	 *
 	 * @var bool
 	 */
@@ -115,11 +115,11 @@ final class Frontend {
 	 * @return void
 	 */
 	public function register_assets() {
-		wp_register_style( 'psp-frontend', PSP_PLUGIN_URL . 'assets/css/psp-frontend.css', array(), PSP_VERSION );
-		wp_register_script( 'psp-frontend', PSP_PLUGIN_URL . 'assets/js/psp-frontend.js', array(), PSP_VERSION, true );
+		wp_register_style( 'opsrc-frontend', OPSRC_PLUGIN_URL . 'assets/css/opsrc-frontend.css', array(), OPSRC_VERSION );
+		wp_register_script( 'opsrc-frontend', OPSRC_PLUGIN_URL . 'assets/js/opsrc-frontend.js', array(), OPSRC_VERSION, true );
 		wp_register_script( self::SDK_HANDLE, esc_url_raw( $this->sdk_src() ), array(), null, false ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- external CDN script; a version query string is not applicable.
 
-		wp_add_inline_script( 'psp-frontend', 'window.pspSettings = ' . wp_json_encode( $this->js_settings() ) . ';', 'before' );
+		wp_add_inline_script( 'opsrc-frontend', 'window.opsrcSettings = ' . wp_json_encode( $this->js_settings() ) . ';', 'before' );
 
 		if ( $this->banner_expected() || $this->head_need_known() ) {
 			self::mark_needed();
@@ -133,8 +133,8 @@ final class Frontend {
 	 */
 	private static function enqueue_now() {
 		self::$enqueued = true;
-		wp_enqueue_style( 'psp-frontend' );
-		wp_enqueue_script( 'psp-frontend' );
+		wp_enqueue_style( 'opsrc-frontend' );
+		wp_enqueue_script( 'opsrc-frontend' );
 
 		if ( self::$current && 'two_click' !== self::$current->settings->get( 'consent_mode', 'off' ) ) {
 			wp_enqueue_script( self::SDK_HANDLE );
@@ -154,7 +154,7 @@ final class Frontend {
 			return $tag;
 		}
 
-		$attributes = 'async data-psp-sdk="1"';
+		$attributes = 'async data-opsrc-sdk="1"';
 		if ( $this->renderer->is_manual_mode() ) {
 			$attributes .= ' preferred-sources-control="manual"';
 		}
@@ -163,7 +163,7 @@ final class Frontend {
 	}
 
 	/**
-	 * The settings object handed to psp-frontend.js.
+	 * The settings object handed to opsrc-frontend.js.
 	 *
 	 * @return array
 	 */
@@ -171,7 +171,7 @@ final class Frontend {
 		$analysis = Eligibility::analyse( home_url() );
 
 		return array(
-			'restUrl'      => esc_url_raw( rest_url( 'psp/v1' ) ),
+			'restUrl'      => esc_url_raw( rest_url( 'opsrc/v1' ) ),
 			'nonce'        => wp_create_nonce( 'wp_rest' ),
 			'deeplink'     => esc_url_raw( Eligibility::deeplink() ),
 			'domain'       => $analysis['domain'],
@@ -249,7 +249,7 @@ final class Frontend {
 			if ( in_array( $post_id, $excluded, true ) ) {
 				return false;
 			}
-			if ( get_post_meta( $post_id, '_psp_hide', true ) ) {
+			if ( get_post_meta( $post_id, '_opsrc_hide', true ) ) {
 				return false;
 			}
 			if ( $this->settings->get( 'smart_placement', false ) ) {
@@ -276,7 +276,7 @@ final class Frontend {
 		if ( is_singular() && ( $this->settings->get( 'smart_placement', false ) || $this->settings->get( 'auto_after_h2', false ) || $this->settings->get( 'auto_end_content', true ) ) ) {
 			$post_types = (array) $this->settings->get( 'post_types', array( 'post' ) );
 			if ( in_array( get_post_type(), $post_types, true )
-				&& ! get_post_meta( get_queried_object_id(), '_psp_hide', true )
+				&& ! get_post_meta( get_queried_object_id(), '_opsrc_hide', true )
 				&& ! in_array( get_queried_object_id(), array_map( 'absint', (array) $this->settings->get( 'excluded_ids', array() ) ), true ) ) {
 				return true;
 			}
@@ -297,7 +297,7 @@ final class Frontend {
 		}
 
 		if ( $this->settings->get( 'auto_footer', false ) && $this->footer_button_allowed() ) {
-			echo '<div class="psp-footer-slot">' . $this->renderer->render_button( array( 'placement' => 'footer' ) ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Renderer escapes at build time.
+			echo '<div class="opsrc-footer-slot">' . $this->renderer->render_button( array( 'placement' => 'footer' ) ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Renderer escapes at build time.
 		}
 
 		if ( self::$needed && ! self::$enqueued ) {
@@ -316,7 +316,7 @@ final class Frontend {
 		}
 		if ( is_singular() ) {
 			$post_id = get_queried_object_id();
-			if ( get_post_meta( $post_id, '_psp_hide', true ) ) {
+			if ( get_post_meta( $post_id, '_opsrc_hide', true ) ) {
 				return false;
 			}
 			if ( in_array( $post_id, array_map( 'absint', (array) $this->settings->get( 'excluded_ids', array() ) ), true ) ) {

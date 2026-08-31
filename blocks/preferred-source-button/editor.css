@@ -1,11 +1,11 @@
 /* Editor-only approximation of the front-end presets. */
 
-.psp-editor-preview {
+.opsrc-editor-preview {
 	display: flex;
 	padding: 4px 0;
 }
 
-.psp-editor-btn {
+.opsrc-editor-btn {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.5em;
@@ -18,18 +18,18 @@
 	user-select: none;
 }
 
-.psp-editor-btn--google-colours {
+.opsrc-editor-btn--google-colours {
 	background: #3367d6;
 	color: #fff;
 }
 
-.psp-editor-btn--neutral {
+.opsrc-editor-btn--neutral {
 	background: #1d2327;
 	color: #fff;
 	border-radius: 6px;
 }
 
-.psp-editor-btn__icon {
+.opsrc-editor-btn__icon {
 	width: 18px;
 	height: 18px;
 	border-radius: 50%;
@@ -38,7 +38,7 @@
 	box-sizing: border-box;
 }
 
-.psp-editor-preview--native .psp-editor-native-placeholder {
+.opsrc-editor-preview--native .opsrc-editor-native-placeholder {
 	display: inline-block;
 	padding: 12px 22px;
 	border: 1px dashed #a7aaad;

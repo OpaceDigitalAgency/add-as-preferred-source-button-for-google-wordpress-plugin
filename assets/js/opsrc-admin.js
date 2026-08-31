@@ -9,7 +9,7 @@
 ( function () {
 	'use strict';
 
-	var admin = window.pspAdmin || {};
+	var admin = window.opsrcAdmin || {};
 
 	/**
 	 * Build a REST endpoint when WordPress is using pretty or index permalinks.
@@ -55,14 +55,14 @@
 	}
 
 	function bindNotices() {
-		var notices = document.querySelectorAll( '.psp-notice' );
+		var notices = document.querySelectorAll( '.opsrc-notice' );
 		Array.prototype.forEach.call( notices, function ( notice ) {
-			var key = notice.getAttribute( 'data-psp-notice' );
+			var key = notice.getAttribute( 'data-opsrc-notice' );
 			notice.addEventListener( 'click', function ( e ) {
 				var target = e.target;
-				if ( target.classList.contains( 'notice-dismiss' ) || target.hasAttribute( 'data-psp-dismiss' ) ) {
+				if ( target.classList.contains( 'notice-dismiss' ) || target.hasAttribute( 'data-opsrc-dismiss' ) ) {
 					dismissNotice( key );
-					if ( target.hasAttribute( 'data-psp-dismiss' ) ) {
+					if ( target.hasAttribute( 'data-opsrc-dismiss' ) ) {
 						notice.parentNode.removeChild( notice );
 					}
 				}
@@ -75,14 +75,14 @@
 	 * ------------------------------------------------------------------ */
 
 	function renderPreview() {
-		var stage = document.getElementById( 'psp-preview-stage' );
+		var stage = document.getElementById( 'opsrc-preview-stage' );
 		if ( ! stage ) {
 			return;
 		}
 
-		var styleInput = document.querySelector( '.psp-style-radio:checked' );
+		var styleInput = document.querySelector( '.opsrc-style-radio:checked' );
 		var style = styleInput ? styleInput.value : ( stage.getAttribute( 'data-style' ) || 'google-colours' );
-		var labelInput = document.getElementById( 'psp-button-label' );
+		var labelInput = document.getElementById( 'opsrc-button-label' );
 		var label = ( labelInput && labelInput.value ) ? labelInput.value : ( stage.getAttribute( 'data-label' ) || 'Prefer us on Google' );
 		var gradientInput = document.querySelector( 'input[name$="[gradient_border]"]' );
 		var gradient = gradientInput ? gradientInput.checked : Boolean( stage.getAttribute( 'data-gradient' ) );
@@ -93,18 +93,18 @@
 
 		if ( 'google-native' === style ) {
 			var placeholder = document.createElement( 'span' );
-			placeholder.className = 'psp-preview-native';
+			placeholder.className = 'opsrc-preview-native';
 			placeholder.textContent = stage.getAttribute( 'data-native-text' ) || 'Rendered by Google on your live site';
 			stage.appendChild( placeholder );
 			return;
 		}
 
 		var btn = document.createElement( 'span' );
-		btn.className = 'psp-preview-btn psp-preview-btn--' + style;
+		btn.className = 'opsrc-preview-btn opsrc-preview-btn--' + style;
 
 		if ( 'google-colours' === style ) {
 			var icon = document.createElement( 'span' );
-			icon.className = 'psp-preview-btn__icon';
+			icon.className = 'opsrc-preview-btn__icon';
 			btn.appendChild( icon );
 		}
 
@@ -114,7 +114,7 @@
 
 		if ( gradient && 'google-colours' === style ) {
 			var wrap = document.createElement( 'span' );
-			wrap.className = 'psp-preview-gradient';
+			wrap.className = 'opsrc-preview-gradient';
 			wrap.appendChild( btn );
 			stage.appendChild( wrap );
 		} else {
@@ -123,7 +123,7 @@
 	}
 
 	function bindPreview() {
-		var inputs = document.querySelectorAll( '.psp-style-radio, .psp-preview-input' );
+		var inputs = document.querySelectorAll( '.opsrc-style-radio, .opsrc-preview-input' );
 		if ( ! inputs.length ) {
 			return;
 		}
@@ -139,12 +139,12 @@
 	 * ------------------------------------------------------------------ */
 
 	function toggleTriggerRows() {
-		var checked = document.querySelector( '.psp-trigger-radio:checked' );
+		var checked = document.querySelector( '.opsrc-trigger-radio:checked' );
 		if ( ! checked ) {
 			return;
 		}
-		var scrollRow = document.querySelector( '.psp-row-scroll' );
-		var timeRow = document.querySelector( '.psp-row-time' );
+		var scrollRow = document.querySelector( '.opsrc-row-scroll' );
+		var timeRow = document.querySelector( '.opsrc-row-time' );
 		if ( scrollRow ) {
 			scrollRow.style.display = ( 'scroll' === checked.value ) ? '' : 'none';
 		}
@@ -154,7 +154,7 @@
 	}
 
 	function bindTriggerRows() {
-		var radios = document.querySelectorAll( '.psp-trigger-radio' );
+		var radios = document.querySelectorAll( '.opsrc-trigger-radio' );
 		Array.prototype.forEach.call( radios, function ( radio ) {
 			radio.addEventListener( 'change', toggleTriggerRows );
 		} );
@@ -191,25 +191,25 @@
 		var svg = document.createElementNS( SVG_NS, 'svg' );
 		svg.setAttribute( 'viewBox', '0 0 ' + width + ' ' + height );
 		svg.setAttribute( 'preserveAspectRatio', 'none' );
-		svg.setAttribute( 'class', 'psp-chart__svg' );
+		svg.setAttribute( 'class', 'opsrc-chart__svg' );
 
 		var axis = document.createElementNS( SVG_NS, 'line' );
 		axis.setAttribute( 'x1', pad );
 		axis.setAttribute( 'y1', height - pad );
 		axis.setAttribute( 'x2', width - pad );
 		axis.setAttribute( 'y2', height - pad );
-		axis.setAttribute( 'class', 'psp-chart__axis' );
+		axis.setAttribute( 'class', 'opsrc-chart__axis' );
 		svg.appendChild( axis );
 
 		var impressions = document.createElementNS( SVG_NS, 'polyline' );
 		impressions.setAttribute( 'points', points( 'impressions' ) );
-		impressions.setAttribute( 'class', 'psp-chart__line psp-chart__line--impressions' );
+		impressions.setAttribute( 'class', 'opsrc-chart__line opsrc-chart__line--impressions' );
 		impressions.setAttribute( 'fill', 'none' );
 		svg.appendChild( impressions );
 
 		var clicks = document.createElementNS( SVG_NS, 'polyline' );
 		clicks.setAttribute( 'points', points( 'clicks' ) );
-		clicks.setAttribute( 'class', 'psp-chart__line psp-chart__line--clicks' );
+		clicks.setAttribute( 'class', 'opsrc-chart__line opsrc-chart__line--clicks' );
 		clicks.setAttribute( 'fill', 'none' );
 		svg.appendChild( clicks );
 
@@ -222,9 +222,9 @@
 	}
 
 	function renderPlacements( data ) {
-		var table = document.getElementById( 'psp-placement-table' );
-		var rowsEl = document.getElementById( 'psp-placement-rows' );
-		var winnerEl = document.getElementById( 'psp-winner' );
+		var table = document.getElementById( 'opsrc-placement-table' );
+		var rowsEl = document.getElementById( 'opsrc-placement-rows' );
+		var winnerEl = document.getElementById( 'opsrc-winner' );
 		if ( ! table || ! rowsEl || ! data.placements ) {
 			return;
 		}
@@ -243,7 +243,7 @@
 
 			var tr = document.createElement( 'tr' );
 			if ( data.winner && key === data.winner ) {
-				tr.className = 'psp-placement-row--winner';
+				tr.className = 'opsrc-placement-row--winner';
 			}
 
 			[ placementLabel( key ), String( entry.impressions ), String( entry.clicks ), entry.ctr + '%' ].forEach( function ( text, i ) {
@@ -277,7 +277,7 @@
 	}
 
 	function loadStats( days ) {
-		var app = document.getElementById( 'psp-analytics-app' );
+		var app = document.getElementById( 'opsrc-analytics-app' );
 		if ( ! app || ! window.fetch || ! admin.restUrl ) {
 			return;
 		}
@@ -291,11 +291,11 @@
 				return;
 			}
 
-			document.getElementById( 'psp-tile-impressions' ).textContent = String( data.impressions );
-			document.getElementById( 'psp-tile-clicks' ).textContent = String( data.clicks );
-			document.getElementById( 'psp-tile-ctr' ).textContent = data.ctr + '%';
+			document.getElementById( 'opsrc-tile-impressions' ).textContent = String( data.impressions );
+			document.getElementById( 'opsrc-tile-clicks' ).textContent = String( data.clicks );
+			document.getElementById( 'opsrc-tile-ctr' ).textContent = data.ctr + '%';
 
-			var empty = document.getElementById( 'psp-analytics-empty' );
+			var empty = document.getElementById( 'opsrc-analytics-empty' );
 			var hasData = data.impressions > 0 || data.clicks > 0;
 			if ( empty ) {
 				if ( hasData ) {
@@ -305,7 +305,7 @@
 				}
 			}
 
-			var chart = document.getElementById( 'psp-chart' );
+			var chart = document.getElementById( 'opsrc-chart' );
 			if ( chart && data.daily ) {
 				drawChart( chart, data.daily );
 			}
@@ -315,7 +315,7 @@
 	}
 
 	function bindPeriodToggle() {
-		var buttons = document.querySelectorAll( '.psp-period' );
+		var buttons = document.querySelectorAll( '.opsrc-period' );
 		Array.prototype.forEach.call( buttons, function ( button ) {
 			button.addEventListener( 'click', function () {
 				Array.prototype.forEach.call( buttons, function ( other ) {
@@ -333,7 +333,7 @@
 		bindNotices();
 		bindPreview();
 		bindTriggerRows();
-		if ( document.getElementById( 'psp-analytics-app' ) ) {
+		if ( document.getElementById( 'opsrc-analytics-app' ) ) {
 			bindPeriodToggle();
 			loadStats( 30 );
 		}

@@ -34,7 +34,7 @@ final class Activator {
 		self::activate_single();
 
 		if ( ! ( isset( $_GET['activate-multi'] ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only bulk-activation detection.
-			set_transient( 'psp_activation_redirect', 1, 30 );
+			set_transient( 'opsrc_activation_redirect', 1, 30 );
 		}
 	}
 
@@ -50,12 +50,12 @@ final class Activator {
 			add_option( Settings::OPTION, Settings::defaults() );
 		}
 
-		if ( false === get_option( 'psp_install_time', false ) ) {
-			add_option( 'psp_install_time', time() );
+		if ( false === get_option( 'opsrc_install_time', false ) ) {
+			add_option( 'opsrc_install_time', time() );
 		}
 
-		if ( ! wp_next_scheduled( 'psp_daily_maintenance' ) ) {
-			wp_schedule_event( time() + DAY_IN_SECONDS, 'daily', 'psp_daily_maintenance' );
+		if ( ! wp_next_scheduled( 'opsrc_daily_maintenance' ) ) {
+			wp_schedule_event( time() + DAY_IN_SECONDS, 'daily', 'opsrc_daily_maintenance' );
 		}
 
 		$analysis = Eligibility::analyse( home_url() );
@@ -82,7 +82,7 @@ final class Activator {
 		if ( ! function_exists( 'is_plugin_active_for_network' ) ) {
 			require_once ABSPATH . 'wp-admin/includes/plugin.php';
 		}
-		if ( ! is_plugin_active_for_network( plugin_basename( PSP_PLUGIN_FILE ) ) ) {
+		if ( ! is_plugin_active_for_network( plugin_basename( OPSRC_PLUGIN_FILE ) ) ) {
 			return;
 		}
 		switch_to_blog( (int) $new_site->blog_id );

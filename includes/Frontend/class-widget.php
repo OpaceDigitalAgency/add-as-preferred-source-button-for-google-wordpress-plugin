@@ -22,7 +22,7 @@ final class Widget extends \WP_Widget {
 	 */
 	public function __construct() {
 		parent::__construct(
-			'psp_button',
+			'opsrc_button',
 			__( 'Preferred Source Button', 'add-as-preferred-source-button-for-google' ),
 			array(
 				'description' => __( 'A button inviting readers to add your site as a preferred source on Google.', 'add-as-preferred-source-button-for-google' ),

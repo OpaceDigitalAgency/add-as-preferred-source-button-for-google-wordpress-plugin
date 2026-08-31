@@ -10,7 +10,7 @@ namespace Opace\PreferredSourcePopup;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Settings model. Single option `psp_settings`, flat keys.
+ * Settings model. Single option `opsrc_settings`, flat keys.
  */
 final class Settings {
 
@@ -19,7 +19,7 @@ final class Settings {
 	 *
 	 * @var string
 	 */
-	const OPTION = 'psp_settings';
+	const OPTION = 'opsrc_settings';
 
 	/**
 	 * Boolean setting keys, grouped by the settings tab that submits them.
@@ -117,7 +117,7 @@ final class Settings {
 		$site     = is_array( $site ) ? $site : array();
 
 		if ( is_multisite() ) {
-			$network = get_site_option( 'psp_network_defaults', array() );
+			$network = get_site_option( 'opsrc_network_defaults', array() );
 			$network = is_array( $network ) ? $network : array();
 			$locked  = ! empty( $network['lock_settings'] );
 			unset( $network['lock_settings'] );
@@ -166,7 +166,7 @@ final class Settings {
 		if ( ! is_multisite() ) {
 			return false;
 		}
-		$network = get_site_option( 'psp_network_defaults', array() );
+		$network = get_site_option( 'opsrc_network_defaults', array() );
 		return is_array( $network ) && ! empty( $network['lock_settings'] );
 	}
 
@@ -184,7 +184,7 @@ final class Settings {
 
 	/**
 	 * Sanitise raw settings input. Registered as the Settings API
-	 * sanitize_callback for option `psp_settings`.
+	 * sanitize_callback for option `opsrc_settings`.
 	 *
 	 * Merges the submitted values over the stored option so a single-tab
 	 * form post never wipes the other tabs. The hidden `_tab` marker tells

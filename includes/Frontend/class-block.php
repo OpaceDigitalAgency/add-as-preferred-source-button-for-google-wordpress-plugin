@@ -12,7 +12,7 @@ use Opace\PreferredSourcePopup\Settings;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Registers the psp/preferred-source-button dynamic block.
+ * Registers the opsrc/preferred-source-button dynamic block.
  */
 final class Block {
 
@@ -50,13 +50,13 @@ final class Block {
 	 */
 	public function register() {
 		register_block_type(
-			PSP_PLUGIN_DIR . 'blocks/preferred-source-button',
+			OPSRC_PLUGIN_DIR . 'blocks/preferred-source-button',
 			array(
 				'render_callback' => array( $this, 'render' ),
 			)
 		);
 
-		wp_set_script_translations( 'psp-preferred-source-button-editor-script', 'add-as-preferred-source-button-for-google' );
+		wp_set_script_translations( 'opsrc-preferred-source-button-editor-script', 'add-as-preferred-source-button-for-google' );
 
 		// Expose the global style to the editor script so it can hide the
 		// Google native option when the page is in manual mode.
@@ -74,8 +74,8 @@ final class Block {
 			'defaultLabel' => $this->settings->get( 'button_label', __( 'Prefer us on Google', 'add-as-preferred-source-button-for-google' ) ),
 		);
 		wp_add_inline_script(
-			'psp-preferred-source-button-editor-script',
-			'window.pspBlockData = ' . wp_json_encode( $data ) . ';',
+			'opsrc-preferred-source-button-editor-script',
+			'window.opsrcBlockData = ' . wp_json_encode( $data ) . ';',
 			'before'
 		);
 	}

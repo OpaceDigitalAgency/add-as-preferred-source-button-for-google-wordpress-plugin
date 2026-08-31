@@ -12,9 +12,9 @@
 ( function () {
 	'use strict';
 
-	var settings = window.pspSettings || {};
-	var pspSdkReady = false;
-	var pspSdkInjected = false;
+	var settings = window.opsrcSettings || {};
+	var opsrcSdkReady = false;
+	var opsrcSdkInjected = false;
 	var eventQueue = [];
 	var flushTimer = null;
 	var nonceRetried = false;
@@ -73,7 +73,7 @@
 		return ( Date.now() - epoch ) < ( days * 86400000 );
 	}
 
-	function pspSuppress( key ) {
+	function opsrcSuppress( key ) {
 		storageSet( key, String( Date.now() ) );
 	}
 
@@ -81,7 +81,7 @@
 	 * Theme resolution.
 	 * ------------------------------------------------------------------ */
 
-	function pspResolveTheme() {
+	function opsrcResolveTheme() {
 		var theme = settings.theme || 'auto';
 		if ( 'light' === theme || 'dark' === theme ) {
 			return theme;
@@ -99,21 +99,21 @@
 
 	function registerSdkCallback() {
 		( self.PREFERRED_SOURCE = self.PREFERRED_SOURCE || [] ).push( function ( preferredSource ) {
-			preferredSource.init( { theme: pspResolveTheme(), lang: settings.lang || undefined } );
-			pspSdkReady = true;
-			window.pspPreferredSource = preferredSource;
+			preferredSource.init( { theme: opsrcResolveTheme(), lang: settings.lang || undefined } );
+			opsrcSdkReady = true;
+			window.opsrcPreferredSource = preferredSource;
 		} );
 	}
 
 	function injectSdkScript() {
-		if ( pspSdkInjected || document.querySelector( 'script[data-psp-sdk]' ) ) {
-			pspSdkInjected = true;
+		if ( opsrcSdkInjected || document.querySelector( 'script[data-opsrc-sdk]' ) ) {
+			opsrcSdkInjected = true;
 			return;
 		}
-		pspSdkInjected = true;
+		opsrcSdkInjected = true;
 		var script = document.createElement( 'script' );
 		script.async = true;
-		script.setAttribute( 'data-psp-sdk', '1' );
+		script.setAttribute( 'data-opsrc-sdk', '1' );
 		if ( settings.manualMode ) {
 			script.setAttribute( 'preferred-sources-control', 'manual' );
 		}
@@ -172,15 +172,15 @@
 			return;
 		}
 		var payload = {
-			event: 'psp_preferred_source_click',
-			psp_placement: placement,
-			psp_style: style,
-			psp_mode: mode
+			event: 'opsrc_preferred_source_click',
+			opsrc_placement: placement,
+			opsrc_style: style,
+			opsrc_mode: mode
 		};
 		if ( window.dataLayer && 'function' === typeof window.dataLayer.push ) {
 			window.dataLayer.push( payload );
 		} else if ( 'function' === typeof window.gtag ) {
-			window.gtag( 'event', 'psp_preferred_source_click', {
+			window.gtag( 'event', 'opsrc_preferred_source_click', {
 				placement: placement,
 				style: style,
 				mode: mode
@@ -196,7 +196,7 @@
 		if ( ! settings.analytics || ! ( 'IntersectionObserver' in window ) ) {
 			return;
 		}
-		var slots = document.querySelectorAll( '[data-psp-placement]' );
+		var slots = document.querySelectorAll( '[data-opsrc-placement]' );
 		if ( ! slots.length ) {
 			return;
 		}
@@ -215,7 +215,7 @@
 				}
 				seen.push( target );
 				observer.unobserve( target );
-				queueEvent( target.getAttribute( 'data-psp-placement' ), 'impression' );
+				queueEvent( target.getAttribute( 'data-opsrc-placement' ), 'impression' );
 			} );
 		}, { threshold: 0.5 } );
 
@@ -228,10 +228,10 @@
 	 * Deeplink fallback.
 	 * ------------------------------------------------------------------ */
 
-	function pspOpenDeeplink( slot ) {
+	function opsrcOpenDeeplink( slot ) {
 		var win = window.open( settings.deeplink, '_blank', 'noopener' );
 		if ( ! win && slot ) {
-			var fallback = slot.querySelector( '.psp-fallback' );
+			var fallback = slot.querySelector( '.opsrc-fallback' );
 			if ( fallback ) {
 				fallback.removeAttribute( 'hidden' );
 				fallback.focus();
@@ -248,7 +248,7 @@
 	var consentDeclinedThisView = false;
 
 	function consentGranted() {
-		return 'granted' === storageGet( 'psp_consent' );
+		return 'granted' === storageGet( 'opsrc_consent' );
 	}
 
 	function closeConsentLayer() {
@@ -269,35 +269,35 @@
 
 		var i18n = settings.i18n || {};
 		var layer = document.createElement( 'div' );
-		layer.className = 'psp-consent';
+		layer.className = 'opsrc-consent';
 		layer.setAttribute( 'role', 'dialog' );
 		layer.setAttribute( 'aria-modal', 'false' );
-		layer.setAttribute( 'aria-labelledby', 'psp-consent-heading' );
+		layer.setAttribute( 'aria-labelledby', 'opsrc-consent-heading' );
 
 		var heading = document.createElement( 'h2' );
-		heading.id = 'psp-consent-heading';
-		heading.className = 'psp-consent__heading';
+		heading.id = 'opsrc-consent-heading';
+		heading.className = 'opsrc-consent__heading';
 		heading.textContent = i18n.consentHeading || 'Connect to Google?';
 
 		var body = document.createElement( 'p' );
-		body.className = 'psp-consent__body';
+		body.className = 'opsrc-consent__body';
 		body.textContent = i18n.consentBody || '';
 
 		var actions = document.createElement( 'div' );
-		actions.className = 'psp-consent__actions';
+		actions.className = 'opsrc-consent__actions';
 
 		var accept = document.createElement( 'button' );
 		accept.type = 'button';
-		accept.className = 'psp-btn psp-btn--google-colours psp-consent__accept';
+		accept.className = 'opsrc-btn opsrc-btn--google-colours opsrc-consent__accept';
 		accept.textContent = i18n.consentAccept || 'Load Google button';
 
 		var decline = document.createElement( 'button' );
 		decline.type = 'button';
-		decline.className = 'psp-btn psp-btn--neutral psp-consent__decline';
+		decline.className = 'opsrc-btn opsrc-btn--neutral opsrc-consent__decline';
 		decline.textContent = i18n.consentDecline || 'No thanks';
 
 		var link = document.createElement( 'a' );
-		link.className = 'psp-consent__deeplink';
+		link.className = 'opsrc-consent__deeplink';
 		link.href = settings.deeplink;
 		link.target = '_blank';
 		link.rel = 'nofollow noopener';
@@ -311,21 +311,21 @@
 		layer.appendChild( link );
 
 		accept.addEventListener( 'click', function () {
-			storageSet( 'psp_consent', 'granted' );
+			storageSet( 'opsrc_consent', 'granted' );
 			registerSdkCallback();
 			injectSdkScript();
 			closeConsentLayer();
 			// Complete the reader's original intent in the same chain.
 			var poll = window.setInterval( function () {
-				if ( pspSdkReady && window.pspPreferredSource ) {
+				if ( opsrcSdkReady && window.opsrcPreferredSource ) {
 					window.clearInterval( poll );
-					window.pspPreferredSource.addPreferredSource();
+					window.opsrcPreferredSource.addPreferredSource();
 				}
 			}, 150 );
 			window.setTimeout( function () {
 				window.clearInterval( poll );
-				if ( ! pspSdkReady ) {
-					pspOpenDeeplink( slot );
+				if ( ! opsrcSdkReady ) {
+					opsrcOpenDeeplink( slot );
 				}
 			}, 6000 );
 		} );
@@ -355,16 +355,16 @@
 	 * Trigger clicks.
 	 * ------------------------------------------------------------------ */
 
-	function pspTrackClick( slot ) {
-		var placement = slot ? slot.getAttribute( 'data-psp-placement' ) : 'inline_end';
-		var mode = ( pspSdkReady && window.pspPreferredSource ) ? 'sdk' : 'deeplink';
+	function opsrcTrackClick( slot ) {
+		var placement = slot ? slot.getAttribute( 'data-opsrc-placement' ) : 'inline_end';
+		var mode = ( opsrcSdkReady && window.opsrcPreferredSource ) ? 'sdk' : 'deeplink';
 		queueEvent( placement, 'click' );
 		pushGa4( placement, settings.style, mode );
 	}
 
 	function findSlot( node ) {
 		while ( node && node !== document ) {
-			if ( node.classList && ( node.classList.contains( 'psp-slot' ) || node.classList.contains( 'psp-banner' ) ) ) {
+			if ( node.classList && ( node.classList.contains( 'opsrc-slot' ) || node.classList.contains( 'opsrc-banner' ) ) ) {
 				return node;
 			}
 			node = node.parentNode;
@@ -372,25 +372,25 @@
 		return null;
 	}
 
-	function pspOnTriggerClick( e, trigger ) {
+	function opsrcOnTriggerClick( e, trigger ) {
 		var slot = findSlot( trigger );
-		pspTrackClick( slot );
-		pspSuppress( 'psp_clicked' );
+		opsrcTrackClick( slot );
+		opsrcSuppress( 'opsrc_clicked' );
 		hideBanner();
 
-		if ( 'two_click' === settings.consentMode && ! consentGranted() && ! pspSdkReady ) {
+		if ( 'two_click' === settings.consentMode && ! consentGranted() && ! opsrcSdkReady ) {
 			if ( consentDeclinedThisView ) {
-				pspOpenDeeplink( slot );
+				opsrcOpenDeeplink( slot );
 			} else {
 				openConsentLayer( trigger, slot );
 			}
 			return;
 		}
 
-		if ( pspSdkReady && window.pspPreferredSource ) {
-			window.pspPreferredSource.addPreferredSource();
+		if ( opsrcSdkReady && window.opsrcPreferredSource ) {
+			window.opsrcPreferredSource.addPreferredSource();
 		} else {
-			pspOpenDeeplink( slot );
+			opsrcOpenDeeplink( slot );
 		}
 	}
 
@@ -401,10 +401,10 @@
 	 * ------------------------------------------------------------------ */
 
 	function bindNativeSlotMetrics() {
-		var slots = document.querySelectorAll( '.psp-slot--native' );
+		var slots = document.querySelectorAll( '.opsrc-slot--native' );
 		Array.prototype.forEach.call( slots, function ( slot ) {
 			slot.addEventListener( 'click', function () {
-				pspTrackClick( slot );
+				opsrcTrackClick( slot );
 			}, true );
 		} );
 	}
@@ -424,7 +424,7 @@
 		bannerEl.removeAttribute( 'hidden' );
 		window.requestAnimationFrame( function () {
 			window.requestAnimationFrame( function () {
-				bannerEl.classList.add( 'psp-banner--visible' );
+				bannerEl.classList.add( 'opsrc-banner--visible' );
 			} );
 		} );
 		if ( settings.analytics && ( ! ( 'IntersectionObserver' in window ) ) ) {
@@ -434,13 +434,13 @@
 
 	function hideBanner() {
 		if ( bannerEl ) {
-			bannerEl.classList.remove( 'psp-banner--visible' );
+			bannerEl.classList.remove( 'opsrc-banner--visible' );
 			bannerEl.setAttribute( 'hidden', 'hidden' );
 		}
 	}
 
 	function initBanner() {
-		bannerEl = document.querySelector( '.psp-banner' );
+		bannerEl = document.querySelector( '.opsrc-banner' );
 		if ( ! bannerEl ) {
 			return;
 		}
@@ -451,20 +451,20 @@
 		}
 
 		var suppressDays = config.suppressDays || settings.suppressDays || 30;
-		if ( isSuppressed( 'psp_clicked', suppressDays ) || isSuppressed( 'psp_dismissed', suppressDays ) ) {
+		if ( isSuppressed( 'opsrc_clicked', suppressDays ) || isSuppressed( 'opsrc_dismissed', suppressDays ) ) {
 			return;
 		}
 
-		var visited = storageGet( 'psp_visited' );
-		storageSet( 'psp_visited', '1' );
+		var visited = storageGet( 'opsrc_visited' );
+		storageSet( 'opsrc_visited', '1' );
 		if ( config.returningOnly && ! visited ) {
 			return;
 		}
 
-		var close = bannerEl.querySelector( '.psp-banner__close' );
+		var close = bannerEl.querySelector( '.opsrc-banner__close' );
 		if ( close ) {
 			close.addEventListener( 'click', function () {
-				pspSuppress( 'psp_dismissed' );
+				opsrcSuppress( 'opsrc_dismissed' );
 				queueEvent( 'banner', 'dismiss' );
 				hideBanner();
 			} );
@@ -525,10 +525,10 @@
 
 		// Debug state marker if the queue callback never runs.
 		window.setTimeout( function () {
-			if ( settings.manualMode && ! pspSdkReady ) {
-				var slots = document.querySelectorAll( '.psp-slot' );
+			if ( settings.manualMode && ! opsrcSdkReady ) {
+				var slots = document.querySelectorAll( '.opsrc-slot' );
 				Array.prototype.forEach.call( slots, function ( slot ) {
-					slot.classList.add( 'psp-slot--nojs-fallback' );
+					slot.classList.add( 'opsrc-slot--nojs-fallback' );
 				} );
 			}
 		}, 6000 );
@@ -547,8 +547,8 @@
 		document.addEventListener( 'click', function ( e ) {
 			var node = e.target;
 			while ( node && node !== document ) {
-				if ( node.hasAttribute && node.hasAttribute( 'data-psp-trigger' ) ) {
-					pspOnTriggerClick( e, node );
+				if ( node.hasAttribute && node.hasAttribute( 'data-opsrc-trigger' ) ) {
+					opsrcOnTriggerClick( e, node );
 					return;
 				}
 				node = node.parentNode;

@@ -44,7 +44,7 @@ final class Analytics {
 	 */
 	public function __construct( Settings $settings ) {
 		$this->settings = $settings;
-		add_action( 'psp_daily_maintenance', array( $this, 'purge_old_rows' ) );
+		add_action( 'opsrc_daily_maintenance', array( $this, 'purge_old_rows' ) );
 	}
 
 	/**
@@ -105,7 +105,7 @@ final class Analytics {
 
 		$days = in_array( (int) $days, array( 30, 90 ), true ) ? (int) $days : 30;
 
-		$cache_key = 'psp_stats_' . $days;
+		$cache_key = 'opsrc_stats_' . $days;
 		$cached    = get_transient( $cache_key );
 		if ( is_array( $cached ) ) {
 			return $cached;
@@ -192,7 +192,7 @@ final class Analytics {
 	public static function get_placement_stats() {
 		global $wpdb;
 
-		$cached = get_transient( 'psp_smart_stats' );
+		$cached = get_transient( 'opsrc_smart_stats' );
 		if ( is_array( $cached ) ) {
 			return $cached;
 		}
@@ -237,7 +237,7 @@ final class Analytics {
 				: 0.0;
 		}
 
-		set_transient( 'psp_smart_stats', $stats, DAY_IN_SECONDS );
+		set_transient( 'opsrc_smart_stats', $stats, DAY_IN_SECONDS );
 
 		return $stats;
 	}

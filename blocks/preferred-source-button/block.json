@@ -1,7 +1,7 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "psp/preferred-source-button",
+	"name": "opsrc/preferred-source-button",
 	"title": "Preferred Source Button",
 	"category": "widgets",
 	"icon": "star-filled",
