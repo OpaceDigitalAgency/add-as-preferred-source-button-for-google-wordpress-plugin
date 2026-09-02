@@ -4,7 +4,7 @@ Tags: preferred-sources, google-search, seo, gutenberg, analytics
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.3
+Stable tag: 1.1.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -31,8 +31,6 @@ A reader's choice is a personalisation signal, not a site-wide ranking change. G
 * Check whether the WordPress address is a domain or subdomain. Google does not offer an eligibility API, so the plugin links to Google's preferences tool for an owner to check the site manually. Subdirectories are not eligible.
 * Enable GDPR two-click mode to defer the Google script until a reader agrees. Declining uses the direct preferences link.
 * Use network activation-safe defaults, per-site settings, optional network settings locking and a documented white-label filter for agency installations.
-
-For agency and multisite deployments, network administrators can set shared defaults from **Preferred Source: Network defaults**. Each site keeps its own settings unless the network administrator enables locking; the white-label filter can remove Opace branding from the admin footer.
 
 = External services and privacy =
 
@@ -91,7 +89,7 @@ Use `[opace_preferred_source]`, `[opace_preferred_source_button]` or `[opsrc_but
 
 = Can I change the button or white-label the admin? =
 
-Yes. The plugin documents filters including `add_as_preferred_source_render_button_html`, `add_as_preferred_source_render_banner_html` and `add_as_preferred_source_white_label` on its Help & shortcodes screen.
+Yes. The plugin documents filters including `opsrc_render_button_html`, `opsrc_render_banner_html` and `opsrc_white_label` on its Help & shortcodes screen.
 
 = Is this plugin affiliated with Google? =
 
@@ -110,37 +108,29 @@ No. It integrates Google's publicly documented Preferred Sources button. Google 
 
 == Changelog ==
 
+= 1.1.4 =
+* Aligned the plugin directory, main file and translation domain with the approved `opace-preferred-source-button-for-google` slug.
+* Made the existing field-by-field settings sanitisation callback explicit on the registered settings instance.
+* Standardised the remaining developer filters and uninstall helpers on the unique `opsrc` prefix before publication.
+* Restored WordPress's confirmation notice after settings are saved.
+
 = 1.1.3 =
 * Renamed the plugin to Opace Preferred Source Button & Analytics for Google.
-* Renamed all stored options, transients, script handles, the REST namespace, the analytics table, the cron hook and the shortcodes to the unique `opsrc`/`opace` prefixes. The shortcodes are now `[opace_preferred_source]`, `[opace_preferred_source_button]` and `[opsrc_button]`.
-* Rewrote the installation instructions for the plugin directory.
+* Replaced short internal prefixes with unique `opsrc`/`opace` identifiers and updated the directory installation instructions.
 
 = 1.1.2 =
 * Refreshed the directory documentation with the complete shortcode list and clearer multisite and agency deployment guidance; no runtime behaviour changed.
 
 = 1.1.0 =
-* Added Smart placement with five supported candidates and aggregate click-through-rate selection.
-* Added content-aware mid-content and longest-early-paragraph insertion points.
-* Added per-placement analytics and the Help & shortcodes screen.
-* Refreshed the settings interface.
+* Added Smart and content-aware placement, per-placement analytics and the Help & shortcodes screen.
 
 = 1.1.1 =
-* Fixed REST endpoint URLs when WordPress uses index permalinks.
-* Added the block editor asset manifest so the Preferred Source Button block loads with its dependencies.
+* Fixed index-permalink REST URLs and block editor dependencies.
 
 = 1.0.0 =
-* Added the Google popup flow and direct-link fallback, block, shortcodes, widget, banner, placement controls, click analytics, eligibility guidance, consent mode, multisite settings and white-label filter.
+* Initial release.
 
 == Upgrade Notice ==
 
-= 1.1.3 =
-Renames the plugin and its internal prefixes for WordPress.org directory compliance; shortcode names have changed.
-
-= 1.1.2 =
-Documentation-only refresh with the complete shortcode list and clearer multisite and agency deployment guidance.
-
-= 1.1.0 =
-Adds Smart placement, per-placement click analytics and the Help & shortcodes screen.
-
-= 1.1.1 =
-Fixes analytics requests on index-permalink sites and block editor loading.
+= 1.1.4 =
+Aligns the package and translation identifiers with the final WordPress.org slug and clarifies settings sanitisation.

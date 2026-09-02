@@ -1,5 +1,5 @@
 {
-	"name": "opace/add-as-preferred-source-button-for-google",
+	"name": "opace/opace-preferred-source-button-for-google",
 	"description": "Opace Preferred Source Button & Analytics for Google — WordPress plugin. Dev tooling only; nothing here ships at runtime.",
 	"type": "wordpress-plugin",
 	"license": "GPL-2.0-or-later",

@@ -49,14 +49,7 @@ final class Renderer {
 	/**
 	 * Render a button slot.
 	 *
-	 * @param array $args {
-	 *     @type string $style     google-native|google-colours|neutral|'' (inherit).
-	 *     @type string $label     Button label, '' inherits.
-	 *     @type string $theme     light|dark|auto|'' (inherit).
-	 *     @type string $lang      Language override, '' inherits.
-	 *     @type string $placement Analytics placement tag.
-	 *     @type string $align     none|left|center|right.
-	 * }
+	 * @param array $args Button rendering arguments.
 	 * @return string Escaped HTML.
 	 */
 	public function render_button( array $args = array() ) {
@@ -82,7 +75,7 @@ final class Renderer {
 			$style = 'google-colours';
 		}
 
-		$label = $args['label'] ? $args['label'] : $this->settings->get( 'button_label', __( 'Prefer us on Google', 'add-as-preferred-source-button-for-google' ) );
+		$label = $args['label'] ? $args['label'] : $this->settings->get( 'button_label', __( 'Prefer us on Google', 'opace-preferred-source-button-for-google' ) );
 		$theme = $args['theme'] ? $args['theme'] : $this->settings->get( 'theme', 'auto' );
 		if ( ! in_array( $theme, array( 'light', 'dark', 'auto' ), true ) ) {
 			$theme = 'auto';
@@ -116,7 +109,7 @@ final class Renderer {
 		 * @param string $html Rendered HTML.
 		 * @param array  $args Render arguments.
 		 */
-		return apply_filters( 'add_as_preferred_source_render_button_html', $html, $args );
+		return apply_filters( 'opsrc_render_button_html', $html, $args );
 	}
 
 	/**
@@ -163,7 +156,7 @@ final class Renderer {
 		}
 
 		$fallback = '<a class="opsrc-fallback" hidden rel="nofollow noopener" target="_blank" href="' . esc_url( $deeplink ) . '">'
-			. esc_html__( 'Add us as a preferred source on Google', 'add-as-preferred-source-button-for-google' )
+			. esc_html__( 'Add us as a preferred source on Google', 'opace-preferred-source-button-for-google' )
 			. '</a>';
 
 		return $button . $fallback;
@@ -177,7 +170,7 @@ final class Renderer {
 	 */
 	private function noscript_markup( $deeplink ) {
 		return '<noscript><a class="opsrc-btn opsrc-btn--neutral" rel="nofollow noopener" target="_blank" href="' . esc_url( $deeplink ) . '">'
-			. esc_html__( 'Add us as a preferred source on Google', 'add-as-preferred-source-button-for-google' )
+			. esc_html__( 'Add us as a preferred source on Google', 'opace-preferred-source-button-for-google' )
 			. '</a></noscript>';
 	}
 
@@ -216,7 +209,7 @@ final class Renderer {
 
 		$heading = $this->settings->get( 'banner_heading', '' );
 		$message = $this->settings->get( 'banner_message', '' );
-		$cta     = $this->settings->get( 'banner_cta', __( 'Prefer us on Google', 'add-as-preferred-source-button-for-google' ) );
+		$cta     = $this->settings->get( 'banner_cta', __( 'Prefer us on Google', 'opace-preferred-source-button-for-google' ) );
 		$style   = $this->is_manual_mode() ? $this->settings->get( 'style', 'google-colours' ) : 'google-colours';
 		if ( ! in_array( $style, array( 'google-colours', 'neutral' ), true ) ) {
 			$style = 'google-colours';
@@ -224,7 +217,7 @@ final class Renderer {
 
 		Frontend::mark_needed();
 
-		$html  = '<div class="' . esc_attr( $classes ) . '" role="region" aria-label="' . esc_attr__( 'Preferred source invitation', 'add-as-preferred-source-button-for-google' ) . '" hidden data-opsrc-placement="banner">';
+		$html  = '<div class="' . esc_attr( $classes ) . '" role="region" aria-label="' . esc_attr__( 'Preferred source invitation', 'opace-preferred-source-button-for-google' ) . '" hidden data-opsrc-placement="banner">';
 		$html .= '<div class="opsrc-banner__inner">';
 		$html .= '<p class="opsrc-banner__text"><strong class="opsrc-banner__heading">' . esc_html( $heading ) . '</strong> ';
 		$html .= '<span class="opsrc-banner__message">' . wp_kses(
@@ -240,8 +233,8 @@ final class Renderer {
 			$html .= $this->rosette_svg();
 		}
 		$html .= '<span class="opsrc-btn__label">' . esc_html( $cta ) . '</span></button>';
-		$html .= '<a class="opsrc-fallback" hidden rel="nofollow noopener" target="_blank" href="' . esc_url( Eligibility::deeplink() ) . '">' . esc_html__( 'Add us as a preferred source on Google', 'add-as-preferred-source-button-for-google' ) . '</a>';
-		$html .= '<button type="button" class="opsrc-banner__close" aria-label="' . esc_attr__( 'Dismiss this message', 'add-as-preferred-source-button-for-google' ) . '">&times;</button>';
+		$html .= '<a class="opsrc-fallback" hidden rel="nofollow noopener" target="_blank" href="' . esc_url( Eligibility::deeplink() ) . '">' . esc_html__( 'Add us as a preferred source on Google', 'opace-preferred-source-button-for-google' ) . '</a>';
+		$html .= '<button type="button" class="opsrc-banner__close" aria-label="' . esc_attr__( 'Dismiss this message', 'opace-preferred-source-button-for-google' ) . '">&times;</button>';
 		$html .= '</div></div></div>';
 
 		/**
@@ -249,6 +242,6 @@ final class Renderer {
 		 *
 		 * @param string $html Rendered HTML.
 		 */
-		return apply_filters( 'add_as_preferred_source_render_banner_html', $html );
+		return apply_filters( 'opsrc_render_banner_html', $html );
 	}
 }

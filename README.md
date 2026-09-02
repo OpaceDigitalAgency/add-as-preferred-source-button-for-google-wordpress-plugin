@@ -1,4 +1,4 @@
-# Opace Preferred Source Button & Analytics for Google — WordPress Plugin
+# Opace Preferred Source Button & Analytics for Google: WordPress Plugin
 
 Add a Google Preferred Sources button to WordPress with controlled placements, a direct-link fallback and aggregate click analytics.
 
@@ -6,7 +6,7 @@ Add a Google Preferred Sources button to WordPress with controlled placements, a
 
 _Opace Preferred Source Button & Analytics for Google: a named WordPress tool for SEO and AI Overviews._
 
-**Status:** v1.1.2 was submitted to WordPress.org on 28 August 2026 and is awaiting review. It is not yet available through the WordPress.org plugin search.
+**Status:** v1.1.4 is the local WordPress.org round-two review candidate under the approved `opace-preferred-source-button-for-google` slug. It is not yet available through the WordPress.org plugin search.
 
 **Check a live implementation:** [Install the free Preferred Source Checker for Chrome](https://chromewebstore.google.com/detail/add-as-preferred-source-b/dnifhlampnjpfigeniaoihblbdegijgp) to audit eligibility, the publisher SDK, button rendering and the fallback link on the page you are viewing.
 
@@ -55,7 +55,7 @@ Individual features may exist elsewhere. The distinction is the verified combina
 
 ### Quick start
 
-1. Until the WordPress.org listing is published, obtain the v1.1.2 ZIP from the project owner and upload it at **Plugins → Add New → Upload Plugin**.
+1. Until the WordPress.org listing is published, obtain the v1.1.4 ZIP from the project owner and upload it at **Plugins → Add New → Upload Plugin**.
 2. Activate the plugin and complete the setup wizard.
 3. Choose a placement under **Preferred Source → Settings**, or insert the **Preferred Source Button** block.
 4. Review impressions, clicks and click-through rate under **Preferred Source → Analytics**.
@@ -68,13 +68,13 @@ The canonical shortcode is `[opace_preferred_source]`. `[opace_preferred_source_
 
 Documented filters include:
 
-- `add_as_preferred_source_render_button_html`
-- `add_as_preferred_source_render_banner_html`
-- `add_as_preferred_source_white_label`
-- `add_as_preferred_source_deeplink_url`
-- `add_as_preferred_source_settings`
-- `add_as_preferred_source_sdk_src`
-- `add_as_preferred_source_event_placements`
+- `opsrc_render_button_html`
+- `opsrc_render_banner_html`
+- `opsrc_white_label`
+- `opsrc_deeplink_url`
+- `opsrc_settings`
+- `opsrc_sdk_src`
+- `opsrc_event_placements`
 
 Use **Preferred Source → Help & shortcodes** in WordPress for examples, page-builder guidance and each filter's parameters.
 

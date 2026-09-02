@@ -53,12 +53,12 @@ final class Settings {
 			'show_front_page'       => true,
 			'excluded_ids'          => array(),
 			'style'                 => 'google-colours',
-			'button_label'          => __( 'Prefer us on Google', 'add-as-preferred-source-button-for-google' ),
+			'button_label'          => __( 'Prefer us on Google', 'opace-preferred-source-button-for-google' ),
 			'theme'                 => 'auto',
 			'gradient_border'       => false,
-			'banner_heading'        => __( 'Enjoying our content?', 'add-as-preferred-source-button-for-google' ),
-			'banner_message'        => __( 'Add us as a preferred source and Google will show you more of our stories.', 'add-as-preferred-source-button-for-google' ),
-			'banner_cta'            => __( 'Prefer us on Google', 'add-as-preferred-source-button-for-google' ),
+			'banner_heading'        => __( 'Enjoying our content?', 'opace-preferred-source-button-for-google' ),
+			'banner_message'        => __( 'Add us as a preferred source and Google will show you more of our stories.', 'opace-preferred-source-button-for-google' ),
+			'banner_cta'            => __( 'Prefer us on Google', 'opace-preferred-source-button-for-google' ),
 			'banner_trigger'        => 'scroll',
 			'banner_scroll_percent' => 50,
 			'banner_delay_seconds'  => 10,
@@ -142,7 +142,7 @@ final class Settings {
 		 *
 		 * @param array $merged Settings.
 		 */
-		return apply_filters( 'add_as_preferred_source_settings', $merged );
+		return apply_filters( 'opsrc_settings', $merged );
 	}
 
 	/**

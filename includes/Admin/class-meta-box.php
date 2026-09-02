@@ -33,7 +33,7 @@ final class Meta_Box {
 
 		add_meta_box(
 			'opsrc_meta_box',
-			__( 'Preferred Source', 'add-as-preferred-source-button-for-google' ),
+			__( 'Preferred Source', 'opace-preferred-source-button-for-google' ),
 			array( $this, 'render' ),
 			array_keys( $post_types ),
 			'side',
@@ -53,7 +53,7 @@ final class Meta_Box {
 		?>
 		<label>
 			<input type="checkbox" name="opsrc_hide" value="1" <?php checked( $hidden ); ?>>
-			<?php esc_html_e( 'Hide the button and banner on this content', 'add-as-preferred-source-button-for-google' ); ?>
+			<?php esc_html_e( 'Hide the button and banner on this content', 'opace-preferred-source-button-for-google' ); ?>
 		</label>
 		<?php
 	}

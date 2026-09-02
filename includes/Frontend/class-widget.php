@@ -23,9 +23,9 @@ final class Widget extends \WP_Widget {
 	public function __construct() {
 		parent::__construct(
 			'opsrc_button',
-			__( 'Preferred Source Button', 'add-as-preferred-source-button-for-google' ),
+			__( 'Preferred Source Button', 'opace-preferred-source-button-for-google' ),
 			array(
-				'description' => __( 'A button inviting readers to add your site as a preferred source on Google.', 'add-as-preferred-source-button-for-google' ),
+				'description' => __( 'A button inviting readers to add your site as a preferred source on Google.', 'opace-preferred-source-button-for-google' ),
 			)
 		);
 	}
@@ -77,19 +77,19 @@ final class Widget extends \WP_Widget {
 		);
 		?>
 		<p>
-			<label for="<?php echo esc_attr( $this->get_field_id( 'title' ) ); ?>"><?php esc_html_e( 'Title:', 'add-as-preferred-source-button-for-google' ); ?></label>
+			<label for="<?php echo esc_attr( $this->get_field_id( 'title' ) ); ?>"><?php esc_html_e( 'Title:', 'opace-preferred-source-button-for-google' ); ?></label>
 			<input class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'title' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'title' ) ); ?>" type="text" value="<?php echo esc_attr( $instance['title'] ); ?>">
 		</p>
 		<p>
-			<label for="<?php echo esc_attr( $this->get_field_id( 'style' ) ); ?>"><?php esc_html_e( 'Style:', 'add-as-preferred-source-button-for-google' ); ?></label>
+			<label for="<?php echo esc_attr( $this->get_field_id( 'style' ) ); ?>"><?php esc_html_e( 'Style:', 'opace-preferred-source-button-for-google' ); ?></label>
 			<select class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'style' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'style' ) ); ?>">
-				<option value="" <?php selected( $instance['style'], '' ); ?>><?php esc_html_e( 'Inherit from settings', 'add-as-preferred-source-button-for-google' ); ?></option>
-				<option value="google-colours" <?php selected( $instance['style'], 'google-colours' ); ?>><?php esc_html_e( 'Google colours preset', 'add-as-preferred-source-button-for-google' ); ?></option>
-				<option value="neutral" <?php selected( $instance['style'], 'neutral' ); ?>><?php esc_html_e( 'Neutral preset', 'add-as-preferred-source-button-for-google' ); ?></option>
+				<option value="" <?php selected( $instance['style'], '' ); ?>><?php esc_html_e( 'Inherit from settings', 'opace-preferred-source-button-for-google' ); ?></option>
+				<option value="google-colours" <?php selected( $instance['style'], 'google-colours' ); ?>><?php esc_html_e( 'Google colours preset', 'opace-preferred-source-button-for-google' ); ?></option>
+				<option value="neutral" <?php selected( $instance['style'], 'neutral' ); ?>><?php esc_html_e( 'Neutral preset', 'opace-preferred-source-button-for-google' ); ?></option>
 			</select>
 		</p>
 		<p>
-			<label for="<?php echo esc_attr( $this->get_field_id( 'label' ) ); ?>"><?php esc_html_e( 'Label (leave blank to inherit):', 'add-as-preferred-source-button-for-google' ); ?></label>
+			<label for="<?php echo esc_attr( $this->get_field_id( 'label' ) ); ?>"><?php esc_html_e( 'Label (leave blank to inherit):', 'opace-preferred-source-button-for-google' ); ?></label>
 			<input class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'label' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'label' ) ); ?>" type="text" value="<?php echo esc_attr( $instance['label'] ); ?>">
 		</p>
 		<?php

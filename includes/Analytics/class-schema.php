@@ -10,7 +10,7 @@ namespace Opace\PreferredSourcePopup\Analytics;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * dbDelta table definition and version check.
+ * DbDelta table definition and version check.
  */
 final class Schema {
 

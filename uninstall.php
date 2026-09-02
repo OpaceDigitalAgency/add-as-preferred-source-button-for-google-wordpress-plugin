@@ -15,7 +15,7 @@ defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
  *
  * @return void
  */
-function add_as_preferred_source_uninstall_site() {
+function opsrc_uninstall_site() {
 	global $wpdb;
 
 	$settings    = get_option( 'opsrc_settings', array() );
@@ -53,13 +53,13 @@ function add_as_preferred_source_uninstall_site() {
 }
 
 if ( is_multisite() ) {
-	$add_as_preferred_source_sites = get_sites( array( 'number' => 0 ) );
-	foreach ( $add_as_preferred_source_sites as $add_as_preferred_source_site ) {
-		switch_to_blog( (int) $add_as_preferred_source_site->blog_id );
-		add_as_preferred_source_uninstall_site();
+	$opsrc_sites = get_sites( array( 'number' => 0 ) );
+	foreach ( $opsrc_sites as $opsrc_site ) {
+		switch_to_blog( (int) $opsrc_site->blog_id );
+		opsrc_uninstall_site();
 		restore_current_blog();
 	}
 	delete_site_option( 'opsrc_network_defaults' );
 } else {
-	add_as_preferred_source_uninstall_site();
+	opsrc_uninstall_site();
 }

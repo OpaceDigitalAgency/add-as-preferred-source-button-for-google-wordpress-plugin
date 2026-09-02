@@ -149,7 +149,7 @@ final class Rest_Controller {
 		if ( $this->is_rate_limited() ) {
 			return new \WP_Error(
 				'opsrc_rate_limited',
-				__( 'Too many requests. Try again shortly.', 'add-as-preferred-source-button-for-google' ),
+				__( 'Too many requests. Try again shortly.', 'opace-preferred-source-button-for-google' ),
 				array( 'status' => 429 )
 			);
 		}
@@ -166,7 +166,7 @@ final class Rest_Controller {
 			$placement = isset( $event['placement'] ) ? sanitize_key( $event['placement'] ) : '';
 			$type      = isset( $event['type'] ) ? sanitize_key( $event['type'] ) : '';
 			if ( Analytics::record( $placement, $type ) ) {
-				$recorded++;
+				++$recorded;
 			}
 		}
 
@@ -207,7 +207,7 @@ final class Rest_Controller {
 
 		$allowed = array( 'activation', 'eligibility' );
 		if ( ! in_array( $key, $allowed, true ) ) {
-			return new \WP_Error( 'opsrc_bad_notice', __( 'Unknown notice.', 'add-as-preferred-source-button-for-google' ), array( 'status' => 400 ) );
+			return new \WP_Error( 'opsrc_bad_notice', __( 'Unknown notice.', 'opace-preferred-source-button-for-google' ), array( 'status' => 400 ) );
 		}
 
 		update_user_meta( get_current_user_id(), 'opsrc_notice_dismissed_' . $key, 1 );

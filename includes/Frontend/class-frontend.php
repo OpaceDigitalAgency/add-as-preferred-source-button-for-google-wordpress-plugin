@@ -198,11 +198,11 @@ final class Frontend {
 				'desktop'       => (bool) $this->settings->get( 'banner_desktop', true ),
 			),
 			'i18n'         => array(
-				'consentHeading'  => __( 'Connect to Google?', 'add-as-preferred-source-button-for-google' ),
-				'consentBody'     => __( 'This loads a script from Google (news.google.com) so you can add us as a preferred source without leaving this page. Google may process your IP address. Alternatively, use the direct link below.', 'add-as-preferred-source-button-for-google' ),
-				'consentAccept'   => __( 'Load Google button', 'add-as-preferred-source-button-for-google' ),
-				'consentDecline'  => __( 'No thanks', 'add-as-preferred-source-button-for-google' ),
-				'consentDeeplink' => __( 'Open Google preferences instead', 'add-as-preferred-source-button-for-google' ),
+				'consentHeading'  => __( 'Connect to Google?', 'opace-preferred-source-button-for-google' ),
+				'consentBody'     => __( 'This loads a script from Google (news.google.com) so you can add us as a preferred source without leaving this page. Google may process your IP address. Alternatively, use the direct link below.', 'opace-preferred-source-button-for-google' ),
+				'consentAccept'   => __( 'Load Google button', 'opace-preferred-source-button-for-google' ),
+				'consentDecline'  => __( 'No thanks', 'opace-preferred-source-button-for-google' ),
+				'consentDeeplink' => __( 'Open Google preferences instead', 'opace-preferred-source-button-for-google' ),
 			),
 		);
 	}
@@ -218,7 +218,7 @@ final class Frontend {
 		 *
 		 * @param string $url SDK URL.
 		 */
-		return apply_filters( 'add_as_preferred_source_sdk_src', self::SDK_URL );
+		return apply_filters( 'opsrc_sdk_src', self::SDK_URL );
 	}
 
 	/**

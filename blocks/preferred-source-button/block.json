@@ -7,7 +7,7 @@
 	"icon": "star-filled",
 	"description": "Invite readers to add your site as a preferred source on Google.",
 	"keywords": [ "google", "preferred source", "follow", "popup" ],
-	"textdomain": "add-as-preferred-source-button-for-google",
+	"textdomain": "opace-preferred-source-button-for-google",
 	"attributes": {
 		"style": {
 			"type": "string",

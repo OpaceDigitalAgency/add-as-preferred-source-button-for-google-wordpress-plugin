@@ -49,10 +49,10 @@ final class Admin {
 	 */
 	public static function branding() {
 		return apply_filters(
-			'add_as_preferred_source_white_label',
+			'opsrc_white_label',
 			array(
-				'menu_label'   => __( 'Preferred Source', 'add-as-preferred-source-button-for-google' ),
-				'page_title'   => __( 'Opace Preferred Source Button & Analytics for Google', 'add-as-preferred-source-button-for-google' ),
+				'menu_label'   => __( 'Preferred Source', 'opace-preferred-source-button-for-google' ),
+				'page_title'   => __( 'Opace Preferred Source Button & Analytics for Google', 'opace-preferred-source-button-for-google' ),
 				'hide_credits' => false,
 				'support_url'  => 'https://opace.agency/add-as-preferred-source-button-for-google/',
 			)
@@ -66,6 +66,7 @@ final class Admin {
 	 */
 	private function menu_icon() {
 		$svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path fill="#ffffff" d="M5 2h10a1 1 0 0 1 1 1v15l-6-4-6 4V3a1 1 0 0 1 1-1zm5 3.2 1.1 2.3 2.5.4-1.8 1.8.4 2.5-2.2-1.2-2.2 1.2.4-2.5-1.8-1.8 2.5-.4L10 5.2z"/></svg>';
+		// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- Encodes a fixed, readable local SVG for the WordPress menu icon; no executable payload is decoded.
 		return 'data:image/svg+xml;base64,' . base64_encode( $svg );
 	}
 
@@ -89,8 +90,8 @@ final class Admin {
 
 		add_submenu_page(
 			'opsrc-settings',
-			__( 'Settings', 'add-as-preferred-source-button-for-google' ),
-			__( 'Settings', 'add-as-preferred-source-button-for-google' ),
+			__( 'Settings', 'opace-preferred-source-button-for-google' ),
+			__( 'Settings', 'opace-preferred-source-button-for-google' ),
 			'manage_options',
 			'opsrc-settings',
 			array( Settings_Page::class, 'render' )
@@ -98,8 +99,8 @@ final class Admin {
 
 		add_submenu_page(
 			'opsrc-settings',
-			__( 'Analytics', 'add-as-preferred-source-button-for-google' ),
-			__( 'Analytics', 'add-as-preferred-source-button-for-google' ),
+			__( 'Analytics', 'opace-preferred-source-button-for-google' ),
+			__( 'Analytics', 'opace-preferred-source-button-for-google' ),
 			'manage_options',
 			'opsrc-analytics',
 			array( Analytics_Page::class, 'render' )
@@ -107,8 +108,8 @@ final class Admin {
 
 		add_submenu_page(
 			'opsrc-settings',
-			__( 'Help & shortcodes', 'add-as-preferred-source-button-for-google' ),
-			__( 'Help & shortcodes', 'add-as-preferred-source-button-for-google' ),
+			__( 'Help & shortcodes', 'opace-preferred-source-button-for-google' ),
+			__( 'Help & shortcodes', 'opace-preferred-source-button-for-google' ),
 			'manage_options',
 			'opsrc-help',
 			array( Help_Page::class, 'render' )
@@ -116,8 +117,8 @@ final class Admin {
 
 		add_submenu_page(
 			'opsrc-settings',
-			__( 'Setup wizard', 'add-as-preferred-source-button-for-google' ),
-			__( 'Setup wizard', 'add-as-preferred-source-button-for-google' ),
+			__( 'Setup wizard', 'opace-preferred-source-button-for-google' ),
+			__( 'Setup wizard', 'opace-preferred-source-button-for-google' ),
 			'manage_options',
 			'opsrc-wizard',
 			array( Onboarding::class, 'render_wizard' )
@@ -131,7 +132,7 @@ final class Admin {
 	 */
 	public function register_network_menu() {
 		add_menu_page(
-			__( 'Preferred Source — Network defaults', 'add-as-preferred-source-button-for-google' ),
+			__( 'Preferred Source — Network defaults', 'opace-preferred-source-button-for-google' ),
 			self::branding()['menu_label'],
 			'manage_network_options',
 			'opsrc-network',
@@ -176,23 +177,23 @@ final class Admin {
 					'restUrl' => esc_url_raw( rest_url( 'opsrc/v1' ) ),
 					'nonce'   => wp_create_nonce( 'wp_rest' ),
 					'i18n'    => array(
-						'impressions'   => __( 'Impressions', 'add-as-preferred-source-button-for-google' ),
-						'clicks'        => __( 'Button clicks', 'add-as-preferred-source-button-for-google' ),
-						'ctr'           => __( 'Click-through rate', 'add-as-preferred-source-button-for-google' ),
-						'empty'         => __( 'No data yet. Stats appear once your button is live and visitors see it.', 'add-as-preferred-source-button-for-google' ),
-						'loadError'     => __( 'Could not load stats. Refresh to try again.', 'add-as-preferred-source-button-for-google' ),
-						'winnerPrefix'  => __( 'Current winner:', 'add-as-preferred-source-button-for-google' ),
-						'winnerPending' => __( 'No winner yet — the engine is still gathering around 200 impressions per placement.', 'add-as-preferred-source-button-for-google' ),
+						'impressions'   => __( 'Impressions', 'opace-preferred-source-button-for-google' ),
+						'clicks'        => __( 'Button clicks', 'opace-preferred-source-button-for-google' ),
+						'ctr'           => __( 'Click-through rate', 'opace-preferred-source-button-for-google' ),
+						'empty'         => __( 'No data yet. Stats appear once your button is live and visitors see it.', 'opace-preferred-source-button-for-google' ),
+						'loadError'     => __( 'Could not load stats. Refresh to try again.', 'opace-preferred-source-button-for-google' ),
+						'winnerPrefix'  => __( 'Current winner:', 'opace-preferred-source-button-for-google' ),
+						'winnerPending' => __( 'No winner yet — the engine is still gathering around 200 impressions per placement.', 'opace-preferred-source-button-for-google' ),
 						'placements'    => array(
-							'banner'        => __( 'Floating banner', 'add-as-preferred-source-button-for-google' ),
-							'inline_h2'     => __( 'After first H2', 'add-as-preferred-source-button-for-google' ),
-							'inline_mid'    => __( 'Mid-content', 'add-as-preferred-source-button-for-google' ),
-							'inline_banger' => __( 'After longest early paragraph', 'add-as-preferred-source-button-for-google' ),
-							'inline_end'    => __( 'End of content', 'add-as-preferred-source-button-for-google' ),
-							'footer'        => __( 'Footer', 'add-as-preferred-source-button-for-google' ),
-							'block'         => __( 'Block', 'add-as-preferred-source-button-for-google' ),
-							'shortcode'     => __( 'Shortcode', 'add-as-preferred-source-button-for-google' ),
-							'widget'        => __( 'Widget', 'add-as-preferred-source-button-for-google' ),
+							'banner'        => __( 'Floating banner', 'opace-preferred-source-button-for-google' ),
+							'inline_h2'     => __( 'After first H2', 'opace-preferred-source-button-for-google' ),
+							'inline_mid'    => __( 'Mid-content', 'opace-preferred-source-button-for-google' ),
+							'inline_banger' => __( 'After longest early paragraph', 'opace-preferred-source-button-for-google' ),
+							'inline_end'    => __( 'End of content', 'opace-preferred-source-button-for-google' ),
+							'footer'        => __( 'Footer', 'opace-preferred-source-button-for-google' ),
+							'block'         => __( 'Block', 'opace-preferred-source-button-for-google' ),
+							'shortcode'     => __( 'Shortcode', 'opace-preferred-source-button-for-google' ),
+							'widget'        => __( 'Widget', 'opace-preferred-source-button-for-google' ),
 						),
 					),
 				)
@@ -224,9 +225,9 @@ final class Admin {
 			&& ! get_user_meta( get_current_user_id(), 'opsrc_notice_dismissed_activation', true ) ) {
 			$wizard_url = admin_url( 'admin.php?page=opsrc-wizard' );
 			echo '<div class="notice notice-info is-dismissible opsrc-notice" data-opsrc-notice="activation"><p>'
-				. esc_html__( 'The Add as Preferred Source plugin is active. Run the 2-minute setup wizard to check your eligibility and place your first button.', 'add-as-preferred-source-button-for-google' )
-				. '</p><p><a class="button button-primary" href="' . esc_url( $wizard_url ) . '">' . esc_html__( 'Start setup', 'add-as-preferred-source-button-for-google' ) . '</a> '
-				. '<button type="button" class="button opsrc-notice-skip" data-opsrc-dismiss="activation">' . esc_html__( 'Skip for now', 'add-as-preferred-source-button-for-google' ) . '</button></p></div>';
+				. esc_html__( 'The Add as Preferred Source plugin is active. Run the 2-minute setup wizard to check your eligibility and place your first button.', 'opace-preferred-source-button-for-google' )
+				. '</p><p><a class="button button-primary" href="' . esc_url( $wizard_url ) . '">' . esc_html__( 'Start setup', 'opace-preferred-source-button-for-google' ) . '</a> '
+				. '<button type="button" class="button opsrc-notice-skip" data-opsrc-dismiss="activation">' . esc_html__( 'Skip for now', 'opace-preferred-source-button-for-google' ) . '</button></p></div>';
 		}
 
 		// N2/N3 — eligibility warnings, on the plugin's own screens only.
@@ -237,7 +238,7 @@ final class Admin {
 				echo '<div class="notice notice-warning is-dismissible opsrc-notice" data-opsrc-notice="eligibility"><p>'
 					. sprintf(
 						/* translators: %s: site address */
-						esc_html__( 'Your WordPress address includes a subdirectory (%s). Google\'s Preferred Sources works for domains and subdomains only, so this site cannot be added as a preferred source at this address. Consider a subdomain instead.', 'add-as-preferred-source-button-for-google' ),
+						esc_html__( 'Your WordPress address includes a subdirectory (%s). Google\'s Preferred Sources works for domains and subdomains only, so this site cannot be added as a preferred source at this address. Consider a subdomain instead.', 'opace-preferred-source-button-for-google' ),
 						esc_html( home_url() )
 					)
 					. '</p></div>';
@@ -245,7 +246,7 @@ final class Admin {
 				echo '<div class="notice notice-warning is-dismissible opsrc-notice" data-opsrc-notice="eligibility"><p>'
 					. sprintf(
 						/* translators: %s: site address */
-						esc_html__( 'This looks like a local or staging environment (%s). Google will not recognise it as a source. The plugin will work, but test eligibility on your live domain.', 'add-as-preferred-source-button-for-google' ),
+						esc_html__( 'This looks like a local or staging environment (%s). Google will not recognise it as a source. The plugin will work, but test eligibility on your live domain.', 'opace-preferred-source-button-for-google' ),
 						esc_html( home_url() )
 					)
 					. '</p></div>';
@@ -261,8 +262,8 @@ final class Admin {
 	 */
 	public function action_links( $links ) {
 		$extra = array(
-			'<a href="' . esc_url( admin_url( 'admin.php?page=opsrc-settings' ) ) . '">' . esc_html__( 'Settings', 'add-as-preferred-source-button-for-google' ) . '</a>',
-			'<a href="' . esc_url( admin_url( 'admin.php?page=opsrc-wizard' ) ) . '">' . esc_html__( 'Setup wizard', 'add-as-preferred-source-button-for-google' ) . '</a>',
+			'<a href="' . esc_url( admin_url( 'admin.php?page=opsrc-settings' ) ) . '">' . esc_html__( 'Settings', 'opace-preferred-source-button-for-google' ) . '</a>',
+			'<a href="' . esc_url( admin_url( 'admin.php?page=opsrc-wizard' ) ) . '">' . esc_html__( 'Setup wizard', 'opace-preferred-source-button-for-google' ) . '</a>',
 		);
 		return array_merge( $extra, $links );
 	}
@@ -283,16 +284,16 @@ final class Admin {
 				<?php
 				printf(
 					/* translators: %s: linked agency name */
-					esc_html__( 'Built and supported by %s, a UK digital agency.', 'add-as-preferred-source-button-for-google' ),
+					esc_html__( 'Built and supported by %s, a UK digital agency.', 'opace-preferred-source-button-for-google' ),
 					'<a href="https://opace.agency/" target="_blank" rel="noopener">Opace</a>'
 				);
 				?>
 			</p>
-			<h3><?php esc_html_e( 'More free Preferred Sources tools by Opace', 'add-as-preferred-source-button-for-google' ); ?></h3>
+			<h3><?php esc_html_e( 'More free Preferred Sources tools by Opace', 'opace-preferred-source-button-for-google' ); ?></h3>
 			<ul>
-				<li><a href="https://opace.agency/add-as-preferred-source-button-for-google/button-checker/" target="_blank" rel="noopener"><?php esc_html_e( 'Eligibility checker', 'add-as-preferred-source-button-for-google' ); ?></a></li>
-				<li><a href="https://opace.agency/add-as-preferred-source-button-for-google/button-generator/" target="_blank" rel="noopener"><?php esc_html_e( 'Button & code generator', 'add-as-preferred-source-button-for-google' ); ?></a></li>
-				<li><a href="<?php echo esc_url( $branding['support_url'] ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Plugin home & documentation', 'add-as-preferred-source-button-for-google' ); ?></a></li>
+				<li><a href="https://opace.agency/add-as-preferred-source-button-for-google/button-checker/" target="_blank" rel="noopener"><?php esc_html_e( 'Eligibility checker', 'opace-preferred-source-button-for-google' ); ?></a></li>
+				<li><a href="https://opace.agency/add-as-preferred-source-button-for-google/button-generator/" target="_blank" rel="noopener"><?php esc_html_e( 'Button & code generator', 'opace-preferred-source-button-for-google' ); ?></a></li>
+				<li><a href="<?php echo esc_url( $branding['support_url'] ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Plugin home & documentation', 'opace-preferred-source-button-for-google' ); ?></a></li>
 			</ul>
 		</div>
 		<?php
@@ -305,7 +306,7 @@ final class Admin {
 	 */
 	public function render_network_page() {
 		if ( ! current_user_can( 'manage_network_options' ) ) {
-			wp_die( esc_html__( 'You do not have permission to access this page.', 'add-as-preferred-source-button-for-google' ) );
+			wp_die( esc_html__( 'You do not have permission to access this page.', 'opace-preferred-source-button-for-google' ) );
 		}
 
 		$network = get_site_option( 'opsrc_network_defaults', array() );
@@ -314,62 +315,62 @@ final class Admin {
 		$updated = isset( $_GET['updated'] ) ? sanitize_key( wp_unslash( $_GET['updated'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only confirmation flag.
 		?>
 		<div class="wrap opsrc-wrap">
-			<h1><?php esc_html_e( 'Preferred Source — Network defaults', 'add-as-preferred-source-button-for-google' ); ?></h1>
+			<h1><?php esc_html_e( 'Preferred Source — Network defaults', 'opace-preferred-source-button-for-google' ); ?></h1>
 			<?php if ( 'true' === $updated ) : ?>
-				<div class="notice notice-success"><p><?php esc_html_e( 'Network defaults saved.', 'add-as-preferred-source-button-for-google' ); ?></p></div>
+				<div class="notice notice-success"><p><?php esc_html_e( 'Network defaults saved.', 'opace-preferred-source-button-for-google' ); ?></p></div>
 			<?php endif; ?>
 			<div class="opsrc-card">
 				<form method="post" action="<?php echo esc_url( network_admin_url( 'edit.php?action=opsrc_network' ) ); ?>">
 					<?php wp_nonce_field( 'opsrc_network' ); ?>
 					<table class="form-table" role="presentation">
 						<tr>
-							<th scope="row"><?php esc_html_e( 'Default style', 'add-as-preferred-source-button-for-google' ); ?></th>
+							<th scope="row"><?php esc_html_e( 'Default style', 'opace-preferred-source-button-for-google' ); ?></th>
 							<td>
 								<select name="opsrc_network[style]">
-									<option value="google-colours" <?php selected( $values['style'], 'google-colours' ); ?>><?php esc_html_e( 'Google colours preset (recommended)', 'add-as-preferred-source-button-for-google' ); ?></option>
-									<option value="neutral" <?php selected( $values['style'], 'neutral' ); ?>><?php esc_html_e( 'Neutral preset', 'add-as-preferred-source-button-for-google' ); ?></option>
-									<option value="google-native" <?php selected( $values['style'], 'google-native' ); ?>><?php esc_html_e( "Google's own button (rendered by Google)", 'add-as-preferred-source-button-for-google' ); ?></option>
+									<option value="google-colours" <?php selected( $values['style'], 'google-colours' ); ?>><?php esc_html_e( 'Google colours preset (recommended)', 'opace-preferred-source-button-for-google' ); ?></option>
+									<option value="neutral" <?php selected( $values['style'], 'neutral' ); ?>><?php esc_html_e( 'Neutral preset', 'opace-preferred-source-button-for-google' ); ?></option>
+									<option value="google-native" <?php selected( $values['style'], 'google-native' ); ?>><?php esc_html_e( "Google's own button (rendered by Google)", 'opace-preferred-source-button-for-google' ); ?></option>
 								</select>
 							</td>
 						</tr>
 						<tr>
-							<th scope="row"><?php esc_html_e( 'Default button label', 'add-as-preferred-source-button-for-google' ); ?></th>
+							<th scope="row"><?php esc_html_e( 'Default button label', 'opace-preferred-source-button-for-google' ); ?></th>
 							<td><input type="text" class="regular-text" name="opsrc_network[button_label]" value="<?php echo esc_attr( $values['button_label'] ); ?>" maxlength="40"></td>
 						</tr>
 						<tr>
-							<th scope="row"><?php esc_html_e( 'Default theme', 'add-as-preferred-source-button-for-google' ); ?></th>
+							<th scope="row"><?php esc_html_e( 'Default theme', 'opace-preferred-source-button-for-google' ); ?></th>
 							<td>
 								<select name="opsrc_network[theme]">
-									<option value="auto" <?php selected( $values['theme'], 'auto' ); ?>><?php esc_html_e( 'Auto', 'add-as-preferred-source-button-for-google' ); ?></option>
-									<option value="light" <?php selected( $values['theme'], 'light' ); ?>><?php esc_html_e( 'Light', 'add-as-preferred-source-button-for-google' ); ?></option>
-									<option value="dark" <?php selected( $values['theme'], 'dark' ); ?>><?php esc_html_e( 'Dark', 'add-as-preferred-source-button-for-google' ); ?></option>
+									<option value="auto" <?php selected( $values['theme'], 'auto' ); ?>><?php esc_html_e( 'Auto', 'opace-preferred-source-button-for-google' ); ?></option>
+									<option value="light" <?php selected( $values['theme'], 'light' ); ?>><?php esc_html_e( 'Light', 'opace-preferred-source-button-for-google' ); ?></option>
+									<option value="dark" <?php selected( $values['theme'], 'dark' ); ?>><?php esc_html_e( 'Dark', 'opace-preferred-source-button-for-google' ); ?></option>
 								</select>
 							</td>
 						</tr>
 						<tr>
-							<th scope="row"><?php esc_html_e( 'Floating banner', 'add-as-preferred-source-button-for-google' ); ?></th>
+							<th scope="row"><?php esc_html_e( 'Floating banner', 'opace-preferred-source-button-for-google' ); ?></th>
 							<td>
-								<label><input type="checkbox" name="opsrc_network[banner_enabled]" value="1" <?php checked( ! empty( $values['banner_enabled'] ) ); ?>> <?php esc_html_e( 'Enable floating banner by default', 'add-as-preferred-source-button-for-google' ); ?></label>
+								<label><input type="checkbox" name="opsrc_network[banner_enabled]" value="1" <?php checked( ! empty( $values['banner_enabled'] ) ); ?>> <?php esc_html_e( 'Enable floating banner by default', 'opace-preferred-source-button-for-google' ); ?></label>
 							</td>
 						</tr>
 						<tr>
-							<th scope="row"><?php esc_html_e( 'Banner trigger', 'add-as-preferred-source-button-for-google' ); ?></th>
+							<th scope="row"><?php esc_html_e( 'Banner trigger', 'opace-preferred-source-button-for-google' ); ?></th>
 							<td>
 								<select name="opsrc_network[banner_trigger]">
-									<option value="immediate" <?php selected( $values['banner_trigger'], 'immediate' ); ?>><?php esc_html_e( 'Immediately', 'add-as-preferred-source-button-for-google' ); ?></option>
-									<option value="scroll" <?php selected( $values['banner_trigger'], 'scroll' ); ?>><?php esc_html_e( 'At a scroll depth', 'add-as-preferred-source-button-for-google' ); ?></option>
-									<option value="time" <?php selected( $values['banner_trigger'], 'time' ); ?>><?php esc_html_e( 'After a time delay', 'add-as-preferred-source-button-for-google' ); ?></option>
+									<option value="immediate" <?php selected( $values['banner_trigger'], 'immediate' ); ?>><?php esc_html_e( 'Immediately', 'opace-preferred-source-button-for-google' ); ?></option>
+									<option value="scroll" <?php selected( $values['banner_trigger'], 'scroll' ); ?>><?php esc_html_e( 'At a scroll depth', 'opace-preferred-source-button-for-google' ); ?></option>
+									<option value="time" <?php selected( $values['banner_trigger'], 'time' ); ?>><?php esc_html_e( 'After a time delay', 'opace-preferred-source-button-for-google' ); ?></option>
 								</select>
 							</td>
 						</tr>
 						<tr>
-							<th scope="row"><?php esc_html_e( 'Lock settings', 'add-as-preferred-source-button-for-google' ); ?></th>
+							<th scope="row"><?php esc_html_e( 'Lock settings', 'opace-preferred-source-button-for-google' ); ?></th>
 							<td>
-								<label><input type="checkbox" name="opsrc_network[lock_settings]" value="1" <?php checked( ! empty( $network['lock_settings'] ) ); ?>> <?php esc_html_e( 'Prevent site administrators changing these settings', 'add-as-preferred-source-button-for-google' ); ?></label>
+								<label><input type="checkbox" name="opsrc_network[lock_settings]" value="1" <?php checked( ! empty( $network['lock_settings'] ) ); ?>> <?php esc_html_e( 'Prevent site administrators changing these settings', 'opace-preferred-source-button-for-google' ); ?></label>
 							</td>
 						</tr>
 					</table>
-					<?php submit_button( __( 'Save network defaults', 'add-as-preferred-source-button-for-google' ) ); ?>
+					<?php submit_button( __( 'Save network defaults', 'opace-preferred-source-button-for-google' ) ); ?>
 				</form>
 			</div>
 			<?php self::render_footer_block(); ?>
@@ -384,7 +385,7 @@ final class Admin {
 	 */
 	public function save_network_settings() {
 		if ( ! current_user_can( 'manage_network_options' ) ) {
-			wp_die( esc_html__( 'You do not have permission to do this.', 'add-as-preferred-source-button-for-google' ) );
+			wp_die( esc_html__( 'You do not have permission to do this.', 'opace-preferred-source-button-for-google' ) );
 		}
 
 		check_admin_referer( 'opsrc_network' );

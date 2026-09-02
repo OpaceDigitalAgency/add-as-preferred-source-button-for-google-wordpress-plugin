@@ -1,4 +1,9 @@
 <?php
+/**
+ * Block editor script dependencies and version.
+ *
+ * @package Opace\PreferredSourcePopup
+ */
 
 return array(
 	'dependencies' => array(
@@ -8,5 +13,5 @@ return array(
 		'wp-element',
 		'wp-i18n',
 	),
-	'version'      => '1.1.3',
+	'version'      => '1.1.4',
 );

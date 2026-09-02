@@ -56,7 +56,7 @@ final class Block {
 			)
 		);
 
-		wp_set_script_translations( 'opsrc-preferred-source-button-editor-script', 'add-as-preferred-source-button-for-google' );
+		wp_set_script_translations( 'opsrc-preferred-source-button-editor-script', 'opace-preferred-source-button-for-google' );
 
 		// Expose the global style to the editor script so it can hide the
 		// Google native option when the page is in manual mode.
@@ -71,7 +71,7 @@ final class Block {
 	public function editor_data() {
 		$data = array(
 			'globalStyle'  => $this->settings->get( 'style', 'google-colours' ),
-			'defaultLabel' => $this->settings->get( 'button_label', __( 'Prefer us on Google', 'add-as-preferred-source-button-for-google' ) ),
+			'defaultLabel' => $this->settings->get( 'button_label', __( 'Prefer us on Google', 'opace-preferred-source-button-for-google' ) ),
 		);
 		wp_add_inline_script(
 			'opsrc-preferred-source-button-editor-script',

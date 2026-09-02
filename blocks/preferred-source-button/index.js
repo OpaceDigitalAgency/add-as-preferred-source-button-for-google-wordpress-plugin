@@ -24,7 +24,7 @@
 
 	var blockData = window.opsrcBlockData || {};
 	var globalStyle = blockData.globalStyle || 'google-colours';
-	var defaultLabel = blockData.defaultLabel || __( 'Prefer us on Google', 'add-as-preferred-source-button-for-google' );
+	var defaultLabel = blockData.defaultLabel || __( 'Prefer us on Google', 'opace-preferred-source-button-for-google' );
 
 	/**
 	 * Style choices. Google native is only offered when the global style is
@@ -32,12 +32,12 @@
 	 */
 	function styleOptions() {
 		var options = [
-			{ value: '', label: __( 'Inherit from settings', 'add-as-preferred-source-button-for-google' ) },
-			{ value: 'google-colours', label: __( 'Google colours', 'add-as-preferred-source-button-for-google' ) },
-			{ value: 'neutral', label: __( 'Neutral', 'add-as-preferred-source-button-for-google' ) }
+			{ value: '', label: __( 'Inherit from settings', 'opace-preferred-source-button-for-google' ) },
+			{ value: 'google-colours', label: __( 'Google colours', 'opace-preferred-source-button-for-google' ) },
+			{ value: 'neutral', label: __( 'Neutral', 'opace-preferred-source-button-for-google' ) }
 		];
 		if ( 'google-native' === globalStyle ) {
-			options.push( { value: 'google-native', label: __( 'Google native', 'add-as-preferred-source-button-for-google' ) } );
+			options.push( { value: 'google-native', label: __( 'Google native', 'opace-preferred-source-button-for-google' ) } );
 		}
 		return options;
 	}
@@ -58,7 +58,7 @@
 			return el(
 				'div',
 				{ className: 'opsrc-editor-preview opsrc-editor-preview--native' },
-				el( 'span', { className: 'opsrc-editor-native-placeholder' }, __( "Google's button renders here on your live site.", 'add-as-preferred-source-button-for-google' ) )
+				el( 'span', { className: 'opsrc-editor-native-placeholder' }, __( "Google's button renders here on your live site.", 'opace-preferred-source-button-for-google' ) )
 			);
 		}
 
@@ -90,18 +90,18 @@
 					null,
 					el(
 						PanelBody,
-						{ title: __( 'Button settings', 'add-as-preferred-source-button-for-google' ), initialOpen: true },
+						{ title: __( 'Button settings', 'opace-preferred-source-button-for-google' ), initialOpen: true },
 						el( SelectControl, {
-							label: __( 'Style', 'add-as-preferred-source-button-for-google' ),
+							label: __( 'Style', 'opace-preferred-source-button-for-google' ),
 							value: attributes.style,
 							options: styleOptions(),
 							onChange: function ( value ) {
 								setAttributes( { style: value } );
 							},
-							help: __( "Clicks open Google's popup. If Google's script can't load, the reader gets a direct link instead.", 'add-as-preferred-source-button-for-google' )
+							help: __( "Clicks open Google's popup. If Google's script can't load, the reader gets a direct link instead.", 'opace-preferred-source-button-for-google' )
 						} ),
 						el( TextControl, {
-							label: __( 'Label (leave blank to inherit)', 'add-as-preferred-source-button-for-google' ),
+							label: __( 'Label (leave blank to inherit)', 'opace-preferred-source-button-for-google' ),
 							value: attributes.label,
 							maxLength: 40,
 							onChange: function ( value ) {
@@ -109,13 +109,13 @@
 							}
 						} ),
 						el( SelectControl, {
-							label: __( 'Theme', 'add-as-preferred-source-button-for-google' ),
+							label: __( 'Theme', 'opace-preferred-source-button-for-google' ),
 							value: attributes.theme,
 							options: [
-								{ value: '', label: __( 'Inherit', 'add-as-preferred-source-button-for-google' ) },
-								{ value: 'light', label: __( 'Light', 'add-as-preferred-source-button-for-google' ) },
-								{ value: 'dark', label: __( 'Dark', 'add-as-preferred-source-button-for-google' ) },
-								{ value: 'auto', label: __( 'Auto', 'add-as-preferred-source-button-for-google' ) }
+								{ value: '', label: __( 'Inherit', 'opace-preferred-source-button-for-google' ) },
+								{ value: 'light', label: __( 'Light', 'opace-preferred-source-button-for-google' ) },
+								{ value: 'dark', label: __( 'Dark', 'opace-preferred-source-button-for-google' ) },
+								{ value: 'auto', label: __( 'Auto', 'opace-preferred-source-button-for-google' ) }
 							],
 							onChange: function ( value ) {
 								setAttributes( { theme: value } );

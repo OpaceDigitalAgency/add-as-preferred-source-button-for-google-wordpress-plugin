@@ -83,6 +83,6 @@ final class Eligibility {
 		 * @param string $deeplink Deeplink URL.
 		 * @param array  $analysis Full analysis array.
 		 */
-		return apply_filters( 'add_as_preferred_source_deeplink_url', $analysis['deeplink'], $analysis );
+		return apply_filters( 'opsrc_deeplink_url', $analysis['deeplink'], $analysis );
 	}
 }

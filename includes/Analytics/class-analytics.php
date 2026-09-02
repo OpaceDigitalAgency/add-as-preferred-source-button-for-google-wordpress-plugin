@@ -60,7 +60,7 @@ final class Analytics {
 		 *
 		 * @param array $placements Placement tags.
 		 */
-		return apply_filters( 'add_as_preferred_source_event_placements', $placements );
+		return apply_filters( 'opsrc_event_placements', $placements );
 	}
 
 	/**
