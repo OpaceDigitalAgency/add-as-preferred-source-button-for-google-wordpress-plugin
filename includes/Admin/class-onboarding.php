@@ -147,9 +147,9 @@ final class Onboarding {
 							<tr>
 								<th scope="row"><?php esc_html_e( 'Button style', 'opace-preferred-source-button-for-google' ); ?></th>
 								<td>
-									<label><input type="radio" name="opsrc_style" value="google-colours" <?php checked( $values['style'], 'google-colours' ); ?>> <?php esc_html_e( 'Google colours preset (recommended)', 'opace-preferred-source-button-for-google' ); ?></label><br>
-									<label><input type="radio" name="opsrc_style" value="neutral" <?php checked( $values['style'], 'neutral' ); ?>> <?php esc_html_e( 'Neutral preset', 'opace-preferred-source-button-for-google' ); ?></label><br>
-									<label><input type="radio" name="opsrc_style" value="google-native" <?php checked( $values['style'], 'google-native' ); ?>> <?php esc_html_e( "Google's own button (rendered by Google)", 'opace-preferred-source-button-for-google' ); ?></label>
+									<p><label><input type="radio" name="opsrc_style" value="google-colours" <?php checked( $values['style'], 'google-colours' ); ?>> <?php esc_html_e( 'Google colours preset (recommended)', 'opace-preferred-source-button-for-google' ); ?></label></p>
+									<p><label><input type="radio" name="opsrc_style" value="neutral" <?php checked( $values['style'], 'neutral' ); ?>> <?php esc_html_e( 'Neutral preset', 'opace-preferred-source-button-for-google' ); ?></label></p>
+									<p><label><input type="radio" name="opsrc_style" value="google-native" <?php checked( $values['style'], 'google-native' ); ?>> <?php esc_html_e( "Google's own button (rendered by Google)", 'opace-preferred-source-button-for-google' ); ?></label></p>
 									<p class="description"><?php esc_html_e( "Clicks open Google's popup. If Google's script can't load, the reader gets a direct link instead.", 'opace-preferred-source-button-for-google' ); ?></p>
 								</td>
 							</tr>
@@ -180,16 +180,16 @@ final class Onboarding {
 							<tr>
 								<th scope="row"><?php esc_html_e( 'Placements', 'opace-preferred-source-button-for-google' ); ?></th>
 								<td>
-									<label><input type="checkbox" name="opsrc_banner_enabled" value="1" <?php checked( ! empty( $values['banner_enabled'] ) ); ?>> <?php esc_html_e( 'Enable floating banner', 'opace-preferred-source-button-for-google' ); ?></label><br>
-									<label><input type="checkbox" name="opsrc_auto_end_content" value="1" <?php checked( ! empty( $values['auto_end_content'] ) ); ?>> <?php esc_html_e( 'Insert button at the end of content', 'opace-preferred-source-button-for-google' ); ?></label><br>
-									<label><input type="checkbox" name="opsrc_auto_after_h2" value="1" <?php checked( ! empty( $values['auto_after_h2'] ) ); ?>> <?php esc_html_e( 'Insert button after the first H2', 'opace-preferred-source-button-for-google' ); ?></label>
+									<p><label><input type="checkbox" name="opsrc_banner_enabled" value="1" <?php checked( ! empty( $values['banner_enabled'] ) ); ?>> <?php esc_html_e( 'Enable floating banner', 'opace-preferred-source-button-for-google' ); ?></label></p>
+									<p><label><input type="checkbox" name="opsrc_auto_end_content" value="1" <?php checked( ! empty( $values['auto_end_content'] ) ); ?>> <?php esc_html_e( 'Insert button at the end of content', 'opace-preferred-source-button-for-google' ); ?></label></p>
+									<p><label><input type="checkbox" name="opsrc_auto_after_h2" value="1" <?php checked( ! empty( $values['auto_after_h2'] ) ); ?>> <?php esc_html_e( 'Insert button after the first H2', 'opace-preferred-source-button-for-google' ); ?></label></p>
 								</td>
 							</tr>
 							<tr>
 								<th scope="row"><?php esc_html_e( 'Consent', 'opace-preferred-source-button-for-google' ); ?></th>
 								<td>
-									<label><input type="radio" name="opsrc_consent_mode" value="off" <?php checked( $values['consent_mode'], 'off' ); ?>> <?php esc_html_e( "Load Google's script normally", 'opace-preferred-source-button-for-google' ); ?></label><br>
-									<label><input type="radio" name="opsrc_consent_mode" value="two_click" <?php checked( $values['consent_mode'], 'two_click' ); ?>> <?php esc_html_e( 'GDPR two-click: ask before contacting Google', 'opace-preferred-source-button-for-google' ); ?></label>
+									<p><label><input type="radio" name="opsrc_consent_mode" value="off" <?php checked( $values['consent_mode'], 'off' ); ?>> <?php esc_html_e( "Load Google's script normally", 'opace-preferred-source-button-for-google' ); ?></label></p>
+									<p><label><input type="radio" name="opsrc_consent_mode" value="two_click" <?php checked( $values['consent_mode'], 'two_click' ); ?>> <?php esc_html_e( 'GDPR two-click: ask before contacting Google', 'opace-preferred-source-button-for-google' ); ?></label></p>
 									<p class="description"><?php esc_html_e( 'Two-click mode makes no request to Google until the reader agrees; decliners get the direct link instead.', 'opace-preferred-source-button-for-google' ); ?></p>
 								</td>
 							</tr>

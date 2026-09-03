@@ -46,6 +46,8 @@ final class Plugin {
 	private function __construct() {
 		$this->settings = new Settings();
 
+		add_action( 'init', array( $this, 'load_textdomain' ) );
+
 		if ( is_admin() ) {
 			new Admin\Admin( $this->settings );
 			new Admin\Settings_Page( $this->settings );
@@ -67,6 +69,20 @@ final class Plugin {
 		add_action( 'init', array( $this, 'register_post_meta' ) );
 		add_action( 'widgets_init', array( $this, 'register_widget' ) );
 		add_action( 'wp_initialize_site', array( Activator::class, 'initialize_new_site' ), 100 );
+	}
+
+	/**
+	 * Load bundled translations from /languages. WordPress.org language packs,
+	 * when present, take precedence automatically.
+	 *
+	 * @return void
+	 */
+	public function load_textdomain() {
+		load_plugin_textdomain(
+			'opace-preferred-source-button-for-google',
+			false,
+			dirname( plugin_basename( OPSRC_PLUGIN_FILE ) ) . '/languages'
+		);
 	}
 
 	/**

@@ -225,7 +225,7 @@ final class Admin {
 			&& ! get_user_meta( get_current_user_id(), 'opsrc_notice_dismissed_activation', true ) ) {
 			$wizard_url = admin_url( 'admin.php?page=opsrc-wizard' );
 			echo '<div class="notice notice-info is-dismissible opsrc-notice" data-opsrc-notice="activation"><p>'
-				. esc_html__( 'The Add as Preferred Source plugin is active. Run the 2-minute setup wizard to check your eligibility and place your first button.', 'opace-preferred-source-button-for-google' )
+				. esc_html__( 'Opace Preferred Source Button & Analytics for Google is active. Run the 2-minute setup wizard to check your eligibility and place your first button.', 'opace-preferred-source-button-for-google' )
 				. '</p><p><a class="button button-primary" href="' . esc_url( $wizard_url ) . '">' . esc_html__( 'Start setup', 'opace-preferred-source-button-for-google' ) . '</a> '
 				. '<button type="button" class="button opsrc-notice-skip" data-opsrc-dismiss="activation">' . esc_html__( 'Skip for now', 'opace-preferred-source-button-for-google' ) . '</button></p></div>';
 		}

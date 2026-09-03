@@ -2,29 +2,1082 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Opace Preferred Source Button & Analytics for Google 1.1.4\n"
-"Report-Msgid-Bugs-To: https://opace.agency/tools/wordpress/add-as-preferred-source-button-for-google/\n"
-"POT-Creation-Date: 2026-08-26T00:00:00+00:00\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
+"Project-Id-Version: Opace Preferred Source Button & Analytics for Google 1.1.5\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/opace-preferred-source-button-for-google\n"
+"POT-Creation-Date: 2026-09-03T12:00:00+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
-"X-Generator: WP-CLI 2.11.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Domain: opace-preferred-source-button-for-google\n"
 
-#. Plugin Name of the plugin
-msgid "Opace Preferred Source Button & Analytics for Google"
+#: blocks/preferred-source-button/block.json
+msgctxt "block keyword"
+msgid "popup"
 msgstr ""
 
-#. Description of the plugin
-msgid "Add Google's official Preferred Sources popup button anywhere — block, shortcode, widget, floating banner or auto-placement — with CRO triggers, click analytics, GA4 events, an eligibility checker and GDPR consent mode."
+#: blocks/preferred-source-button/block.json
+msgctxt "block keyword"
+msgid "follow"
+msgstr ""
+
+#: blocks/preferred-source-button/block.json
+msgctxt "block keyword"
+msgid "preferred source"
+msgstr ""
+
+#: blocks/preferred-source-button/block.json
+msgctxt "block keyword"
+msgid "google"
+msgstr ""
+
+#: blocks/preferred-source-button/block.json
+msgctxt "block description"
+msgid "Invite readers to add your site as a preferred source on Google."
+msgstr ""
+
+#: blocks/preferred-source-button/block.json
+msgctxt "block title"
+msgid "Preferred Source Button"
+msgstr ""
+
+#: blocks/preferred-source-button/index.js:115
+msgid "Inherit"
+msgstr ""
+
+#: blocks/preferred-source-button/index.js:104
+msgid "Label (leave blank to inherit)"
+msgstr ""
+
+#: blocks/preferred-source-button/index.js:95
+msgid "Style"
+msgstr ""
+
+#: blocks/preferred-source-button/index.js:93
+msgid "Button settings"
+msgstr ""
+
+#: blocks/preferred-source-button/index.js:61
+msgid "Google's button renders here on your live site."
+msgstr ""
+
+#: blocks/preferred-source-button/index.js:40
+msgid "Google native"
+msgstr ""
+
+#: blocks/preferred-source-button/index.js:37
+msgid "Neutral"
+msgstr ""
+
+#: blocks/preferred-source-button/index.js:36
+msgid "Google colours"
+msgstr ""
+
+#: includes/Frontend/class-widget.php:92
+msgid "Label (leave blank to inherit):"
+msgstr ""
+
+#: includes/Frontend/class-widget.php:87
+msgid "Google colours preset"
+msgstr ""
+
+#: includes/Frontend/class-widget.php:86
+#: blocks/preferred-source-button/index.js:35
+msgid "Inherit from settings"
+msgstr ""
+
+#: includes/Frontend/class-widget.php:84
+msgid "Style:"
+msgstr ""
+
+#: includes/Frontend/class-widget.php:80
+msgid "Title:"
+msgstr ""
+
+#: includes/Frontend/class-widget.php:28
+msgid "A button inviting readers to add your site as a preferred source on Google."
+msgstr ""
+
+#: includes/Frontend/class-widget.php:26
+msgid "Preferred Source Button"
+msgstr ""
+
+#: includes/Frontend/class-renderer.php:237
+msgid "Dismiss this message"
+msgstr ""
+
+#: includes/Frontend/class-renderer.php:220
+msgid "Preferred source invitation"
+msgstr ""
+
+#: includes/Frontend/class-renderer.php:159
+#: includes/Frontend/class-renderer.php:173
+#: includes/Frontend/class-renderer.php:236
+msgid "Add us as a preferred source on Google"
+msgstr ""
+
+#: includes/Frontend/class-frontend.php:205
+msgid "Open Google preferences instead"
+msgstr ""
+
+#: includes/Frontend/class-frontend.php:204
+msgid "No thanks"
+msgstr ""
+
+#: includes/Frontend/class-frontend.php:203
+msgid "Load Google button"
+msgstr ""
+
+#: includes/Frontend/class-frontend.php:202
+msgid "This loads a script from Google (news.google.com) so you can add us as a preferred source without leaving this page. Google may process your IP address. Alternatively, use the direct link below."
+msgstr ""
+
+#: includes/Frontend/class-frontend.php:201
+msgid "Connect to Google?"
+msgstr ""
+
+#: includes/class-settings.php:60
+msgid "Add us as a preferred source and Google will show you more of our stories."
+msgstr ""
+
+#: includes/class-settings.php:59
+msgid "Enjoying our content?"
+msgstr ""
+
+#: includes/class-settings.php:56 includes/class-settings.php:61
+#: includes/Frontend/class-block.php:74 includes/Frontend/class-renderer.php:78
+#: includes/Frontend/class-renderer.php:212
+#: blocks/preferred-source-button/index.js:27
+msgid "Prefer us on Google"
+msgstr ""
+
+#: includes/Analytics/class-rest-controller.php:210
+msgid "Unknown notice."
+msgstr ""
+
+#: includes/Analytics/class-rest-controller.php:152
+msgid "Too many requests. Try again shortly."
+msgstr ""
+
+#. translators: %s: extracted domain
+#: includes/Admin/class-settings-page.php:653
+msgid "Check %s in Google's source preferences tool"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:648
+msgid "Google does not provide an automated eligibility API, so confirm your site appears in Google's tool:"
+msgstr ""
+
+#. translators: %s: extracted domain
+#: includes/Admin/class-settings-page.php:640
+msgid "Good news: %s is a domain-level or subdomain-level address, which is the format Google supports."
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:611
+msgid "Extracted domain:"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:608
+msgid "Detected address:"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:593
+msgid "Eligibility"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:588
+msgid "Remove all settings and analytics data when the plugin is deleted"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:585
+msgid "Uninstall"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:577
+msgid "Google's supported languages CSV"
+msgstr ""
+
+#. translators: %s: linked CSV of supported language codes
+#: includes/Admin/class-settings-page.php:576
+msgid "Overrides the dropdown. See %s."
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:570
+msgid "Custom ISO code"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:563
+msgid "Browser language (default)"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:561
+msgid "Google button language"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:557
+msgid "The language of Google's own button and popup, not the plugin."
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:556
+msgid "Language"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:548
+msgid "Consent mode"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:536
+msgid "Control when the Google script is allowed to load."
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:519
+msgid "Push an opsrc_preferred_source_click event to dataLayer / gtag"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:514
+msgid "Record impressions and clicks (anonymous, aggregated)"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:510
+msgid "Anonymous, aggregated counts stored in your own database."
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:509
+msgid "Measurement"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:495
+msgid "Show banner on desktop"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:490
+msgid "Show banner on mobile"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:484
+msgid "Hide the banner for this many days after a click or dismissal"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:480
+msgid "The banner stays hidden on a visitor's first ever pageview."
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:478
+msgid "Only show to returning visitors"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:473
+msgid "Also show on exit intent (desktop only)"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:469
+msgid "Who sees the banner, and how often it comes back."
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:468
+msgid "Audience & frequency"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:461
+msgid "Time delay (seconds)"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:457
+msgid "Scroll depth (%)"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:438
+msgid "When the floating banner slides in."
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:422
+msgid "Banner call to action"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:418
+msgid "Banner message"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:414
+msgid "Banner heading"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:410
+msgid "The words on the floating banner."
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:409
+msgid "Banner copy"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:402
+msgid "Google's own button is rendered by Google on your live site; the preview shows a placeholder for it."
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:400
+msgid "Live preview"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:393
+msgid "Google colours preset only."
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:391
+msgid "Animated Google-gradient border"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:386
+msgid "'Auto' follows the reader's system setting. Google's native button treats Auto as Light."
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:377
+msgid "Custom presets only. Maximum 40 characters."
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:361
+msgid "Choose how the Add as Preferred Source button looks."
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:360
+msgid "Button"
+msgstr ""
+
+#. translators: %s: link to the Help & shortcodes page
+#: includes/Admin/class-settings-page.php:343
+msgid "Prefer manual control? See %s for the shortcode and block reference."
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:336
+msgid "Excluded post/page IDs (comma-separated)"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:331
+msgid "Also show the banner on the front page"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:321
+msgid "Post types"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:317
+msgid "Where auto-placement and the banner are allowed to appear."
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:316
+msgid "Targeting"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:308
+msgid "Banner position"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:305
+msgid "Bottom"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:304
+msgid "Top"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:299
+msgid "Position"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:290
+msgid "A dismissible bar with the button, shown per your trigger rules."
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:283
+msgid "Show button in the site footer"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:274
+msgid "Ask for the preference right after your strongest section."
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:268
+msgid "Fixed spots where the button is inserted for you."
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:267
+msgid "Automatic placement"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:261
+msgid "Five candidates are rotated: after the first H2, mid-content (the paragraph closest to the halfway point by word count, skipping quotes, tables, code and images), after your longest early paragraph, at the end of content, and the floating banner. Rotation is even until each candidate has around 200 impressions, then the best click-through rate is served on 9 in 10 pageviews, with 1 in 10 kept for exploration. Performance is measured as clicks per impression from your own aggregated stats; no visitor is tracked. Posts with fewer than six paragraphs fall back to end of content."
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:260
+msgid "How smart placement works"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:256
+msgid "Shows one placement per pageview, learns from your own click stats, then favours the winner. Manual placement options below are ignored while this is on."
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:254
+msgid "Smart (auto-optimise)"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:250
+msgid "Let the plugin find your best-converting spot automatically."
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:249
+msgid "Smart placement"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:133
+msgid "Save changes"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:100
+msgid "Settings sections"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:97
+msgid "These settings are managed by your network administrator."
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:65
+msgid "Advanced"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:63
+msgid "Triggers"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:62
+msgid "Design"
+msgstr ""
+
+#: includes/Admin/class-onboarding.php:204
+msgid "Adjust settings"
+msgstr ""
+
+#: includes/Admin/class-onboarding.php:203
+msgid "View analytics"
+msgstr ""
+
+#: includes/Admin/class-onboarding.php:201
+msgid "All done. Your button is live. Analytics will start collecting as soon as readers see it."
+msgstr ""
+
+#: includes/Admin/class-onboarding.php:197
+msgid "Finish"
+msgstr ""
+
+#: includes/Admin/class-onboarding.php:193
+msgid "Two-click mode makes no request to Google until the reader agrees; decliners get the direct link instead."
+msgstr ""
+
+#: includes/Admin/class-onboarding.php:192
+#: includes/Admin/class-settings-page.php:545
+msgid "GDPR two-click: ask before contacting Google"
+msgstr ""
+
+#: includes/Admin/class-onboarding.php:191
+#: includes/Admin/class-settings-page.php:544
+msgid "Load Google's script normally"
+msgstr ""
+
+#: includes/Admin/class-onboarding.php:189
+#: includes/Admin/class-settings-page.php:535
+msgid "Consent"
+msgstr ""
+
+#: includes/Admin/class-onboarding.php:185
+#: includes/Admin/class-settings-page.php:272
+msgid "Insert button after the first H2"
+msgstr ""
+
+#: includes/Admin/class-onboarding.php:184
+#: includes/Admin/class-settings-page.php:278
+msgid "Insert button at the end of content"
+msgstr ""
+
+#: includes/Admin/class-onboarding.php:183
+#: includes/Admin/class-settings-page.php:294
+msgid "Enable floating banner"
+msgstr ""
+
+#: includes/Admin/class-onboarding.php:181
+msgid "Placements"
+msgstr ""
+
+#: includes/Admin/class-onboarding.php:175
+msgid "Step 3 of 3 — Placement & go live"
+msgstr ""
+
+#: includes/Admin/class-onboarding.php:167
+#: includes/Admin/class-settings-page.php:375
+msgid "Button label"
+msgstr ""
+
+#: includes/Admin/class-onboarding.php:157
+#: includes/Admin/class-settings-page.php:380
+#: blocks/preferred-source-button/index.js:112
+msgid "Theme"
+msgstr ""
+
+#: includes/Admin/class-onboarding.php:153
+#: blocks/preferred-source-button/index.js:101
+msgid "Clicks open Google's popup. If Google's script can't load, the reader gets a direct link instead."
+msgstr ""
+
+#: includes/Admin/class-onboarding.php:148
+#: includes/Admin/class-settings-page.php:367
+msgid "Button style"
+msgstr ""
+
+#: includes/Admin/class-onboarding.php:142
+msgid "Step 2 of 3 — Choose your button"
+msgstr ""
+
+#: includes/Admin/class-onboarding.php:137
+msgid "Re-check"
+msgstr ""
+
+#: includes/Admin/class-onboarding.php:136
+#: includes/Admin/class-onboarding.php:171
+msgid "Continue"
+msgstr ""
+
+#: includes/Admin/class-onboarding.php:129
+msgid "On subdirectory multisite networks, only the main site's domain is eligible."
+msgstr ""
+
+#: includes/Admin/class-onboarding.php:127
+msgid "Preferred Sources lets readers tell Google to show more of your site in Top Stories, Discover and AI Overviews. Let's get your button live."
+msgstr ""
+
+#: includes/Admin/class-onboarding.php:126
+msgid "Step 1 of 3 — Eligibility"
+msgstr ""
+
+#: includes/Admin/class-meta-box.php:56
+msgid "Hide the button and banner on this content"
+msgstr ""
+
+#: includes/Admin/class-help-page.php:170
+msgid "The placement is chosen when the page is generated, so a full-page cache pins one variant per cached page until the cache expires. That is acceptable sampling: rotation is seeded per post and per ISO week, so candidates are still covered across your posts and over time."
+msgstr ""
+
+#: includes/Admin/class-help-page.php:169
+msgid "Smart placement and page caching"
+msgstr ""
+
+#: includes/Admin/class-help-page.php:168
+msgid "In two-click mode nothing is requested from Google until the reader agrees, so the first click always shows the consent layer rather than the popup. Consent is remembered in the reader's browser (opsrc_consent). Decliners get the direct link. If your consent plugin manages script blocking instead, leave the mode off — the Google script tag carries data-opsrc-sdk=\"1\" so a CMP can target it."
+msgstr ""
+
+#: includes/Admin/class-help-page.php:167
+msgid "GDPR two-click mode"
+msgstr ""
+
+#: includes/Admin/class-help-page.php:166
+msgid "After you click the button or dismiss the banner, your browser stores a suppression flag (opsrc_clicked or opsrc_dismissed in localStorage) and hides the banner for the number of days set on the Triggers tab. To reset for testing: open your browser dev tools, Application/Storage → Local Storage → your site, delete opsrc_clicked and opsrc_dismissed (and opsrc_visited if testing returning-visitor mode), then reload. A private window also starts clean."
+msgstr ""
+
+#: includes/Admin/class-help-page.php:165
+msgid "The banner stopped appearing for me"
+msgstr ""
+
+#: includes/Admin/class-help-page.php:164
+msgid "Expected. Google's popup refuses origins it has not indexed, so on local and staging addresses the button falls back to the direct preferences link. Test the popup on your live domain — the eligibility panel on the Advanced tab tells you whether the current address is one Google can recognise."
+msgstr ""
+
+#: includes/Admin/class-help-page.php:163
+msgid "The popup does not open on localhost or staging"
+msgstr ""
+
+#: includes/Admin/class-help-page.php:162
+msgid "07 — Troubleshooting"
+msgstr ""
+
+#: includes/Admin/class-help-page.php:155
+msgid "Extend the analytics placement whitelist for custom integrations."
+msgstr ""
+
+#: includes/Admin/class-help-page.php:151
+msgid "Override the Google script URL — change at your own risk."
+msgstr ""
+
+#: includes/Admin/class-help-page.php:147
+msgid "Adjust the final merged settings array at runtime."
+msgstr ""
+
+#: includes/Admin/class-help-page.php:143
+msgid "Override the Google preferences deeplink, e.g. to force the bare domain."
+msgstr ""
+
+#: includes/Admin/class-help-page.php:139
+msgid "Rebrand the admin for clients."
+msgstr ""
+
+#: includes/Admin/class-help-page.php:135
+msgid "Change the full banner markup."
+msgstr ""
+
+#: includes/Admin/class-help-page.php:131
+msgid "Change the full button markup."
+msgstr ""
+
+#: includes/Admin/class-help-page.php:125
+msgid "Purpose and example"
+msgstr ""
+
+#: includes/Admin/class-help-page.php:124
+msgid "Filter"
+msgstr ""
+
+#: includes/Admin/class-help-page.php:120
+msgid "06 — Developer reference: filters"
+msgstr ""
+
+#: includes/Admin/class-help-page.php:116
+msgid "Builder-inserted buttons are counted under the \"shortcode\" placement. The floating banner and auto-placement work regardless of which builder renders the content."
+msgstr ""
+
+#: includes/Admin/class-help-page.php:114
+msgid "add an HTML or Text Editor module and paste:"
+msgstr ""
+
+#: includes/Admin/class-help-page.php:113
+msgid "add a Code module (or a Text module) and paste:"
+msgstr ""
+
+#: includes/Admin/class-help-page.php:112
+msgid "add a Shortcode widget (or a Text Editor widget) and paste:"
+msgstr ""
+
+#: includes/Admin/class-help-page.php:110
+msgid "Every major page builder can render a shortcode, so use the shortcode above in the builder's text or code module:"
+msgstr ""
+
+#: includes/Admin/class-help-page.php:109
+msgid "05 — Page builders (Divi, Elementor, Beaver Builder)"
+msgstr ""
+
+#: includes/Admin/class-help-page.php:105
+msgid "Appearance → Widgets → add \"Preferred Source Button\" to any sidebar or footer area. On the block-based widgets screen it appears as a Legacy Widget. Fields: optional title, style, and label (blank inherits)."
+msgstr ""
+
+#: includes/Admin/class-help-page.php:104
+msgid "04 — Widget"
+msgstr ""
+
+#: includes/Admin/class-help-page.php:99
+msgid "The editor shows a static preview only — Google's script never loads in the editor. The live page renders the real button."
+msgstr ""
+
+#: includes/Admin/class-help-page.php:98
+msgid "Use the sidebar controls for style, label and theme; empty values inherit your saved settings."
+msgstr ""
+
+#: includes/Admin/class-help-page.php:97
+msgid "In the editor, add the \"Preferred Source Button\" block (search \"preferred\" or \"google\")."
+msgstr ""
+
+#: includes/Admin/class-help-page.php:95
+msgid "03 — Gutenberg block"
+msgstr ""
+
+#: includes/Admin/class-help-page.php:91
+msgid "Unknown attribute values fall back to your saved settings rather than erroring. Shortcode clicks are recorded under the \"shortcode\" placement in Analytics."
+msgstr ""
+
+#: includes/Admin/class-help-page.php:89
+msgid " accept the same attributes and render identically to the canonical"
+msgstr ""
+
+#: includes/Admin/class-help-page.php:88
+msgid "and"
+msgstr ""
+
+#: includes/Admin/class-help-page.php:88
+msgid "Aliases: "
+msgstr ""
+
+#: includes/Admin/class-help-page.php:83
+msgid "Examples:"
+msgstr ""
+
+#: includes/Admin/class-help-page.php:79
+msgid "Horizontal alignment of the button slot."
+msgstr ""
+
+#: includes/Admin/class-help-page.php:74
+msgid "Controls Google's own button language; empty inherits."
+msgstr ""
+
+#: includes/Admin/class-help-page.php:73
+msgid "ISO code, e.g. en-GB"
+msgstr ""
+
+#: includes/Admin/class-help-page.php:69
+msgid "Empty inherits. Auto follows the reader's system setting."
+msgstr ""
+
+#: includes/Admin/class-help-page.php:64
+msgid "Custom presets only; empty inherits."
+msgstr ""
+
+#: includes/Admin/class-help-page.php:63
+msgid "Any text, 40 characters maximum"
+msgstr ""
+
+#: includes/Admin/class-help-page.php:59
+msgid "Empty inherits the saved setting. google-native is downgraded to google-colours on pages where the custom presets run, because Google's script can only load in one mode per page."
+msgstr ""
+
+#: includes/Admin/class-help-page.php:52
+msgid "Notes"
+msgstr ""
+
+#: includes/Admin/class-help-page.php:51
+msgid "Values"
+msgstr ""
+
+#: includes/Admin/class-help-page.php:50
+msgid "Attribute"
+msgstr ""
+
+#: includes/Admin/class-help-page.php:46
+msgid "renders the button with your saved settings."
+msgstr ""
+
+#: includes/Admin/class-help-page.php:45
+msgid "Place a button anywhere shortcodes run — posts, pages, text widgets, theme templates via do_shortcode()."
+msgstr ""
+
+#: includes/Admin/class-help-page.php:44
+msgid "02 — Shortcode reference"
+msgstr ""
+
+#: includes/Admin/class-help-page.php:39
+msgid "Watch impressions, clicks and CTR on the Analytics screen. All figures count clicks on the trigger, never confirmed additions — Google's SDK offers no completion signal."
+msgstr ""
+
+#: includes/Admin/class-help-page.php:38
+msgid "Choose placements on the Placement tab — or turn on Smart (auto-optimise) and let the plugin find the best-performing spot from your own click stats."
+msgstr ""
+
+#: includes/Admin/class-help-page.php:37
+msgid "Pick a button style and label on the Design tab."
+msgstr ""
+
+#: includes/Admin/class-help-page.php:36
+msgid "Check eligibility: Preferred Sources works for domains and subdomains only, and your site must already appear in Google's source preferences tool. The Setup wizard and the Advanced tab both link you there."
+msgstr ""
+
+#: includes/Admin/class-help-page.php:34
+msgid "01 — Quick start"
+msgstr ""
+
+#: includes/Admin/class-analytics-page.php:102
+#: includes/Admin/class-settings-page.php:61
+msgid "Placement"
+msgstr ""
+
+#: includes/Admin/class-analytics-page.php:97
+msgid "Performance by placement (last 90 days)"
+msgstr ""
+
+#: includes/Admin/class-analytics-page.php:89
+msgid "Daily impressions and clicks chart"
+msgstr ""
+
+#: includes/Admin/class-analytics-page.php:85
+#: includes/Admin/class-analytics-page.php:111
+msgid "Google's SDK does not report whether a reader completed the popup, so these figures count clicks on the trigger — not confirmed additions."
+msgstr ""
+
+#: includes/Admin/class-analytics-page.php:66
+msgid "Last 90 days"
+msgstr ""
+
+#: includes/Admin/class-analytics-page.php:65
+msgid "Last 30 days"
+msgstr ""
+
+#: includes/Admin/class-analytics-page.php:64
+msgid "Reporting period"
+msgstr ""
+
+#: includes/Admin/class-admin.php:388 includes/Admin/class-onboarding.php:68
+msgid "You do not have permission to do this."
+msgstr ""
+
+#: includes/Admin/class-admin.php:373
+msgid "Save network defaults"
+msgstr ""
+
+#: includes/Admin/class-admin.php:369
+msgid "Prevent site administrators changing these settings"
+msgstr ""
+
+#: includes/Admin/class-admin.php:367
+msgid "Lock settings"
+msgstr ""
+
+#: includes/Admin/class-admin.php:362
+#: includes/Admin/class-settings-page.php:448
+msgid "After a time delay"
+msgstr ""
+
+#: includes/Admin/class-admin.php:361
+#: includes/Admin/class-settings-page.php:447
+msgid "At a scroll depth"
+msgstr ""
+
+#: includes/Admin/class-admin.php:360
+#: includes/Admin/class-settings-page.php:446
+msgid "Immediately"
+msgstr ""
+
+#: includes/Admin/class-admin.php:357
+#: includes/Admin/class-settings-page.php:437
+#: includes/Admin/class-settings-page.php:451
+msgid "Banner trigger"
+msgstr ""
+
+#: includes/Admin/class-admin.php:353
+msgid "Enable floating banner by default"
+msgstr ""
+
+#: includes/Admin/class-admin.php:346 includes/Admin/class-onboarding.php:162
+#: includes/Admin/class-settings-page.php:383
+#: blocks/preferred-source-button/index.js:117
+msgid "Dark"
+msgstr ""
+
+#: includes/Admin/class-admin.php:345 includes/Admin/class-onboarding.php:161
+#: includes/Admin/class-settings-page.php:382
+#: blocks/preferred-source-button/index.js:116
+msgid "Light"
+msgstr ""
+
+#: includes/Admin/class-admin.php:344 includes/Admin/class-onboarding.php:160
+#: includes/Admin/class-settings-page.php:384
+#: blocks/preferred-source-button/index.js:118
+msgid "Auto"
+msgstr ""
+
+#: includes/Admin/class-admin.php:341
+msgid "Default theme"
+msgstr ""
+
+#: includes/Admin/class-admin.php:337
+msgid "Default button label"
+msgstr ""
+
+#: includes/Admin/class-admin.php:332 includes/Admin/class-onboarding.php:152
+#: includes/Admin/class-settings-page.php:369
+msgid "Google's own button (rendered by Google)"
+msgstr ""
+
+#: includes/Admin/class-admin.php:331 includes/Admin/class-onboarding.php:151
+#: includes/Admin/class-settings-page.php:371
+#: includes/Frontend/class-widget.php:88
+msgid "Neutral preset"
+msgstr ""
+
+#: includes/Admin/class-admin.php:330 includes/Admin/class-onboarding.php:150
+#: includes/Admin/class-settings-page.php:370
+msgid "Google colours preset (recommended)"
+msgstr ""
+
+#: includes/Admin/class-admin.php:327
+msgid "Default style"
+msgstr ""
+
+#: includes/Admin/class-admin.php:320
+msgid "Network defaults saved."
+msgstr ""
+
+#: includes/Admin/class-admin.php:309
+#: includes/Admin/class-analytics-page.php:43
+#: includes/Admin/class-help-page.php:25
+#: includes/Admin/class-onboarding.php:111
+#: includes/Admin/class-settings-page.php:76
+msgid "You do not have permission to access this page."
+msgstr ""
+
+#: includes/Admin/class-admin.php:296
+msgid "Plugin home & documentation"
+msgstr ""
+
+#: includes/Admin/class-admin.php:295
+msgid "Button & code generator"
+msgstr ""
+
+#: includes/Admin/class-admin.php:294
+msgid "Eligibility checker"
+msgstr ""
+
+#: includes/Admin/class-admin.php:292
+msgid "More free Preferred Sources tools by Opace"
+msgstr ""
+
+#. translators: %s: linked agency name
+#: includes/Admin/class-admin.php:287
+msgid "Built and supported by %s, a UK digital agency."
+msgstr ""
+
+#. translators: %s: site address
+#: includes/Admin/class-admin.php:249
+#: includes/Admin/class-settings-page.php:630
+msgid "This looks like a local or staging environment (%s). Google will not recognise it as a source. The plugin will work, but test eligibility on your live domain."
+msgstr ""
+
+#. translators: %s: site address
+#: includes/Admin/class-admin.php:241
+#: includes/Admin/class-settings-page.php:620
+msgid "Your WordPress address includes a subdirectory (%s). Google's Preferred Sources works for domains and subdomains only, so this site cannot be added as a preferred source at this address. Consider a subdomain instead."
+msgstr ""
+
+#: includes/Admin/class-admin.php:230
+msgid "Skip for now"
+msgstr ""
+
+#: includes/Admin/class-admin.php:229
+msgid "Start setup"
+msgstr ""
+
+#: includes/Admin/class-admin.php:228
+msgid "Opace Preferred Source Button & Analytics for Google is active. Run the 2-minute setup wizard to check your eligibility and place your first button."
+msgstr ""
+
+#: includes/Admin/class-admin.php:196
+msgid "Widget"
+msgstr ""
+
+#: includes/Admin/class-admin.php:195
+msgid "Shortcode"
+msgstr ""
+
+#: includes/Admin/class-admin.php:194
+msgid "Block"
+msgstr ""
+
+#: includes/Admin/class-admin.php:193
+msgid "Footer"
+msgstr ""
+
+#: includes/Admin/class-admin.php:192
+msgid "End of content"
+msgstr ""
+
+#: includes/Admin/class-admin.php:191
+msgid "After longest early paragraph"
+msgstr ""
+
+#: includes/Admin/class-admin.php:190
+msgid "Mid-content"
+msgstr ""
+
+#: includes/Admin/class-admin.php:189
+msgid "After first H2"
+msgstr ""
+
+#: includes/Admin/class-admin.php:188 includes/Admin/class-admin.php:351
+#: includes/Admin/class-settings-page.php:289
+msgid "Floating banner"
+msgstr ""
+
+#: includes/Admin/class-admin.php:186
+msgid "No winner yet — the engine is still gathering around 200 impressions per placement."
+msgstr ""
+
+#: includes/Admin/class-admin.php:185
+msgid "Current winner:"
+msgstr ""
+
+#: includes/Admin/class-admin.php:184
+msgid "Could not load stats. Refresh to try again."
+msgstr ""
+
+#: includes/Admin/class-admin.php:183
+#: includes/Admin/class-analytics-page.php:116
+msgid "No data yet. Stats appear once your button is live and visitors see it."
+msgstr ""
+
+#: includes/Admin/class-admin.php:182
+#: includes/Admin/class-analytics-page.php:79
+#: includes/Admin/class-analytics-page.php:105
+msgid "Click-through rate"
+msgstr ""
+
+#: includes/Admin/class-admin.php:181
+#: includes/Admin/class-analytics-page.php:75
+#: includes/Admin/class-analytics-page.php:92
+#: includes/Admin/class-analytics-page.php:104
+msgid "Button clicks"
+msgstr ""
+
+#: includes/Admin/class-admin.php:180
+#: includes/Admin/class-analytics-page.php:71
+#: includes/Admin/class-analytics-page.php:91
+#: includes/Admin/class-analytics-page.php:103
+msgid "Impressions"
+msgstr ""
+
+#: includes/Admin/class-admin.php:135 includes/Admin/class-admin.php:318
+msgid "Preferred Source — Network defaults"
+msgstr ""
+
+#: includes/Admin/class-admin.php:120 includes/Admin/class-admin.php:121
+#: includes/Admin/class-admin.php:266
+msgid "Setup wizard"
+msgstr ""
+
+#: includes/Admin/class-admin.php:111 includes/Admin/class-admin.php:112
+#: includes/Admin/class-help-page.php:31
+#: includes/Admin/class-settings-page.php:344
+msgid "Help & shortcodes"
+msgstr ""
+
+#: includes/Admin/class-admin.php:102 includes/Admin/class-admin.php:103
+#: includes/Admin/class-analytics-page.php:49
+#: includes/Admin/class-settings-page.php:64
+msgid "Analytics"
+msgstr ""
+
+#: includes/Admin/class-admin.php:93 includes/Admin/class-admin.php:94
+#: includes/Admin/class-admin.php:265
+msgid "Settings"
+msgstr ""
+
+#: includes/Admin/class-admin.php:54 includes/Admin/class-meta-box.php:36
+msgid "Preferred Source"
+msgstr ""
+
+#. Author URI of the plugin
+#: opace-preferred-source-button-for-google.php
+msgid "https://opace.agency/"
 msgstr ""
 
 #. Author of the plugin
+#: opace-preferred-source-button-for-google.php
 msgid "Opace Digital Agency"
 msgstr ""
 
-#. Note: regenerate this file with `wp i18n make-pot . languages/opace-preferred-source-button-for-google.pot`
-#. before release so every translatable string is extracted.
+#. Description of the plugin
+#: opace-preferred-source-button-for-google.php
+msgid "Add Google's official Preferred Sources popup button anywhere — block, shortcode, widget, floating banner or auto-placement — with CRO triggers, click analytics, GA4 events, an eligibility checker and GDPR consent mode."
+msgstr ""
+
+#. Plugin URI of the plugin
+#: opace-preferred-source-button-for-google.php
+msgid "https://opace.agency/add-as-preferred-source-button-for-google/"
+msgstr ""
+
+#. Plugin Name of the plugin
+#: opace-preferred-source-button-for-google.php
+#: includes/Admin/class-admin.php:55
+msgid "Opace Preferred Source Button & Analytics for Google"
+msgstr ""

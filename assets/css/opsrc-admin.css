@@ -640,6 +640,16 @@
 	line-height: 1.6;
 }
 
+.opsrc-help .opsrc-code-list {
+	list-style: none;
+	margin: 0 0 1em;
+	padding: 0;
+}
+
+.opsrc-help .opsrc-code-list li {
+	margin: 0 0 6px;
+}
+
 .opsrc-help .opsrc-table-scroll {
 	overflow-x: auto;
 }

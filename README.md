@@ -6,7 +6,7 @@ Add a Google Preferred Sources button to WordPress with controlled placements, a
 
 _Opace Preferred Source Button & Analytics for Google: a named WordPress tool for SEO and AI Overviews._
 
-**Status:** v1.1.4 is the local WordPress.org round-two review candidate under the approved `opace-preferred-source-button-for-google` slug. It is not yet available through the WordPress.org plugin search.
+**Status:** approved and published on WordPress.org at [wordpress.org/plugins/opace-preferred-source-button-for-google](https://wordpress.org/plugins/opace-preferred-source-button-for-google/). Current release: v1.1.5.
 
 **Check a live implementation:** [Install the free Preferred Source Checker for Chrome](https://chromewebstore.google.com/detail/add-as-preferred-source-b/dnifhlampnjpfigeniaoihblbdegijgp) to audit eligibility, the publisher SDK, button rendering and the fallback link on the page you are viewing.
 
@@ -18,11 +18,19 @@ This is a reader-level preference, not a site-wide ranking factor or a promise o
 
 [Read Google's publisher guidance](https://developers.google.com/search/docs/appearance/preferred-sources) · [See Google's click-through finding](https://blog.google/products-and-platforms/products/search/preferred-sources-language-expansion/) · [Open Google's source preferences tool](https://www.google.com/preferences/source)
 
+## Google Preferred Sources WordPress Plugin
+
+Google Preferred Sources lets a reader tell Google which publications they want to see more often. This WordPress plugin puts that reader choice on the page as an honest, practical next step: it does not alter general rankings, guarantee an AI Overview appearance or confirm that a reader finished Google's flow.
+
+## Add as Preferred Source with a Preferred Source Button
+
+Use a **Preferred Source Button** to give a reader a direct route to add your domain as a Preferred Source in Google. Show it in the article, footer, a widget area or a floating banner. Where Google's hosted script cannot load, custom presets open the direct source-preferences link instead.
+
 ![WordPress Gutenberg editor showing a Preferred Source Button in the article canvas and its block settings](assets/screenshots/preferred-source-block-editor.png)
 
 _A real Gutenberg block with the Google-colours button visible in context, rather than an empty editor canvas._
 
-## Features
+## Preferred Source Button features, placement and controls
 
 Google's documented Preferred Sources flow lets readers choose sources they want to see more often in relevant Google surfaces. This plugin places Google's hosted popup button on a WordPress site. Custom button presets can use Google's direct preferences link when the script cannot load; the native style includes a no-JavaScript fallback.
 
@@ -37,7 +45,7 @@ Google's documented Preferred Sources flow lets readers choose sources they want
 
 ## Why this WordPress plugin is different
 
-This is a complete publishing and conversion toolkit, not just a deeplink. Current WordPress.org listings reviewed on 28 August 2026 provide parts of the journey; none documents this complete combination:
+This is a complete publishing and conversion toolkit, not just a deeplink. Current WordPress.org options range from simple banners and deeplinks to plugins with standard, custom and badge-based Google implementations. Opace does not claim that every alternative lacks every feature; its documented focus is adaptive placement, campaign controls, measured click engagement and agency administration.
 
 - **Official popup with automatic fallback:** Google's hosted SDK where it can render, backed by a direct preferences link when it cannot.
 - **Five-position Smart placement:** rotates supported content-aware positions, learns from measured click-through rate, then favours the strongest placement while continuing limited exploration.
@@ -49,13 +57,13 @@ This is a complete publishing and conversion toolkit, not just a deeplink. Curre
 - **Full placement toolkit:** Gutenberg block, three shortcode names, classic widget, automatic article positions and floating banner.
 - **Release discipline:** a clean official Plugin Check result, setup wizard, in-product help and agency-backed support.
 
-Individual features may exist elsewhere. The distinction is the verified combination and the explicit measurement limits, not a claim that every alternative lacks every feature.
+The distinction is the verified combination and the explicit measurement limits. Choose the implementation and privacy model that suit your publication.
 
 ## Installation
 
 ### Quick start
 
-1. Until the WordPress.org listing is published, obtain the v1.1.4 ZIP from the project owner and upload it at **Plugins → Add New → Upload Plugin**.
+1. In your WordPress admin, go to **Plugins → Add New**, search for "Opace Preferred Source" and click **Install Now**, or upload the release ZIP at **Plugins → Add New → Upload Plugin**.
 2. Activate the plugin and complete the setup wizard.
 3. Choose a placement under **Preferred Source → Settings**, or insert the **Preferred Source Button** block.
 4. Review impressions, clicks and click-through rate under **Preferred Source → Analytics**.

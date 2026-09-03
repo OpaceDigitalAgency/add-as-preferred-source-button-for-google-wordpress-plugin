@@ -81,9 +81,11 @@ final class Help_Page {
 					</tbody>
 				</table></div>
 				<p><?php esc_html_e( 'Examples:', 'opace-preferred-source-button-for-google' ); ?></p>
-				<p><code>[opace_preferred_source style="google-colours" align="center"]</code><br>
-				<code>[opace_preferred_source style="neutral" label="Follow us on Google" theme="dark"]</code><br>
-				<code>[opace_preferred_source lang="en-GB"]</code></p>
+				<ul class="opsrc-code-list">
+					<li><code>[opace_preferred_source style="google-colours" align="center"]</code></li>
+					<li><code>[opace_preferred_source style="neutral" label="Follow us on Google" theme="dark"]</code></li>
+					<li><code>[opace_preferred_source lang="en-GB"]</code></li>
+				</ul>
 				<p>
 					<?php esc_html_e( 'Aliases: ', 'opace-preferred-source-button-for-google' ); ?><code>[opace_preferred_source_button]</code> <?php esc_html_e( 'and', 'opace-preferred-source-button-for-google' ); ?> <code>[opsrc_button]</code>
 					<?php esc_html_e( ' accept the same attributes and render identically to the canonical', 'opace-preferred-source-button-for-google' ); ?> <code>[opace_preferred_source]</code>.
@@ -128,31 +130,31 @@ final class Help_Page {
 					<tbody>
 						<tr>
 							<td><code>opsrc_render_button_html</code></td>
-							<td><?php esc_html_e( 'Change the full button markup.', 'opace-preferred-source-button-for-google' ); ?><br><code>add_filter( 'opsrc_render_button_html', fn( $html, $args ) =&gt; $html . '&lt;p&gt;Thanks!&lt;/p&gt;', 10, 2 );</code></td>
+							<td><p><?php esc_html_e( 'Change the full button markup.', 'opace-preferred-source-button-for-google' ); ?></p><p><code>add_filter( 'opsrc_render_button_html', fn( $html, $args ) =&gt; $html . '&lt;p&gt;Thanks!&lt;/p&gt;', 10, 2 );</code></p></td>
 						</tr>
 						<tr>
 							<td><code>opsrc_render_banner_html</code></td>
-							<td><?php esc_html_e( 'Change the full banner markup.', 'opace-preferred-source-button-for-google' ); ?><br><code>add_filter( 'opsrc_render_banner_html', fn( $html ) =&gt; str_replace( 'opsrc-banner', 'opsrc-banner my-brand', $html ) );</code></td>
+							<td><p><?php esc_html_e( 'Change the full banner markup.', 'opace-preferred-source-button-for-google' ); ?></p><p><code>add_filter( 'opsrc_render_banner_html', fn( $html ) =&gt; str_replace( 'opsrc-banner', 'opsrc-banner my-brand', $html ) );</code></p></td>
 						</tr>
 						<tr>
 							<td><code>opsrc_white_label</code></td>
-							<td><?php esc_html_e( 'Rebrand the admin for clients.', 'opace-preferred-source-button-for-google' ); ?><br><code>add_filter( 'opsrc_white_label', fn( $b ) =&gt; array_merge( $b, [ 'menu_label' =&gt; 'Reader Loyalty', 'hide_credits' =&gt; true ] ) );</code></td>
+							<td><p><?php esc_html_e( 'Rebrand the admin for clients.', 'opace-preferred-source-button-for-google' ); ?></p><p><code>add_filter( 'opsrc_white_label', fn( $b ) =&gt; array_merge( $b, [ 'menu_label' =&gt; 'Reader Loyalty', 'hide_credits' =&gt; true ] ) );</code></p></td>
 						</tr>
 						<tr>
 							<td><code>opsrc_deeplink_url</code></td>
-							<td><?php esc_html_e( 'Override the Google preferences deeplink, e.g. to force the bare domain.', 'opace-preferred-source-button-for-google' ); ?><br><code>add_filter( 'opsrc_deeplink_url', fn() =&gt; 'https://www.google.com/preferences/source?q=example.com' );</code></td>
+							<td><p><?php esc_html_e( 'Override the Google preferences deeplink, e.g. to force the bare domain.', 'opace-preferred-source-button-for-google' ); ?></p><p><code>add_filter( 'opsrc_deeplink_url', fn() =&gt; 'https://www.google.com/preferences/source?q=example.com' );</code></p></td>
 						</tr>
 						<tr>
 							<td><code>opsrc_settings</code></td>
-							<td><?php esc_html_e( 'Adjust the final merged settings array at runtime.', 'opace-preferred-source-button-for-google' ); ?><br><code>add_filter( 'opsrc_settings', fn( $s ) =&gt; array_merge( $s, [ 'banner_enabled' =&gt; false ] ) );</code></td>
+							<td><p><?php esc_html_e( 'Adjust the final merged settings array at runtime.', 'opace-preferred-source-button-for-google' ); ?></p><p><code>add_filter( 'opsrc_settings', fn( $s ) =&gt; array_merge( $s, [ 'banner_enabled' =&gt; false ] ) );</code></p></td>
 						</tr>
 						<tr>
 							<td><code>opsrc_sdk_src</code></td>
-							<td><?php esc_html_e( 'Override the Google script URL — change at your own risk.', 'opace-preferred-source-button-for-google' ); ?><br><code>add_filter( 'opsrc_sdk_src', fn( $url ) =&gt; $url );</code></td>
+							<td><p><?php esc_html_e( 'Override the Google script URL — change at your own risk.', 'opace-preferred-source-button-for-google' ); ?></p><p><code>add_filter( 'opsrc_sdk_src', fn( $url ) =&gt; $url );</code></p></td>
 						</tr>
 						<tr>
 							<td><code>opsrc_event_placements</code></td>
-							<td><?php esc_html_e( 'Extend the analytics placement whitelist for custom integrations.', 'opace-preferred-source-button-for-google' ); ?><br><code>add_filter( 'opsrc_event_placements', fn( $p ) =&gt; array_merge( $p, [ 'my_slot' ] ) );</code></td>
+							<td><p><?php esc_html_e( 'Extend the analytics placement whitelist for custom integrations.', 'opace-preferred-source-button-for-google' ); ?></p><p><code>add_filter( 'opsrc_event_placements', fn( $p ) =&gt; array_merge( $p, [ 'my_slot' ] ) );</code></p></td>
 						</tr>
 					</tbody>
 				</table></div>

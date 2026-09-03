@@ -4,7 +4,7 @@ Tags: preferred-sources, google-search, seo, gutenberg, analytics
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.4
+Stable tag: 1.1.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,19 +16,37 @@ Need to audit a live implementation first? [Install the free Preferred Source Ch
 
 Add Google's hosted Preferred Sources popup button to a WordPress site. Readers can choose a source in Google's own flow without leaving the page. Custom button presets use Google's direct preferences link if the script cannot load; the native style includes a no-JavaScript fallback.
 
-A reader's choice is a personalisation signal, not a site-wide ranking change. Google says fresh and relevant content from a selected source is more likely to appear in that reader's Top Stories and may receive a preferred badge in AI Overviews and AI Mode. Google also reports roughly twice the click-through after a user selects a source. The button does not guarantee inclusion, traffic, AI citations or visibility, and your content must remain relevant. See [Google's publisher guidance](https://developers.google.com/search/docs/appearance/preferred-sources) and [click-through finding](https://blog.google/products-and-platforms/products/search/preferred-sources-language-expansion/).
+= Google Preferred Sources WordPress Plugin =
 
-= Button, placement and controls =
+Google Preferred Sources is a reader choice, not a site-wide ranking factor. Google says selected fresh, relevant content may appear more often in Top Stories and receive a preferred badge in AI Overviews and AI Mode. No traffic, AI citation or visibility is guaranteed. See [publisher guidance](https://developers.google.com/search/docs/appearance/preferred-sources) and [click-through finding](https://blog.google/products-and-platforms/products/search/preferred-sources-language-expansion/).
+
+= Add as Preferred Source with a Preferred Source Button =
+
+Give readers a way to add your publication as a Preferred Source in Google's popup. Show a Preferred Source Button in an article, footer, widget or floating banner; custom presets use a direct-link fallback if the script cannot load.
+
+= Preferred Source Button placement and controls =
 
 * Place the button with the Gutenberg block, `[opace_preferred_source]`, `[opace_preferred_source_button]` or `[opsrc_button]` shortcode, classic widget, floating banner, footer, after the first H2 or at the end of content.
-* Use Smart placement to rotate five supported positions while learning, then favour the highest measured click-through rate with continued exploration. It uses aggregate click data and does not measure completed additions.
-* Show a banner immediately, after scroll depth or delay, or on desktop exit intent. Returning-visitor and post-click or dismissal suppression controls are included.
+* Use Smart placement to rotate five supported positions, then favour the highest measured click-through rate with continued exploration. It measures clicks, not completed additions.
+* Show a banner immediately, after scroll depth or delay, or on desktop exit intent. Include returning-visitor and post-click or dismissal suppression controls.
 * Choose Google's native button or custom Google-colours and neutral presets, with light, dark and language settings.
+
+= How this Preferred Source Button differs from common WordPress.org options =
+
+Current WordPress.org options range from simple Add as Preferred Source banners and deeplinks to plugins with standard, custom and badge-based Google implementations. Those are valid approaches. Opace is designed for publishers and agencies that need the button to be measured, tested and managed across a WordPress estate:
+
+* **Adaptive placement, not one fixed slot:** Smart placement rotates five content-aware positions and then favours the best measured click-through rate while continuing limited exploration.
+* **Reader-engagement controls:** show the floating banner immediately, after a delay or scroll depth, on desktop exit intent, or only to returning visitors; suppress it after a click or dismissal.
+* **Per-placement reporting:** see anonymous impressions, clicks and click-through rate over 30 or 90 days, including the placement that generated the event. Google does not provide completion data, so these are never presented as confirmed additions.
+* **Agency-ready controls:** use network activation-safe defaults, per-site settings, optional network locking and a documented white-label filter for client deployments.
+* **Eligibility and consent in the workflow:** check the site-address shape, explain domain/subdomain and local or staging limitations, and defer Google's script with GDPR two-click mode.
+
+The comparison is about the documented focus of current directory alternatives, not a claim that no other plugin offers any overlapping feature. Choose the implementation and privacy model that suit your publication.
 
 = Analytics, eligibility and consent =
 
 * Record anonymous aggregate impressions, clicks and click-through rate for 30 or 90 days, with a per-placement table. Optional GA4/dataLayer events record clicks only.
-* Check whether the WordPress address is a domain or subdomain. Google does not offer an eligibility API, so the plugin links to Google's preferences tool for an owner to check the site manually. Subdirectories are not eligible.
+* Check whether the WordPress address is a domain or subdomain. Google has no eligibility API, so the plugin links to its preferences tool for the owner to check manually. Subdirectories are not eligible.
 * Enable GDPR two-click mode to defer the Google script until a reader agrees. Declining uses the direct preferences link.
 * Use network activation-safe defaults, per-site settings, optional network settings locking and a documented white-label filter for agency installations.
 
@@ -63,7 +81,7 @@ Independently developed by Opace Digital Agency and not affiliated with, endorse
 
 == Frequently Asked Questions ==
 
-= Can the plugin confirm that my site is eligible? =
+= Can the Google Preferred Sources WordPress plugin confirm that my site is eligible? =
 
 No. It checks whether the current address is a supported domain or subdomain format and links to Google's source preferences tool. Google provides no automated eligibility API. Subdirectories such as `example.com/blog` are not eligible.
 
@@ -108,6 +126,12 @@ No. It integrates Google's publicly documented Preferred Sources button. Google 
 
 == Changelog ==
 
+= 1.1.5 =
+* Bundled an English (UK) translation and now load the plugin text domain from the languages folder.
+* Regenerated the translation template from the published 1.1.4 strings.
+* Removed line-break tags from the help page and setup wizard markup in favour of list and paragraph elements.
+* Updated the activation notice to use the approved plugin name.
+
 = 1.1.4 =
 * Aligned the plugin directory, main file and translation domain with the approved `opace-preferred-source-button-for-google` slug.
 * Made the existing field-by-field settings sanitisation callback explicit on the registered settings instance.
@@ -131,6 +155,9 @@ No. It integrates Google's publicly documented Preferred Sources button. Google 
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.1.5 =
+Adds a bundled English (UK) translation, tidies the help page and wizard markup and updates the activation notice wording.
 
 = 1.1.4 =
 Aligns the package and translation identifiers with the final WordPress.org slug and clarifies settings sanitisation.
