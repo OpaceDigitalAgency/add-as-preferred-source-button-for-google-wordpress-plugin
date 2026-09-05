@@ -1,10 +1,10 @@
 # Opace Preferred Source Button & Analytics for Google: WordPress Plugin
 
-Add a Google Preferred Sources button to WordPress with controlled placements, a direct-link fallback and aggregate click analytics.
-
 ![Opace Preferred Source Button & Analytics for Google banner](.wordpress-org/banner-1544x500.png)
 
 _Opace Preferred Source Button & Analytics for Google: a named WordPress tool for SEO and AI Overviews._
+
+Add a Google Preferred Sources button to WordPress with controlled placements, a direct-link fallback and aggregate click analytics.
 
 **Status:** approved and published on WordPress.org at [wordpress.org/plugins/opace-preferred-source-button-for-google](https://wordpress.org/plugins/opace-preferred-source-button-for-google/). Current release: v1.1.5.
 
